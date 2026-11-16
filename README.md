@@ -213,10 +213,12 @@ failed.
   Das and coronavirus sit at or below chance in vintages before the fact and rise
   only afterwards, typically with a lag of several years (Rajan, appointed 2013,
   first exceeds chance in the 2022 vintage).
-- **The 34 flags are not credible evidence of leakage.** They are three probes:
-  Biden (high in every vintage from 2000 and *lower* after 2020, so a candidate-set
-  artefact), and Malhotra and Patel (erratic across adjacent vintages, rare
-  multi-token names where the prior adjustment amplifies noise).
+- **The 34 flags are not credible evidence of leakage.** They are four probes:
+  Biden (20 flags: high in every vintage from 2000 and *lower* after 2020, so a
+  candidate-set artefact), Malhotra (9) and Patel (4) (erratic across adjacent
+  vintages, rare multi-token names where the prior adjustment amplifies noise),
+  and Obama once (0.501 in the 2007 vintage, when he was already a declared
+  candidate).
 
 So: nothing here contradicts the authors' cutoff claim, but with controls failing
 this test has too little power to confirm it. Before relying on it: several

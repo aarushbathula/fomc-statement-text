@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+# Data never goes in git: raw RBI docs, caches, surprise series, smoke output.
+data/raw/*
+data/interim/*
+data/processed/*
+data/surprises/*
+data/smoke/
+!data/*/.gitkeep
+.ruff_cache/
+.DS_Store
+*.pyc

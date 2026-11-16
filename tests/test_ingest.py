@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+from pit_rbi.asof import Store
+from pit_rbi.config import load_config
+from pit_rbi.ingest.rbi import ingest_raw, load_documents, save_documents
+from pit_rbi.ingest.surprises import load_surprises
+from pit_rbi.synthetic import MARKER, generate
+
+ROOT = Path(__file__).resolve().parents[1]
+CFG = load_config(ROOT / "config.yaml")
+
+
+def write(d, name, text="Policy repo rate unchanged."):
+    (d / name).write_text(text)
+
+
+def test_config_loads_and_smoke_overrides():
+    smoke = CFG.for_smoke()
+    assert CFG.chunking.window == 1024 and CFG.vintages.override is None
+    assert smoke.vintages.override == "manelalab/chrono-bert-v1-19991231"
+    assert "smoke" in str(smoke.paths.raw) and "SYNTHETIC" in smoke.paths.surprises.name
+
+
+def test_statement_and_minutes_release_times(tmp_path):
+    write(tmp_path, "2019-02-07_statement.txt")
+    write(tmp_path, "2019-02-07_minutes.txt")
+    write(tmp_path, "2019-02-07_governor_statement_press.html", "<html><script>x()</script><p>Stance neutral.</p></html>")
+    write(tmp_path, "notes.txt")  # ignored: no date/doc_type
+    docs = {d.doc_type: d for d in ingest_raw(tmp_path, CFG.ingest.release_defaults)}
+    assert set(docs) == {"statement", "minutes", "governor_statement"}
+    assert docs["statement"].available_at == datetime(2019, 2, 7, 4, 30, tzinfo=timezone.utc)  # 10:00 IST
+    # minutes: same meeting (period) but public 14 days later at 17:00 IST
+    assert docs["minutes"].period == date(2019, 2, 7)
+    assert docs["minutes"].available_at == datetime(2019, 2, 21, 11, 30, tzinfo=timezone.utc)
+    assert docs["governor_statement"].text == "Stance neutral."
+
+
+def test_manifest_overrides_available_at(tmp_path):
+    write(tmp_path, "2019-02-07_statement.txt")
+    (tmp_path / "manifest.csv").write_text("filename,available_at\n2019-02-07_statement.txt,2019-02-07T11:45:00\n")
+    (doc,) = ingest_raw(tmp_path, CFG.ingest.release_defaults)
+    assert doc.available_at == datetime(2019, 2, 7, 6, 15, tzinfo=timezone.utc)  # naive manifest time = IST
+
+
+def test_synthetic_prefix_must_match_flag(tmp_path):
+    write(tmp_path, "SYNTHETIC_2019-02-07_statement.txt")
+    with pytest.raises(ValueError, match="SYNTHETIC"):
+        ingest_raw(tmp_path, CFG.ingest.release_defaults, synthetic=False)
+    assert ingest_raw(tmp_path, CFG.ingest.release_defaults, synthetic=True)[0].synthetic
+
+
+def test_surprise_csv_validation(tmp_path):
+    p = tmp_path / "s.csv"
+    p.write_text("event_datetime,target,path,rate_change_bps\n2019-02-07 10:00,1.5,-2.0,-25\n2019-04-04T10:00:00+05:30,0,1,0\n")
+    a, b = load_surprises(p, timedelta(hours=24))
+    assert a.event_datetime == datetime(2019, 2, 7, 4, 30, tzinfo=timezone.utc)  # naive = IST
+    assert a.available_at - a.event_datetime == timedelta(hours=24)
+    assert a.event_id == "2019-02-07T1000" and a.extras == {"rate_change_bps": -25.0}
+    assert b.event_datetime == datetime(2019, 4, 4, 4, 30, tzinfo=timezone.utc)
+    p.write_text("event_datetime,target\n2019-02-07 10:00,1.5\n")
+    with pytest.raises(ValueError, match="path"):
+        load_surprises(p, timedelta(hours=24))
+    p.write_text("event_datetime,target,path\n2019-02-07 10:00,abc,1\n")
+    with pytest.raises(ValueError):
+        load_surprises(p, timedelta(hours=24))
+
+
+def test_synthetic_data_is_marked_everywhere_and_roundtrips(tmp_path):
+    generate(tmp_path)
+    files = sorted((tmp_path / "raw").iterdir())
+    assert len(files) == 64 and all(f.name.startswith("SYNTHETIC_") for f in files)
+    assert all(f.read_text().startswith(MARKER) for f in files)
+    docs = ingest_raw(tmp_path / "raw", CFG.ingest.release_defaults, synthetic=True)
+    save_documents(docs, tmp_path / "docs.parquet")
+    assert load_documents(tmp_path / "docs.parquet") == docs
+    surs = load_surprises(tmp_path / "surprises" / "SYNTHETIC_surprises.csv", CFG.label_lag)
+    assert len(surs) == 32 and all(s.synthetic for s in surs) and all(d.synthetic for d in docs)
+    store = Store(docs, surs)
+    assert store.synthetic
+    # every event found its statement, and only its statement
+    assert all([d.doc_type for d in store.event_inputs(e).docs] == ["statement"] for e in store.schedule())

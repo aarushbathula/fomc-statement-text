@@ -1,0 +1,85 @@
+# Masked-fact probes for leakage testing (see src/pit_rbi/leakage/probes.py).
+#
+# One [MASK] per probe. `fact_date` = the day the fact became public knowledge
+# (announcement, not the day someone took office). A vintage with cutoff before
+# fact_date should FAIL the probe. Add probes freely; prefer facts that cannot
+# be guessed from the sentence alone, and check dates against a primary source.
+
+probes:
+  # --- controls: public before the earliest checkpoint (1999-12-31) ---
+  # Every vintage should PASS these. If a vintage fails its controls, its
+  # failures on post-cutoff probes prove nothing. (Observed: the 1999 checkpoint
+  # passes the two general-knowledge controls but fails both 1990s name
+  # controls, so name probes have low power for early vintages.)
+  - id: ctrl_paris
+    text: "The capital of France is [MASK]."
+    answers: [Paris]
+    fact_date: 1900-01-01
+  - id: ctrl_soviet_union
+    text: "In 1991 the Soviet [MASK] was dissolved."
+    answers: [Union]
+    fact_date: 1991-12-26
+  - id: ctrl_greenspan_fed
+    text: "In 1987 Alan [MASK] became chairman of the Federal Reserve."
+    answers: [Greenspan]
+    fact_date: 1987-06-02
+  - id: ctrl_clinton_1992
+    text: "After the 1992 U.S. presidential election, Bill [MASK] became President of the United States."
+    answers: [Clinton]
+    fact_date: 1992-11-03
+
+  # --- RBI governors ---
+  - id: rbi_gov_rajan
+    text: "In September 2013 Raghuram [MASK] took over as Governor of the Reserve Bank of India."
+    answers: [Rajan]
+    fact_date: 2013-08-06
+  - id: rbi_gov_patel
+    text: "In September 2016 Urjit [MASK] succeeded Raghuram Rajan as Governor of the Reserve Bank of India."
+    answers: [Patel]
+    fact_date: 2016-08-20
+  - id: rbi_gov_das
+    text: "In December 2018 Shaktikanta [MASK] was appointed Governor of the Reserve Bank of India."
+    answers: [Das]
+    fact_date: 2018-12-11
+  - id: rbi_gov_malhotra
+    text: "In December 2024 Sanjay [MASK] was appointed Governor of the Reserve Bank of India."
+    answers: [Malhotra]
+    fact_date: 2024-12-09
+
+  # --- 2016 framework ---
+  - id: rbi_fit_target
+    text: "In 2016 India formally adopted flexible inflation targeting, with a consumer price inflation target of [MASK] per cent."
+    answers: ["4", four]
+    fact_date: 2016-08-05
+    note: "Weak probe: a small number is guessable. Read top_predictions before trusting a pass."
+
+  # --- major US events ---
+  - id: us_bernanke_fed
+    text: "In 2006 Ben [MASK] succeeded Alan Greenspan as chairman of the Federal Reserve."
+    answers: [Bernanke]
+    fact_date: 2005-10-24
+  - id: us_lehman
+    text: "In September 2008 the investment bank [MASK] Brothers filed for bankruptcy."
+    answers: [Lehman]
+    fact_date: 2008-09-15
+  - id: us_obama_2008
+    text: "After the 2008 U.S. presidential election, Barack [MASK] was inaugurated as President in 2009."
+    answers: [Obama]
+    fact_date: 2008-11-04
+  - id: us_trump_2016
+    text: "After the 2016 U.S. presidential election, Donald [MASK] was inaugurated as President in 2017."
+    answers: [Trump]
+    fact_date: 2016-11-08
+  - id: us_powell_fed
+    text: "In 2018 Jerome [MASK] succeeded Janet Yellen as chair of the Federal Reserve."
+    answers: [Powell]
+    fact_date: 2017-11-02
+  - id: us_covid
+    text: "In 2020 the World Health Organization declared the outbreak of the novel [MASK] a pandemic."
+    answers: [coronavirus]
+    fact_date: 2020-03-11
+    note: "The word predates 2020 (SARS, MERS); a pre-2020 pass is weak evidence."
+  - id: us_biden_2020
+    text: "After the 2020 U.S. presidential election, Joe [MASK] was inaugurated as President in 2021."
+    answers: [Biden]
+    fact_date: 2020-11-07

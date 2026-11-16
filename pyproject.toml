@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pit-rbi"
+version = "0.1.0"
+description = "Point-in-time (zero-lookahead) text measurement of RBI monetary policy communication"
+# Target is Python 3.11+. The floor is 3.9 only so the project can reuse the
+# torch/transformers already installed for this machine's system Python; the
+# code avoids 3.10+ only syntax for that reason. Raise to >=3.11 when you move.
+requires-python = ">=3.9"
+dependencies = [
+    "torch",
+    "transformers>=4.48",   # first release with ModernBERT (ChronoBERT's architecture)
+    "huggingface_hub",
+    "pandas",
+    "pyarrow",
+    "numpy",
+    "scikit-learn",
+    "gensim",
+    "pydantic>=2",
+    "typer",
+    "pyyaml",
+    "pypdf",
+    "beautifulsoup4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis"]
+
+[project.scripts]
+pit-rbi = "pit_rbi.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore:urllib3 v2 only supports OpenSSL"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py39"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

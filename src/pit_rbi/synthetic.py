@@ -63,12 +63,18 @@ def generate(data_dir: Path, start_year: int = 2017, end_year: int = 2024, seed:
 
             (raw / f"SYNTHETIC_{when:%Y-%m-%d}_statement.txt").write_text(f"{MARKER}\n{body(14)}\n")
             (raw / f"SYNTHETIC_{when:%Y-%m-%d}_minutes.txt").write_text(f"{MARKER}\n{body(24)}\n")
-            target = float(rng.normal(0, 5))
+            # Fake decision: the rate moves with tone, the stated stance changes at
+            # the extremes. The fake target surprise is independent noise, i.e.
+            # orthogonal to the fake path surprise, as the real factors are.
+            rate_change = 25 * int(np.clip(round(1.5 * tone + float(rng.normal(0, 0.5))), -2, 2))
+            stance = "tighter" if tone > 0.6 else "looser" if tone < -0.6 else "none"
             rows.append(
                 {
                     "event_datetime": when.isoformat(),
-                    "target": round(target, 3),
-                    "path": round(4.0 * tone + 0.3 * target + float(rng.normal(0, 1.5)), 3),
+                    "target": round(float(rng.normal(0, 5)), 3),
+                    "path": round(4.0 * tone + 0.02 * rate_change + float(rng.normal(0, 1.5)), 3),
+                    "rate_change_bps": rate_change,
+                    "stance_change": stance,
                     "synthetic": True,
                 }
             )

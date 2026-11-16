@@ -1,13 +1,20 @@
 """Split long documents into overlapping token windows.
 
-Chunking always uses the tokenizer of the checkpoint that will embed the text.
-That matters for lookahead: a tokenizer is itself a fitted artefact (its
-vocabulary was learned from a corpus), so a 2010 event must be tokenised by its
-own vintage's tokenizer, not by a later one.
+Chunking always uses the tokenizer shipped with the checkpoint that will embed
+the text, so the pipeline never substitutes a later tokenizer on its own.
+
+Caveat, checked on the Hub: every ChronoBERT vintage ships the *same*
+tokenizer file, and its vocabulary was fit on modern text (" Obama", " Biden",
+" COVID" and " Brexit" are single tokens even in the 1999 checkpoint). The
+tokenizer is therefore not point-in-time. What that leaks is only where
+word-piece boundaries fall; the embeddings of those tokens were trained on
+pre-cutoff text. Nothing in this repo can fix it, so it is documented instead.
 
 ``window`` counts tokens *including* the two special tokens added to each
-chunk, so a chunk is never longer than the model's limit. ChronoBERT declares a
-limit of 8,192 (it is a ModernBERT); the default window is 1,024 by choice.
+chunk, so a chunk is never longer than the model's limit. The default is 1,024.
+The checkpoints declare a maximum of 8,192, but that number is inherited from
+the ModernBERT architecture config and is probably not the sequence length the
+ChronoBERT vintages were pretrained with, so longer windows are untested ground.
 """
 from __future__ import annotations
 

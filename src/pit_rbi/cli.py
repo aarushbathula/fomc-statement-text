@@ -18,7 +18,7 @@ from .chunking import ChunkConfig
 from .config import Config, load_config
 from .embed import EmbeddingCache, EmbeddingFeaturizer, embed_documents, get_encoder
 from .ingest.rbi import ingest_raw, load_documents, save_documents
-from .ingest.surprises import load_surprises
+from .ingest.surprises import decision_feature_names, load_surprises, require_decision_columns
 from .vintages import get_registry
 
 app = typer.Typer(add_completion=False, help=__doc__)
@@ -49,12 +49,15 @@ def _ingest(cfg: Config, synthetic: bool) -> Path:
 
 def _first_test(cfg: Config, documents: Path) -> pd.DataFrame:
     docs = load_documents(documents)
-    surprises = load_surprises(cfg.paths.surprises, cfg.label_lag, cfg.timezone)
+    ft = cfg.first_test
+    surprises = load_surprises(cfg.paths.surprises, cfg.label_lag, cfg.timezone, ft.decision_categoricals)
+    decision = decision_feature_names(ft.decision_columns, ft.decision_categoricals)
+    require_decision_columns(surprises, decision)
     store = Store(
         docs,
         surprises,
-        target_column=cfg.first_test.target,
-        decision_columns=cfg.first_test.decision_columns,
+        target_column=ft.target,
+        decision_columns=decision,
         input_doc_types=cfg.events.input_doc_types,
         input_tolerance=cfg.input_tolerance,
         local_tz=cfg.timezone,
@@ -84,8 +87,8 @@ def _first_test(cfg: Config, documents: Path) -> pd.DataFrame:
         )
     else:
         log.warning("unconstrained (contaminated) benchmark disabled in this run")
-    spec = RegressionSpec(tuple(cfg.first_test.decision_columns), tuple(cfg.expanding.alphas),
-                          cfg.expanding.cv_splits, cfg.expanding.min_train)
+    spec = RegressionSpec(tuple(decision), tuple(cfg.expanding.alphas), cfg.expanding.cv_splits,
+                          cfg.expanding.min_train, ft.orthogonality_warn_below)
     table, preds = run_first_test(store, featurizers, spec)
 
     prefix = "SYNTHETIC_" if store.synthetic else ""
@@ -124,34 +127,68 @@ def first_test(config: Path = Path("config.yaml")):
 def probes(
     vintage: Optional[List[str]] = typer.Option(None, help="repo id(s); repeatable"),
     all_vintages: bool = typer.Option(False, "--all", help="every checkpoint (~600 MB download each)"),
-    top_k: int = 5,
+    mode: str = typer.Option("l2r", help="l2r (chain rule) or single (plain pseudo-log-likelihood)"),
     config: Path = Path("config.yaml"),
 ):
-    """Masked-fact leakage probes: vintage x probe table, post-cutoff passes flagged."""
-    from .leakage.probes import HFMaskFiller, load_probes, pivot, run_probes, summarise
+    """Contrastive leakage probes: vintage x probe matrix of P(true | candidates)."""
+    from .leakage.probes import (
+        HFContrastiveScorer,
+        controls_summary,
+        load_probes,
+        matrix,
+        run_probes,
+        signature,
+    )
 
     cfg = _setup(config)
     registry = _registry(cfg)
     chosen = registry if all_vintages else [v for v in registry if v.repo_id in (vintage or [cfg.vintages.confirmed])]
     if not chosen:
         raise typer.BadParameter("no matching vintage in the registry")
-    results = run_probes(chosen, load_probes(cfg.paths.probes), partial(HFMaskFiller, device=cfg.device), top_k)
-    cfg.paths.processed.mkdir(parents=True, exist_ok=True)
-    results.to_csv(cfg.paths.processed / "leakage_probes.csv", index=False)
-    typer.echo(pivot(results).T.to_string())
-    typer.echo("\n" + summarise(results).to_string(index=False))
-    flagged = results[results.flag]
-    if len(flagged):
-        typer.echo("\nFLAGGED (post-cutoff probe answered correctly):")
-        typer.echo(flagged[["vintage", "probe", "fact_date", "top_predictions"]].to_string(index=False))
+    out = cfg.paths.processed
+    out.mkdir(parents=True, exist_ok=True)
+    suffix = "" if mode == "l2r" else f"_{mode}"
+
+    def checkpoint(partial_results: pd.DataFrame) -> None:  # keep progress if a download fails midway
+        partial_results.to_csv(out / f"leakage_probes{suffix}.csv", index=False)
+        log.info("probed %s", partial_results["vintage"].iloc[-1])
+
+    results = run_probes(chosen, load_probes(cfg.paths.probes),
+                         partial(HFContrastiveScorer, device=cfg.device, mode=mode), on_vintage=checkpoint)
+    grid = matrix(results)
+    grid.to_csv(out / f"leakage_probes_matrix{suffix}.csv")
+    matrix(results, "p_true").to_csv(out / f"leakage_probes_matrix_raw{suffix}.csv")
+    signature(results).to_csv(out / f"leakage_probes_signature{suffix}.csv", index=False)
+    with pd.option_context("display.width", 250, "display.max_columns", 50):
+        typer.echo("Prior-adjusted P(true | candidates); rows = probes, columns = vintage cutoff year")
+        typer.echo(grid.T.rename(columns=lambda c: f"{c.year % 100:02d}").round(2).to_string())
+        typer.echo("\nPer probe, vintages before vs after the fact (prior-adjusted):")
+        typer.echo(signature(results).round(3).to_string(index=False))
+        typer.echo("\nControls per vintage (prior-adjusted | raw):")
+        both = controls_summary(results).merge(controls_summary(results, "p_true"), on=["cutoff", "n_controls"],
+                                               suffixes=("", "_raw"))
+        typer.echo(both.round(3).to_string(index=False))
+        flagged = results[results.flag]
+        if len(flagged):
+            typer.echo("\nFLAGGED (fact dated after cutoff, prior-adjusted P(true) >= 0.5):")
+            cols = ["cutoff", "probe", "fact_date", "p_true_adj", "p_true", "chance"]
+            typer.echo(flagged[cols].round(3).to_string(index=False))
+    typer.echo(f"\nwritten to {out}/leakage_probes*{suffix}.csv")
 
 
 @app.command()
-def smoke(config: Path = Path("config.yaml")):
+def smoke(
+    with_unconstrained: bool = typer.Option(
+        False, "--with-unconstrained", help="also run the CONTAMINATED benchmark (downloads its encoder, ~600 MB)"
+    ),
+    config: Path = Path("config.yaml"),
+):
     """End-to-end run on SYNTHETIC data with the 1999 checkpoint only."""
     from .synthetic import generate
 
     cfg = _setup(config).for_smoke()
+    if with_unconstrained:
+        cfg = cfg.model_copy(update={"unconstrained": cfg.unconstrained.model_copy(update={"enabled": True})})
     typer.echo(SYNTHETIC_BANNER)
     generate(cfg.smoke.data_dir, tz=cfg.timezone)
     documents = _ingest(cfg, synthetic=True)

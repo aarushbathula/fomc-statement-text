@@ -93,6 +93,8 @@ class ExpandingCfg(_Cfg):
 class FirstTestCfg(_Cfg):
     target: str
     decision_columns: List[str]
+    decision_categoricals: Dict[str, List[str]] = Field(default_factory=dict)
+    orthogonality_warn_below: float = Field(default=0.05, ge=0)
 
 
 class SmokeCfg(_Cfg):

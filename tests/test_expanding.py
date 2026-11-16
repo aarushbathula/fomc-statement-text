@@ -13,7 +13,14 @@ from hypothesis import strategies as st
 from conftest import WORDS, make_doc, make_world
 from pit_rbi.asof import LookaheadError, Store
 from pit_rbi.baselines.tfidf import TfidfFeaturizer
-from pit_rbi.models.expanding import RidgeWindowModel, oos_r2, run_expanding, score, select_alpha
+from pit_rbi.models.expanding import (
+    RidgeWindowModel,
+    decision_correlations,
+    oos_r2,
+    run_expanding,
+    score,
+    select_alpha,
+)
 
 N, MIN_TRAIN = 12, 4
 texts = st.lists(st.sampled_from(WORDS + ["pandemic", "taper", "moratorium"]), min_size=3, max_size=30).map(" ".join)
@@ -140,3 +147,32 @@ def test_score_and_r2(store):
     assert scored.y_true.notna().all()
     perfect = scored.assign(y_pred=scored.y_true)
     assert oos_r2(perfect) == 1.0 and oos_r2(scored.assign(y_pred=scored.y_bench)) == 0.0
+
+
+def test_warns_once_when_a_decision_column_is_orthogonal_to_the_target(caplog):
+    """`target` is drawn independently of `path`: orthogonal by construction."""
+    rng = np.random.default_rng(0)
+    docs, surs = make_world(n=40, seed=5, with_minutes=False)
+    path = rng.normal(size=40)
+    path[:38] -= path[:38].mean()
+    z = rng.normal(size=38)
+    z -= z.mean()
+    # exactly orthogonal to path on the first 38 events; zeros afterwards keep it so
+    target = np.concatenate([z - (z @ path[:38]) / (path[:38] @ path[:38]) * path[:38], [0.0, 0.0]])
+    surs = [s.model_copy(update={"target": float(t), "path": float(p), "extras": {"rate": float(p + 0.5 * e)}})
+            for s, t, p, e in zip(surs, target, path, rng.normal(size=40))]
+    store = Store(docs, surs, decision_columns=("target", "rate"))
+    with caplog.at_level(logging.WARNING, logger="pit_rbi.models.expanding"):
+        preds = run_expanding(store, RidgeWindowModel(["target", "rate"]), min_train=38)
+    warnings = [r.getMessage() for r in caplog.records if "decision column" in r.getMessage()]
+    assert len(warnings) == 1 and "'target'" in warnings[0] and "0.05" in warnings[0]  # once, not per window
+    assert [json.loads(p)["near_orthogonal"] for p in preds.params] == ["target", "target"]
+
+
+def test_constant_decision_column_is_flagged_and_correlated_one_is_not():
+    X = np.column_stack([np.ones(10), np.arange(10.0)])
+    y = np.arange(10.0) * 2 + 1
+    r = decision_correlations(X, y, ["const", "trend"])
+    assert np.isnan(r["const"]) and r["trend"] == pytest.approx(1.0)
+    m = RidgeWindowModel(["const", "trend"])
+    assert m._check_decision_columns(X, y) == ["const"]

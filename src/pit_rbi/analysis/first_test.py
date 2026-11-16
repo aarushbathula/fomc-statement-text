@@ -15,6 +15,14 @@ window from ``AsOf(t)``, so the gain cannot come from lookahead, except for the
 row explicitly labelled CONTAMINATED, whose encoder has seen the future. The
 Chrono-vs-CONTAMINATED difference is the contamination estimate.
 
+The decision regressors come from the surprise CSV and are set in config.yaml
+(``first_test.decision_columns`` / ``decision_categoricals``). The default is
+the actual policy-rate change plus a stance-change categorical. The *target
+surprise* is deliberately not the default: the path factor is orthogonal to the
+target factor by construction, so "beyond the target surprise" would be an
+empty hurdle. The model warns when a decision column is near-orthogonal to the
+dependent variable on a training window.
+
 To change the regression, edit ``RegressionSpec`` / ``make_model``; the harness
 does not care what the model is as long as it fits through ``AsOf``.
 """
@@ -31,13 +39,18 @@ from ..models.expanding import Featurizer, RidgeWindowModel, WindowModel, oos_r2
 
 @dataclass(frozen=True)
 class RegressionSpec:
-    decision_columns: Tuple[str, ...] = ("target",)
+    # Names of decision regressors on each event (see
+    # ingest.surprises.decision_feature_names). No default on purpose: "the
+    # rate decision" is a modelling choice that should be visible at the call.
+    decision_columns: Tuple[str, ...]
     alphas: Tuple[float, ...] = (0.01, 0.1, 1.0, 10.0, 100.0)
     cv_splits: int = 3
     min_train: int = 24
+    orthogonality_warn_below: float = 0.05
 
     def make_model(self, featurizer: Optional[Featurizer]) -> WindowModel:
-        return RidgeWindowModel(self.decision_columns, featurizer, self.alphas, self.cv_splits)
+        return RidgeWindowModel(self.decision_columns, featurizer, self.alphas, self.cv_splits,
+                                self.orthogonality_warn_below)
 
 
 def run_first_test(store: Store, featurizers: Sequence[Featurizer], spec: RegressionSpec) -> Tuple[pd.DataFrame, pd.DataFrame]:
@@ -54,6 +67,7 @@ def run_first_test(store: Store, featurizers: Sequence[Featurizer], spec: Regres
             {
                 "measure": f.name,
                 "target": store.target_column,
+                "decision": "+".join(spec.decision_columns),
                 "n_oos": len(full),
                 "r2_decision_only": r2_a,
                 "r2_decision_plus_text": r2_b,

@@ -71,7 +71,16 @@ expanding:
 
 first_test:
   target: path              # column of the surprise CSV to explain
-  decision_columns: [target]  # "the rate decision": regressors known at the event
+  # "The rate decision": regressors known at the announcement, taken from the
+  # surprise CSV. Default is the actual policy-rate change plus the change in
+  # stated stance. NOT the target surprise: the path factor is orthogonal to it
+  # by construction, so it would be an empty control.
+  decision_columns: [rate_change_bps]          # numeric CSV columns
+  decision_categoricals:                       # categorical CSV columns
+    stance_change: [none, tighter, looser]     # allowed values; first = reference level
+  # Warn when a decision column has |corr| below this with the dependent
+  # variable on a training window (or is constant there).
+  orthogonality_warn_below: 0.05
 
 smoke:                      # overrides applied by `pit-rbi smoke` (synthetic data only)
   data_dir: data/smoke

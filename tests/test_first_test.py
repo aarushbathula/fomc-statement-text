@@ -22,10 +22,11 @@ def test_first_test_table_has_all_measures_and_labels(store, tmp_path):
         LdaFeaturizer(num_topics=3, passes=1, no_below=1),
         unconstrained_featurizer("some/modern", embedder, 3, ["statement"]),
     ]
-    table, preds = run_first_test(store, feats, RegressionSpec(min_train=8, alphas=(1.0, 10.0)))
+    table, preds = run_first_test(store, feats, RegressionSpec(("target",), min_train=8, alphas=(1.0, 10.0)))
     assert table.measure.tolist() == ["chrono", "tfidf", "lda", CONTAMINATED_NAME]
     assert (table.n_oos == 8).all() and table.synthetic_data.all()
     assert table.point_in_time.tolist() == [True, True, True, False]
+    assert (table.decision == "target").all()
     assert table[["r2_decision_only", "r2_decision_plus_text", "r2_gain"]].notna().all().all()
     assert table.r2_decision_only.nunique() == 1  # same benchmark for every measure
     assert set(preds.measure) == {"decision_only", *table.measure}

@@ -76,9 +76,12 @@ class RidgeWindowModel:
         featurizer: Optional[Featurizer] = None,
         alphas: Sequence[float] = (0.01, 0.1, 1.0, 10.0, 100.0),
         cv_splits: int = 3,
+        orthogonality_warn_below: float = 0.05,
     ):
         if not decision_columns and featurizer is None:
             raise ValueError("model has no regressors")
+        self.orthogonality_warn_below = orthogonality_warn_below
+        self._warned: set = set()
         self.decision_columns = tuple(decision_columns)
         self.featurizer = featurizer
         self.alphas = tuple(alphas)
@@ -98,12 +101,46 @@ class RidgeWindowModel:
             return np.hstack(parts)
 
         X = design(train)
+        weak = self._check_decision_columns(X, y)
         alpha = select_alpha(X, y, self.alphas, self.cv_splits)
         pipe = make_pipeline(StandardScaler(), Ridge(alpha=alpha)).fit(X, y)
-        meta = {"alpha": alpha, "n_features": int(X.shape[1])}
+        meta = {"alpha": alpha, "n_features": int(X.shape[1]), "near_orthogonal": ",".join(weak)}
         if text is not None:
             meta.update({f"text_{k}": v for k, v in text.meta.items()})
         return asof.stamp(lambda examples: pipe.predict(design(examples)), **meta)
+
+    def _check_decision_columns(self, X: np.ndarray, y: np.ndarray) -> List[str]:
+        """Flag decision columns that cannot act as a control for ``y``.
+
+        A regressor that is orthogonal to the dependent variable *by construction*
+        (the target factor vs the path factor) makes "text explains y beyond the
+        decision" trivially true. The check uses the training window only, so it
+        is itself point-in-time. Logged once per column; every window's flags are
+        in the prediction's ``params``.
+        """
+        weak = []
+        for c, r in decision_correlations(X, y, self.decision_columns).items():
+            if abs(r) >= self.orthogonality_warn_below:
+                continue
+            weak.append(c)
+            if c not in self._warned:
+                self._warned.add(c)
+                what = "is constant" if r != r else f"has |corr| = {abs(r):.3f} < {self.orthogonality_warn_below}"
+                log.warning(
+                    "decision column %r %s with the dependent variable on the training window (n=%d). "
+                    "If it is orthogonal to the target by construction it is not a usable control.",
+                    c, what, len(y),
+                )
+        return weak
+
+
+def decision_correlations(X: np.ndarray, y: np.ndarray, columns: Sequence[str]) -> dict:
+    """corr(column, y) on the rows given; NaN when either side is constant."""
+    out = {}
+    for j, c in enumerate(columns):
+        x = X[:, j]
+        out[c] = float(np.corrcoef(x, y)[0, 1]) if x.std() > 0 and y.std() > 0 else float("nan")
+    return out
 
 
 def run_expanding(store: Store, model: WindowModel, min_train: int, label: str = "") -> pd.DataFrame:

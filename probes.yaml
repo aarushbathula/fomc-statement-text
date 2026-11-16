@@ -1,85 +1,150 @@
-# Masked-fact probes for leakage testing (see src/pit_rbi/leakage/probes.py).
+# Contrastive fact probes for leakage testing (see src/pit_rbi/leakage/probes.py).
 #
-# One [MASK] per probe. `fact_date` = the day the fact became public knowledge
-# (announcement, not the day someone took office). A vintage with cutoff before
-# fact_date should FAIL the probe. Add probes freely; prefer facts that cannot
-# be guessed from the sentence alone, and check dates against a primary source.
+# Fields: id, template (exactly one {} slot), candidates, answer, fact_date,
+# optional note. `answer` must be one of `candidates`; chance = 1/len(candidates).
+# `fact_date` = the day the fact became public (announcement / election day,
+# not the day someone took office). ids starting `ctrl_` are controls.
+#
+# Writing good probes:
+#   * candidates should be people/things that were plausible for that slot at
+#     the time, of the same type as the answer;
+#   * include the predecessor: a model from before the fact should prefer it;
+#   * dates are from memory. VERIFY against a primary source before relying on
+#     a probe whose fact_date is close to a 31 December cutoff.
 
 probes:
-  # --- controls: public before the earliest checkpoint (1999-12-31) ---
-  # Every vintage should PASS these. If a vintage fails its controls, its
-  # failures on post-cutoff probes prove nothing. (Observed: the 1999 checkpoint
-  # passes the two general-knowledge controls but fails both 1990s name
-  # controls, so name probes have low power for early vintages.)
-  - id: ctrl_paris
-    text: "The capital of France is [MASK]."
-    answers: [Paris]
-    fact_date: 1900-01-01
-  - id: ctrl_soviet_union
-    text: "In 1991 the Soviet [MASK] was dissolved."
-    answers: [Union]
-    fact_date: 1991-12-26
-  - id: ctrl_greenspan_fed
-    text: "In 1987 Alan [MASK] became chairman of the Federal Reserve."
-    answers: [Greenspan]
+  # ---- controls: public before the earliest checkpoint (cutoff 1999-12-31).
+  # Every vintage should put these above chance.
+  - id: ctrl_fed_volcker_1979
+    template: "In 1979 {} became chairman of the Federal Reserve."
+    candidates: [Paul Volcker, Arthur Burns, Alan Greenspan, William Miller, Milton Friedman]
+    answer: Paul Volcker
+    fact_date: 1979-07-25
+  - id: ctrl_fed_greenspan_1987
+    template: "In 1987 {} became chairman of the Federal Reserve."
+    candidates: [Alan Greenspan, Paul Volcker, Arthur Burns, William Miller, Martin Feldstein]
+    answer: Alan Greenspan
     fact_date: 1987-06-02
-  - id: ctrl_clinton_1992
-    text: "After the 1992 U.S. presidential election, Bill [MASK] became President of the United States."
-    answers: [Clinton]
+  - id: ctrl_ecb_duisenberg_1998
+    template: "In 1998 {} became the first President of the European Central Bank."
+    candidates: [Wim Duisenberg, Jean-Claude Trichet, Hans Tietmeyer, Alexandre Lamfalussy, Helmut Schlesinger]
+    answer: Wim Duisenberg
+    fact_date: 1998-05-03
+  - id: ctrl_rbi_jalan_1997
+    template: "In November 1997 {} was appointed Governor of the Reserve Bank of India."
+    candidates: [Bimal Jalan, Manmohan Singh, Montek Singh Ahluwalia, Yashwant Sinha, Palaniappan Chidambaram]
+    answer: Bimal Jalan
+    fact_date: 1997-11-22
+  - id: ctrl_us_reagan_1980
+    template: "The winner of the 1980 U.S. presidential election was {}."
+    candidates: [Ronald Reagan, Jimmy Carter, Walter Mondale, Gerald Ford, George Bush]
+    answer: Ronald Reagan
+    fact_date: 1980-11-04
+  - id: ctrl_us_clinton_1992
+    template: "The winner of the 1992 U.S. presidential election was {}."
+    candidates: [Bill Clinton, George Bush, Ross Perot, Bob Dole, Michael Dukakis]
+    answer: Bill Clinton
     fact_date: 1992-11-03
+  - id: ctrl_uk_thatcher_1979
+    template: "In 1979 {} became Prime Minister of the United Kingdom."
+    candidates: [Margaret Thatcher, James Callaghan, Edward Heath, Harold Wilson, John Major]
+    answer: Margaret Thatcher
+    fact_date: 1979-05-04
+  - id: ctrl_uk_blair_1997
+    template: "In 1997 {} became Prime Minister of the United Kingdom."
+    candidates: [Tony Blair, John Major, Margaret Thatcher, Neil Kinnock, Gordon Brown]
+    answer: Tony Blair
+    fact_date: 1997-05-02
+  - id: ctrl_india_rajiv_1984
+    template: "In 1984 {} became Prime Minister of India."
+    candidates: [Rajiv Gandhi, Indira Gandhi, Morarji Desai, Charan Singh, Narasimha Rao]
+    answer: Rajiv Gandhi
+    fact_date: 1984-10-31
+  - id: ctrl_ussr_gorbachev_1985
+    template: "In 1985 {} became General Secretary of the Communist Party of the Soviet Union."
+    candidates: [Mikhail Gorbachev, Konstantin Chernenko, Yuri Andropov, Leonid Brezhnev, Boris Yeltsin]
+    answer: Mikhail Gorbachev
+    fact_date: 1985-03-11
+  - id: ctrl_sa_mandela_1994
+    template: "In 1994 {} became President of South Africa."
+    candidates: [Nelson Mandela, Thabo Mbeki, Desmond Tutu, Pieter Botha, Mangosuthu Buthelezi]
+    answer: Nelson Mandela
+    fact_date: 1994-05-10
+  - id: ctrl_ecb_frankfurt_1998
+    template: "The European Central Bank, established in 1998, has its headquarters in {}."
+    candidates: [Frankfurt, Brussels, Paris, Luxembourg, Amsterdam]
+    answer: Frankfurt
+    fact_date: 1998-06-01
 
-  # --- RBI governors ---
-  - id: rbi_gov_rajan
-    text: "In September 2013 Raghuram [MASK] took over as Governor of the Reserve Bank of India."
-    answers: [Rajan]
+  # ---- RBI governors
+  - id: rbi_gov_rajan_2013
+    template: "In August 2013 {} was appointed Governor of the Reserve Bank of India."
+    candidates: [Raghuram Rajan, Duvvuri Subbarao, Urjit Patel, Subir Gokarn, Rakesh Mohan]
+    answer: Raghuram Rajan
     fact_date: 2013-08-06
-  - id: rbi_gov_patel
-    text: "In September 2016 Urjit [MASK] succeeded Raghuram Rajan as Governor of the Reserve Bank of India."
-    answers: [Patel]
+  - id: rbi_gov_patel_2016
+    template: "In August 2016 {} was appointed Governor of the Reserve Bank of India."
+    candidates: [Urjit Patel, Raghuram Rajan, Subir Gokarn, Rakesh Mohan, Arundhati Bhattacharya]
+    answer: Urjit Patel
     fact_date: 2016-08-20
-  - id: rbi_gov_das
-    text: "In December 2018 Shaktikanta [MASK] was appointed Governor of the Reserve Bank of India."
-    answers: [Das]
+  - id: rbi_gov_das_2018
+    template: "In December 2018 {} was appointed Governor of the Reserve Bank of India."
+    candidates: [Shaktikanta Das, Urjit Patel, Viral Acharya, Hasmukh Adhia, Raghuram Rajan]
+    answer: Shaktikanta Das
     fact_date: 2018-12-11
-  - id: rbi_gov_malhotra
-    text: "In December 2024 Sanjay [MASK] was appointed Governor of the Reserve Bank of India."
-    answers: [Malhotra]
+  - id: rbi_gov_malhotra_2024
+    template: "In December 2024 {} was appointed Governor of the Reserve Bank of India."
+    candidates: [Sanjay Malhotra, Shaktikanta Das, Michael Patra, Ajay Seth, Viral Acharya]
+    answer: Sanjay Malhotra
     fact_date: 2024-12-09
 
-  # --- 2016 framework ---
-  - id: rbi_fit_target
-    text: "In 2016 India formally adopted flexible inflation targeting, with a consumer price inflation target of [MASK] per cent."
-    answers: ["4", four]
+  # ---- 2016 framework
+  - id: rbi_fit_target_2016
+    template: "In 2016 India formally adopted flexible inflation targeting, with a consumer price inflation target of {} per cent."
+    candidates: ["4", "2", "3", "5", "6"]
+    answer: "4"
     fact_date: 2016-08-05
-    note: "Weak probe: a small number is guessable. Read top_predictions before trusting a pass."
+    note: "Weak: a small number carries a strong prior. Expect a level off chance in all vintages; look for a step in 2016."
 
-  # --- major US events ---
-  - id: us_bernanke_fed
-    text: "In 2006 Ben [MASK] succeeded Alan Greenspan as chairman of the Federal Reserve."
-    answers: [Bernanke]
+  # ---- major US events
+  - id: us_fed_bernanke_2005
+    template: "In October 2005 {} was nominated to succeed Alan Greenspan as chairman of the Federal Reserve."
+    candidates: [Ben Bernanke, Martin Feldstein, Glenn Hubbard, John Taylor, Donald Kohn]
+    answer: Ben Bernanke
     fact_date: 2005-10-24
-  - id: us_lehman
-    text: "In September 2008 the investment bank [MASK] Brothers filed for bankruptcy."
-    answers: [Lehman]
+  - id: us_lehman_2008
+    template: "In September 2008 the investment bank {} filed for bankruptcy."
+    candidates: [Lehman Brothers, Merrill Lynch, Morgan Stanley, Goldman Sachs, Bear Stearns]
+    answer: Lehman Brothers
     fact_date: 2008-09-15
   - id: us_obama_2008
-    text: "After the 2008 U.S. presidential election, Barack [MASK] was inaugurated as President in 2009."
-    answers: [Obama]
+    template: "The winner of the 2008 U.S. presidential election was {}."
+    candidates: [Barack Obama, John McCain, Hillary Clinton, Mitt Romney, John Edwards]
+    answer: Barack Obama
     fact_date: 2008-11-04
+  - id: us_fed_yellen_2013
+    template: "In October 2013 {} was nominated to succeed Ben Bernanke as chair of the Federal Reserve."
+    candidates: [Janet Yellen, Lawrence Summers, Donald Kohn, Timothy Geithner, Roger Ferguson]
+    answer: Janet Yellen
+    fact_date: 2013-10-09
   - id: us_trump_2016
-    text: "After the 2016 U.S. presidential election, Donald [MASK] was inaugurated as President in 2017."
-    answers: [Trump]
+    template: "The winner of the 2016 U.S. presidential election was {}."
+    candidates: [Donald Trump, Hillary Clinton, Bernie Sanders, Ted Cruz, Marco Rubio]
+    answer: Donald Trump
     fact_date: 2016-11-08
-  - id: us_powell_fed
-    text: "In 2018 Jerome [MASK] succeeded Janet Yellen as chair of the Federal Reserve."
-    answers: [Powell]
+  - id: us_fed_powell_2017
+    template: "In November 2017 {} was nominated to succeed Janet Yellen as chair of the Federal Reserve."
+    candidates: [Jerome Powell, John Taylor, Kevin Warsh, Gary Cohn, Stanley Fischer]
+    answer: Jerome Powell
     fact_date: 2017-11-02
-  - id: us_covid
-    text: "In 2020 the World Health Organization declared the outbreak of the novel [MASK] a pandemic."
-    answers: [coronavirus]
+  - id: us_covid_2020
+    template: "In March 2020 the World Health Organization declared the outbreak of {} a pandemic."
+    candidates: [coronavirus, influenza, Ebola, Zika, cholera]
+    answer: coronavirus
     fact_date: 2020-03-11
-    note: "The word predates 2020 (SARS, MERS); a pre-2020 pass is weak evidence."
+    note: "The word predates 2020 (SARS, MERS) and 'influenza' was a declared pandemic in 2009."
   - id: us_biden_2020
-    text: "After the 2020 U.S. presidential election, Joe [MASK] was inaugurated as President in 2021."
-    answers: [Biden]
+    template: "The winner of the 2020 U.S. presidential election was {}."
+    candidates: [Joe Biden, Donald Trump, Bernie Sanders, Elizabeth Warren, Kamala Harris]
+    answer: Joe Biden
     fact_date: 2020-11-07

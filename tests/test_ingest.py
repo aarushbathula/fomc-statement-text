@@ -8,11 +8,42 @@ import pytest
 from pit_rbi.asof import Store
 from pit_rbi.config import load_config
 from pit_rbi.ingest.rbi import ingest_raw, load_documents, save_documents
-from pit_rbi.ingest.surprises import load_surprises
+from pit_rbi.ingest.surprises import decision_feature_names, load_surprises, require_decision_columns
 from pit_rbi.synthetic import MARKER, generate
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = load_config(ROOT / "config.yaml")
+
+
+DECISION = decision_feature_names(CFG.first_test.decision_columns, CFG.first_test.decision_categoricals)
+
+
+def test_default_decision_is_rate_change_and_stance_not_the_target_surprise():
+    assert DECISION == ["rate_change_bps", "stance_change=tighter", "stance_change=looser"]
+    assert "target" not in DECISION
+
+
+def test_categorical_decision_columns_use_fixed_levels(tmp_path):
+    p = tmp_path / "s.csv"
+    levels = {"stance_change": ["none", "tighter", "looser"]}
+    p.write_text("event_datetime,target,path,rate_change_bps,stance_change\n"
+                 "2019-02-07 10:00,1.5,-2.0,-25,looser\n2019-04-04 10:00,0,1,0,none\n")
+    a, b = load_surprises(p, timedelta(hours=24), categoricals=levels)
+    assert a.extras == {"rate_change_bps": -25.0, "stance_change=tighter": 0.0, "stance_change=looser": 1.0}
+    assert b.extras == {"rate_change_bps": 0.0, "stance_change=tighter": 0.0, "stance_change=looser": 0.0}
+    require_decision_columns([a, b], DECISION)
+    # a level the researcher did not declare is an error, never a new data-driven column
+    p.write_text("event_datetime,target,path,stance_change\n2019-02-07 10:00,1,1,hawkish\n")
+    with pytest.raises(ValueError, match="hawkish"):
+        load_surprises(p, timedelta(hours=24), categoricals=levels)
+    # undeclared text column, and a CSV without the configured regressors, both fail with the fix
+    with pytest.raises(ValueError, match="decision_categoricals"):
+        load_surprises(p, timedelta(hours=24))
+    p.write_text("event_datetime,target,path\n2019-02-07 10:00,1,1\n")
+    with pytest.raises(ValueError, match="stance_change"):
+        load_surprises(p, timedelta(hours=24), categoricals=levels)
+    with pytest.raises(ValueError, match="rate_change_bps"):
+        require_decision_columns(load_surprises(p, timedelta(hours=24)), DECISION)
 
 
 def write(d, name, text="Policy repo rate unchanged."):
@@ -78,9 +109,12 @@ def test_synthetic_data_is_marked_everywhere_and_roundtrips(tmp_path):
     docs = ingest_raw(tmp_path / "raw", CFG.ingest.release_defaults, synthetic=True)
     save_documents(docs, tmp_path / "docs.parquet")
     assert load_documents(tmp_path / "docs.parquet") == docs
-    surs = load_surprises(tmp_path / "surprises" / "SYNTHETIC_surprises.csv", CFG.label_lag)
+    surs = load_surprises(tmp_path / "surprises" / "SYNTHETIC_surprises.csv", CFG.label_lag,
+                          categoricals=CFG.first_test.decision_categoricals)
+    require_decision_columns(surs, DECISION)
     assert len(surs) == 32 and all(s.synthetic for s in surs) and all(d.synthetic for d in docs)
-    store = Store(docs, surs)
+    store = Store(docs, surs, decision_columns=DECISION)
     assert store.synthetic
+    assert set(dict(store.event_inputs(store.schedule()[0]).decision)) == set(DECISION)
     # every event found its statement, and only its statement
     assert all([d.doc_type for d in store.event_inputs(e).docs] == ["statement"] for e in store.schedule())

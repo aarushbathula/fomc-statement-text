@@ -45,9 +45,10 @@ chairs:
   - {name: Bernanke,  start: "2006-02-01", end: "2014-01-31"}
   - {name: Yellen,    start: "2014-02-03", end: "2018-02-03"}
   - {name: Powell,    start: "2018-02-05", end: "2026-05-15"}
-  # No local file names Powell's successor (voting lists stop after
-  # 2026-04-29). Fill in the name; the shading is drawn either way.
-  - {name: "Post-Powell (set name)", start: "2026-05-16", end: "2099-12-31"}
+  # Name supplied by the user (no local file names him: voting lists stop
+  # after 2026-04-29). Start date is the day after Powell's term ended;
+  # adjust if his swearing-in was later. No 2026 meeting falls in between.
+  - {name: Warsh,     start: "2026-05-16", end: "2099-12-31"}
 
 sequence:
   # How unscheduled statements enter the phrase history:

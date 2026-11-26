@@ -164,9 +164,9 @@ that bin becomes observable. Hovering a point shows its date, type, Chair and va
 because matplotlib is not installed and nothing could be downloaded. They follow
 the viewer's light or dark mode.
 
-**Chair after Powell:** no local file names Powell's successor. The voting lists
-stop after 2026-04-29. The last entry in `chairs` is a placeholder starting
-2026-05-16; put the name there.
+**Chair after Powell:** no local file names the successor (the voting lists stop after
+2026-04-29). The `Warsh` entry in `chairs` was supplied by hand and starts 2026-05-16,
+the day after Powell's term ended; no 2026 meeting falls between those dates.
 
 ## Tests
 

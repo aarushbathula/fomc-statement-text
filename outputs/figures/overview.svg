@@ -288,10 +288,10 @@
 <g><title>2026-01-28 (scheduled, Powell): 0.034</title><circle class="hit" cx="917.1" cy="198.2" r="7"/><circle class="pt" cx="917.1" cy="198.2" r="1.8"/></g>
 <g><title>2026-03-18 (scheduled, Powell): 0.061</title><circle class="hit" cx="921.6" cy="193.4" r="7"/><circle class="pt" cx="921.6" cy="193.4" r="1.8"/></g>
 <g><title>2026-04-29 (scheduled, Powell): 0.108</title><circle class="hit" cx="925.4" cy="185.2" r="7"/><circle class="pt" cx="925.4" cy="185.2" r="1.8"/></g>
-<g><title>2026-06-17 (scheduled, Post-Powell (set name)): 0.667</title><circle class="hit" cx="929.9" cy="88.0" r="7"/><circle class="pt" cx="929.9" cy="88.0" r="1.8"/></g>
-<g><title>2026-07-29 (scheduled, Post-Powell (set name)): 0.039</title><circle class="hit" cx="933.7" cy="197.2" r="7"/><circle class="pt" cx="933.7" cy="197.2" r="1.8"/></g>
-<g><title>2026-09-16 (scheduled, Post-Powell (set name)): 0.256</title><circle class="hit" cx="938.2" cy="159.5" r="7"/><circle class="pt" cx="938.2" cy="159.5" r="1.8"/></g>
-<g><title>2026-10-28 (scheduled, Post-Powell (set name)): 0.221</title><circle class="hit" cx="942.1" cy="165.5" r="7"/><circle class="pt" cx="942.1" cy="165.5" r="1.8"/></g>
+<g><title>2026-06-17 (scheduled, Warsh): 0.667</title><circle class="hit" cx="929.9" cy="88.0" r="7"/><circle class="pt" cx="929.9" cy="88.0" r="1.8"/></g>
+<g><title>2026-07-29 (scheduled, Warsh): 0.039</title><circle class="hit" cx="933.7" cy="197.2" r="7"/><circle class="pt" cx="933.7" cy="197.2" r="1.8"/></g>
+<g><title>2026-09-16 (scheduled, Warsh): 0.256</title><circle class="hit" cx="938.2" cy="159.5" r="7"/><circle class="pt" cx="938.2" cy="159.5" r="1.8"/></g>
+<g><title>2026-10-28 (scheduled, Warsh): 0.221</title><circle class="hit" cx="942.1" cy="165.5" r="7"/><circle class="pt" cx="942.1" cy="165.5" r="1.8"/></g>
 <text class="t1" x="46" y="248">Share of n-grams reused from the previous meeting</text>
 <rect class="band-a" x="46.0" y="260" width="203.2" height="174"/>
 <text class="t3" x="50.0" y="273">Greenspan</text>
@@ -562,10 +562,10 @@
 <g><title>2026-01-28 (scheduled, Powell): 0.869</title><circle class="hit" cx="917.1" cy="282.7" r="7"/><circle class="pt" cx="917.1" cy="282.7" r="1.8"/></g>
 <g><title>2026-03-18 (scheduled, Powell): 0.908</title><circle class="hit" cx="921.6" cy="276.1" r="7"/><circle class="pt" cx="921.6" cy="276.1" r="1.8"/></g>
 <g><title>2026-04-29 (scheduled, Powell): 0.870</title><circle class="hit" cx="925.4" cy="282.5" r="7"/><circle class="pt" cx="925.4" cy="282.5" r="1.8"/></g>
-<g><title>2026-06-17 (scheduled, Post-Powell (set name)): 0.240</title><circle class="hit" cx="929.9" cy="392.2" r="7"/><circle class="pt" cx="929.9" cy="392.2" r="1.8"/></g>
-<g><title>2026-07-29 (scheduled, Post-Powell (set name)): 0.957</title><circle class="hit" cx="933.7" cy="267.4" r="7"/><circle class="pt" cx="933.7" cy="267.4" r="1.8"/></g>
-<g><title>2026-09-16 (scheduled, Post-Powell (set name)): 0.580</title><circle class="hit" cx="938.2" cy="333.1" r="7"/><circle class="pt" cx="938.2" cy="333.1" r="1.8"/></g>
-<g><title>2026-10-28 (scheduled, Post-Powell (set name)): 0.678</title><circle class="hit" cx="942.1" cy="316.0" r="7"/><circle class="pt" cx="942.1" cy="316.0" r="1.8"/></g>
+<g><title>2026-06-17 (scheduled, Warsh): 0.240</title><circle class="hit" cx="929.9" cy="392.2" r="7"/><circle class="pt" cx="929.9" cy="392.2" r="1.8"/></g>
+<g><title>2026-07-29 (scheduled, Warsh): 0.957</title><circle class="hit" cx="933.7" cy="267.4" r="7"/><circle class="pt" cx="933.7" cy="267.4" r="1.8"/></g>
+<g><title>2026-09-16 (scheduled, Warsh): 0.580</title><circle class="hit" cx="938.2" cy="333.1" r="7"/><circle class="pt" cx="938.2" cy="333.1" r="1.8"/></g>
+<g><title>2026-10-28 (scheduled, Warsh): 0.678</title><circle class="hit" cx="942.1" cy="316.0" r="7"/><circle class="pt" cx="942.1" cy="316.0" r="1.8"/></g>
 <text class="t1" x="46" y="478">Share of revived n-grams (all dormancy)</text>
 <rect class="band-a" x="46.0" y="490" width="203.2" height="174"/>
 <text class="t3" x="50.0" y="503">Greenspan</text>
@@ -836,10 +836,10 @@
 <g><title>2026-01-28 (scheduled, Powell): 0.097</title><circle class="hit" cx="917.1" cy="621.8" r="7"/><circle class="pt" cx="917.1" cy="621.8" r="1.8"/></g>
 <g><title>2026-03-18 (scheduled, Powell): 0.031</title><circle class="hit" cx="921.6" cy="650.4" r="7"/><circle class="pt" cx="921.6" cy="650.4" r="1.8"/></g>
 <g><title>2026-04-29 (scheduled, Powell): 0.022</title><circle class="hit" cx="925.4" cy="654.6" r="7"/><circle class="pt" cx="925.4" cy="654.6" r="1.8"/></g>
-<g><title>2026-06-17 (scheduled, Post-Powell (set name)): 0.093</title><circle class="hit" cx="929.9" cy="623.5" r="7"/><circle class="pt" cx="929.9" cy="623.5" r="1.8"/></g>
-<g><title>2026-07-29 (scheduled, Post-Powell (set name)): 0.004</title><circle class="hit" cx="933.7" cy="662.5" r="7"/><circle class="pt" cx="933.7" cy="662.5" r="1.8"/></g>
-<g><title>2026-09-16 (scheduled, Post-Powell (set name)): 0.164</title><circle class="hit" cx="938.2" cy="592.6" r="7"/><circle class="pt" cx="938.2" cy="592.6" r="1.8"/></g>
-<g><title>2026-10-28 (scheduled, Post-Powell (set name)): 0.100</title><circle class="hit" cx="942.1" cy="620.3" r="7"/><circle class="pt" cx="942.1" cy="620.3" r="1.8"/></g>
+<g><title>2026-06-17 (scheduled, Warsh): 0.093</title><circle class="hit" cx="929.9" cy="623.5" r="7"/><circle class="pt" cx="929.9" cy="623.5" r="1.8"/></g>
+<g><title>2026-07-29 (scheduled, Warsh): 0.004</title><circle class="hit" cx="933.7" cy="662.5" r="7"/><circle class="pt" cx="933.7" cy="662.5" r="1.8"/></g>
+<g><title>2026-09-16 (scheduled, Warsh): 0.164</title><circle class="hit" cx="938.2" cy="592.6" r="7"/><circle class="pt" cx="938.2" cy="592.6" r="1.8"/></g>
+<g><title>2026-10-28 (scheduled, Warsh): 0.100</title><circle class="hit" cx="942.1" cy="620.3" r="7"/><circle class="pt" cx="942.1" cy="620.3" r="1.8"/></g>
 <text class="t1" x="46" y="708">Share revived after 1-4 dormant meetings</text>
 <rect class="band-a" x="46.0" y="720" width="203.2" height="174"/>
 <text class="t3" x="50.0" y="733">Greenspan</text>
@@ -1112,10 +1112,10 @@
 <g><title>2026-01-28 (scheduled, Powell): 0.076</title><circle class="hit" cx="917.1" cy="860.7" r="7"/><circle class="pt" cx="917.1" cy="860.7" r="1.8"/></g>
 <g><title>2026-03-18 (scheduled, Powell): 0.002</title><circle class="hit" cx="921.6" cy="893.2" r="7"/><circle class="pt" cx="921.6" cy="893.2" r="1.8"/></g>
 <g><title>2026-04-29 (scheduled, Powell): 0.003</title><circle class="hit" cx="925.4" cy="892.6" r="7"/><circle class="pt" cx="925.4" cy="892.6" r="1.8"/></g>
-<g><title>2026-06-17 (scheduled, Post-Powell (set name)): 0.000</title><circle class="hit" cx="929.9" cy="894.0" r="7"/><circle class="pt" cx="929.9" cy="894.0" r="1.8"/></g>
-<g><title>2026-07-29 (scheduled, Post-Powell (set name)): 0.004</title><circle class="hit" cx="933.7" cy="892.5" r="7"/><circle class="pt" cx="933.7" cy="892.5" r="1.8"/></g>
-<g><title>2026-09-16 (scheduled, Post-Powell (set name)): 0.000</title><circle class="hit" cx="938.2" cy="894.0" r="7"/><circle class="pt" cx="938.2" cy="894.0" r="1.8"/></g>
-<g><title>2026-10-28 (scheduled, Post-Powell (set name)): 0.083</title><circle class="hit" cx="942.1" cy="857.9" r="7"/><circle class="pt" cx="942.1" cy="857.9" r="1.8"/></g>
+<g><title>2026-06-17 (scheduled, Warsh): 0.000</title><circle class="hit" cx="929.9" cy="894.0" r="7"/><circle class="pt" cx="929.9" cy="894.0" r="1.8"/></g>
+<g><title>2026-07-29 (scheduled, Warsh): 0.004</title><circle class="hit" cx="933.7" cy="892.5" r="7"/><circle class="pt" cx="933.7" cy="892.5" r="1.8"/></g>
+<g><title>2026-09-16 (scheduled, Warsh): 0.000</title><circle class="hit" cx="938.2" cy="894.0" r="7"/><circle class="pt" cx="938.2" cy="894.0" r="1.8"/></g>
+<g><title>2026-10-28 (scheduled, Warsh): 0.083</title><circle class="hit" cx="942.1" cy="857.9" r="7"/><circle class="pt" cx="942.1" cy="857.9" r="1.8"/></g>
 <text class="t1" x="46" y="938">Share revived after 5-12 dormant meetings</text>
 <rect class="band-a" x="46.0" y="950" width="203.2" height="174"/>
 <text class="t3" x="50.0" y="963">Greenspan</text>
@@ -1388,10 +1388,10 @@
 <g><title>2026-01-28 (scheduled, Powell): 0.006</title><circle class="hit" cx="917.1" cy="1120.1" r="7"/><circle class="pt" cx="917.1" cy="1120.1" r="1.8"/></g>
 <g><title>2026-03-18 (scheduled, Powell): 0.000</title><circle class="hit" cx="921.6" cy="1124.0" r="7"/><circle class="pt" cx="921.6" cy="1124.0" r="1.8"/></g>
 <g><title>2026-04-29 (scheduled, Powell): 0.002</title><circle class="hit" cx="925.4" cy="1122.8" r="7"/><circle class="pt" cx="925.4" cy="1122.8" r="1.8"/></g>
-<g><title>2026-06-17 (scheduled, Post-Powell (set name)): 0.011</title><circle class="hit" cx="929.9" cy="1116.5" r="7"/><circle class="pt" cx="929.9" cy="1116.5" r="1.8"/></g>
-<g><title>2026-07-29 (scheduled, Post-Powell (set name)): 0.000</title><circle class="hit" cx="933.7" cy="1124.0" r="7"/><circle class="pt" cx="933.7" cy="1124.0" r="1.8"/></g>
-<g><title>2026-09-16 (scheduled, Post-Powell (set name)): 0.092</title><circle class="hit" cx="938.2" cy="1060.2" r="7"/><circle class="pt" cx="938.2" cy="1060.2" r="1.8"/></g>
-<g><title>2026-10-28 (scheduled, Post-Powell (set name)): 0.000</title><circle class="hit" cx="942.1" cy="1124.0" r="7"/><circle class="pt" cx="942.1" cy="1124.0" r="1.8"/></g>
+<g><title>2026-06-17 (scheduled, Warsh): 0.011</title><circle class="hit" cx="929.9" cy="1116.5" r="7"/><circle class="pt" cx="929.9" cy="1116.5" r="1.8"/></g>
+<g><title>2026-07-29 (scheduled, Warsh): 0.000</title><circle class="hit" cx="933.7" cy="1124.0" r="7"/><circle class="pt" cx="933.7" cy="1124.0" r="1.8"/></g>
+<g><title>2026-09-16 (scheduled, Warsh): 0.092</title><circle class="hit" cx="938.2" cy="1060.2" r="7"/><circle class="pt" cx="938.2" cy="1060.2" r="1.8"/></g>
+<g><title>2026-10-28 (scheduled, Warsh): 0.000</title><circle class="hit" cx="942.1" cy="1124.0" r="7"/><circle class="pt" cx="942.1" cy="1124.0" r="1.8"/></g>
 <text class="t1" x="46" y="1168">Share revived after 13+ dormant meetings</text>
 <rect class="band-a" x="46.0" y="1180" width="203.2" height="174"/>
 <text class="t3" x="50.0" y="1193">Greenspan</text>
@@ -1664,10 +1664,10 @@
 <g><title>2026-01-28 (scheduled, Powell): 0.015</title><circle class="hit" cx="917.1" cy="1336.7" r="7"/><circle class="pt" cx="917.1" cy="1336.7" r="1.8"/></g>
 <g><title>2026-03-18 (scheduled, Powell): 0.030</title><circle class="hit" cx="921.6" cy="1319.6" r="7"/><circle class="pt" cx="921.6" cy="1319.6" r="1.8"/></g>
 <g><title>2026-04-29 (scheduled, Powell): 0.017</title><circle class="hit" cx="925.4" cy="1334.7" r="7"/><circle class="pt" cx="925.4" cy="1334.7" r="1.8"/></g>
-<g><title>2026-06-17 (scheduled, Post-Powell (set name)): 0.082</title><circle class="hit" cx="929.9" cy="1258.4" r="7"/><circle class="pt" cx="929.9" cy="1258.4" r="1.8"/></g>
-<g><title>2026-07-29 (scheduled, Post-Powell (set name)): 0.000</title><circle class="hit" cx="933.7" cy="1354.0" r="7"/><circle class="pt" cx="933.7" cy="1354.0" r="1.8"/></g>
-<g><title>2026-09-16 (scheduled, Post-Powell (set name)): 0.073</title><circle class="hit" cx="938.2" cy="1269.9" r="7"/><circle class="pt" cx="938.2" cy="1269.9" r="1.8"/></g>
-<g><title>2026-10-28 (scheduled, Post-Powell (set name)): 0.017</title><circle class="hit" cx="942.1" cy="1333.9" r="7"/><circle class="pt" cx="942.1" cy="1333.9" r="1.8"/></g>
+<g><title>2026-06-17 (scheduled, Warsh): 0.082</title><circle class="hit" cx="929.9" cy="1258.4" r="7"/><circle class="pt" cx="929.9" cy="1258.4" r="1.8"/></g>
+<g><title>2026-07-29 (scheduled, Warsh): 0.000</title><circle class="hit" cx="933.7" cy="1354.0" r="7"/><circle class="pt" cx="933.7" cy="1354.0" r="1.8"/></g>
+<g><title>2026-09-16 (scheduled, Warsh): 0.073</title><circle class="hit" cx="938.2" cy="1269.9" r="7"/><circle class="pt" cx="938.2" cy="1269.9" r="1.8"/></g>
+<g><title>2026-10-28 (scheduled, Warsh): 0.017</title><circle class="hit" cx="942.1" cy="1333.9" r="7"/><circle class="pt" cx="942.1" cy="1333.9" r="1.8"/></g>
 <text class="t1" x="46" y="1398">TF-IDF cosine dissimilarity to previous statement</text>
 <rect class="band-a" x="46.0" y="1410" width="203.2" height="174"/>
 <text class="t3" x="50.0" y="1423">Greenspan</text>
@@ -1938,9 +1938,9 @@
 <g><title>2026-01-28 (scheduled, Powell): 0.288</title><circle class="hit" cx="917.1" cy="1533.9" r="7"/><circle class="pt" cx="917.1" cy="1533.9" r="1.8"/></g>
 <g><title>2026-03-18 (scheduled, Powell): 0.138</title><circle class="hit" cx="921.6" cy="1560.0" r="7"/><circle class="pt" cx="921.6" cy="1560.0" r="1.8"/></g>
 <g><title>2026-04-29 (scheduled, Powell): 0.085</title><circle class="hit" cx="925.4" cy="1569.2" r="7"/><circle class="pt" cx="925.4" cy="1569.2" r="1.8"/></g>
-<g><title>2026-06-17 (scheduled, Post-Powell (set name)): 0.594</title><circle class="hit" cx="929.9" cy="1480.7" r="7"/><circle class="pt" cx="929.9" cy="1480.7" r="1.8"/></g>
-<g><title>2026-07-29 (scheduled, Post-Powell (set name)): 0.011</title><circle class="hit" cx="933.7" cy="1582.1" r="7"/><circle class="pt" cx="933.7" cy="1582.1" r="1.8"/></g>
-<g><title>2026-09-16 (scheduled, Post-Powell (set name)): 0.384</title><circle class="hit" cx="938.2" cy="1517.2" r="7"/><circle class="pt" cx="938.2" cy="1517.2" r="1.8"/></g>
-<g><title>2026-10-28 (scheduled, Post-Powell (set name)): 0.160</title><circle class="hit" cx="942.1" cy="1556.2" r="7"/><circle class="pt" cx="942.1" cy="1556.2" r="1.8"/></g>
+<g><title>2026-06-17 (scheduled, Warsh): 0.594</title><circle class="hit" cx="929.9" cy="1480.7" r="7"/><circle class="pt" cx="929.9" cy="1480.7" r="1.8"/></g>
+<g><title>2026-07-29 (scheduled, Warsh): 0.011</title><circle class="hit" cx="933.7" cy="1582.1" r="7"/><circle class="pt" cx="933.7" cy="1582.1" r="1.8"/></g>
+<g><title>2026-09-16 (scheduled, Warsh): 0.384</title><circle class="hit" cx="938.2" cy="1517.2" r="7"/><circle class="pt" cx="938.2" cy="1517.2" r="1.8"/></g>
+<g><title>2026-10-28 (scheduled, Warsh): 0.160</title><circle class="hit" cx="942.1" cy="1556.2" r="7"/><circle class="pt" cx="942.1" cy="1556.2" r="1.8"/></g>
 <text class="t2" x="46" y="1626">Bands: Chair terms. Line: scheduled statements. Rings: unscheduled, scored against the scheduled history. Hover for values.</text>
 </svg>

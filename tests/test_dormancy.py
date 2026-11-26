@@ -1,0 +1,85 @@
+import pandas as pd
+import pytest
+
+from fomc_phrases.config import load_config
+from fomc_phrases.measures import share_measures
+from fomc_phrases.phrases import classify, phrase_history
+from fomc_phrases.text import Lemmatizer, ngrams, tokenize
+
+NG = load_config()["ngrams"]
+DATES = [pd.Timestamp(f"2020-0{i}-01").date() for i in range(1, 8)]
+
+
+def hist_for(sets):
+    return classify(phrase_history(sets, DATES[: len(sets)]), NG)
+
+
+def row(h, t, g):
+    r = h[(h.meeting_idx == t) & (h.ngram == g)]
+    assert len(r) == 1
+    return r.iloc[0]
+
+
+def test_first_use_is_new_with_no_prior():
+    h = hist_for([{"a b c"}])
+    r = row(h, 0, "a b c")
+    assert r.status == "new" and r.n_prior_uses == 0 and pd.isna(r.dormancy)
+    assert pd.isna(r.last_prior_use_date) and r.first_use_date == pd.Timestamp(DATES[0])
+
+
+def test_consecutive_reuse_is_recent_with_zero_dormancy():
+    h = hist_for([{"g"}, {"g"}])
+    r = row(h, 1, "g")
+    assert r.dormancy == 0 and r.status == "recent" and r.n_prior_uses == 1
+
+
+def test_dormancy_counts_meetings_skipped():
+    # used at 0, absent at 1-4, back at 5 -> 4 meetings skipped
+    sets = [{"g"}, set(), set(), set(), set(), {"g"}, {"g"}]
+    h = hist_for(sets)
+    r = row(h, 5, "g")
+    assert r.dormancy == 4 and r.status == "revived" and r.dormancy_bin == "1_4"
+    assert r.last_prior_use_date == pd.Timestamp(DATES[0]) and r.first_use_date == pd.Timestamp(DATES[0])
+    r6 = row(h, 6, "g")
+    assert r6.dormancy == 0 and r6.n_prior_uses == 2 and r6.last_prior_use_date == pd.Timestamp(DATES[5])
+
+
+@pytest.mark.parametrize("gap,bin_", [(1, "1_4"), (4, "1_4"), (5, "5_12"), (12, "5_12"), (13, "13p"), (40, "13p")])
+def test_dormancy_bin_edges(gap, bin_):
+    sets = [{"g"}] + [set()] * gap + [{"g"}]
+    dates = [pd.Timestamp("2000-01-01").date() + pd.Timedelta(days=i).to_pytimedelta() for i in range(len(sets))]
+    h = classify(phrase_history(sets, dates), NG)
+    r = h[(h.meeting_idx == gap + 1)].iloc[0]
+    assert r.dormancy == gap and r.dormancy_bin == bin_
+
+
+def test_history_uses_only_the_past():
+    # an n-gram first appearing at t=2 is "new" at t=2 regardless of later use
+    h = hist_for([{"x"}, {"x"}, {"y"}, {"y"}])
+    assert row(h, 2, "y").status == "new"
+    assert row(h, 3, "y").n_prior_uses == 1
+
+
+def test_shares_sum_to_one():
+    h = hist_for([{"a", "b"}, {"a", "c"}, {"b", "c", "d"}])
+    m = share_measures(h, NG)
+    tot = m.share_new + m.share_recent + sum(m[f"share_revived_{b['label']}"] for b in NG["dormancy_bins"])
+    assert (tot.round(9) == 1).all()
+    # meeting 2: b revived (dormancy 1), c recent, d new
+    r = m.iloc[2]
+    assert r.share_new == pytest.approx(1 / 3) and r.share_recent == pytest.approx(1 / 3)
+    assert r.share_revived_1_4 == pytest.approx(1 / 3)
+
+
+def test_tokenize_masks_numbers_and_months_and_lemmatizer():
+    toks = tokenize("Since the Committee met in May, rates rose to 1-1/4 percent; inflation may rise.")
+    assert toks == ["since", "the", "committee", "met", "in", "<month>", "rates", "rose", "to",
+                    "<num>", "percent", "inflation", "may", "rise"]
+    lem = Lemmatizer({"rate", "continue", "expand", "policy", "news"}, {"rose": "rise"}, ["news"])
+    assert [lem(w) for w in ["rates", "rose", "continued", "expanding", "policies", "news", "series"]] == \
+        ["rate", "rise", "continue", "expand", "policy", "news", "series"]
+
+
+def test_ngrams_stay_within_sentence_and_range():
+    assert ngrams("a b c d".split(), 3, 5) == ["a b c", "b c d", "a b c d"]
+    assert ngrams("a b".split(), 3, 5) == []

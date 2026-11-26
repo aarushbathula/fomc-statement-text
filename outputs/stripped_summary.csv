@@ -1,0 +1,228 @@
+date,meeting_type,n_sentences_kept,n_pieces_stripped,chars_kept,chars_stripped,rules
+2000-02-02,scheduled,5,2,837,411,discount_rate_definition=1; discount_rate_requests=1
+2000-03-21,scheduled,5,2,874,424,discount_rate_definition=1; discount_rate_requests=1
+2000-05-16,scheduled,5,2,894,346,discount_rate_definition=1; discount_rate_requests=1
+2000-06-28,scheduled,5,0,1050,0,
+2000-08-22,scheduled,5,0,1053,0,
+2000-10-03,scheduled,7,0,1141,0,
+2000-11-15,scheduled,5,0,1168,0,
+2000-12-19,scheduled,5,0,1002,0,
+2001-01-03,unscheduled,7,1,1203,228,discount_rate_requests=1
+2001-01-31,scheduled,8,1,1420,251,discount_rate_requests=1
+2001-03-20,scheduled,8,1,1381,145,discount_rate_requests=1
+2001-04-18,unscheduled,10,1,1620,240,discount_rate_requests=1
+2001-05-15,scheduled,10,2,1474,227,discount_rate_requests=1; for_immediate_release=1
+2001-06-27,scheduled,6,5,1080,305,discount_rate_requests=1; web_chrome=4
+2001-08-21,scheduled,6,5,1029,306,discount_rate_requests=1; web_chrome=4
+2001-09-17,unscheduled,7,5,1185,293,discount_rate_requests=1; web_chrome=4
+2001-10-02,scheduled,6,5,879,321,discount_rate_requests=1; web_chrome=4
+2001-11-06,scheduled,5,5,951,243,discount_rate_requests=1; web_chrome=4
+2001-12-11,scheduled,6,5,1025,296,discount_rate_requests=1; web_chrome=4
+2002-01-30,scheduled,5,5,863,83,web_chrome=5
+2002-03-19,scheduled,7,6,1343,347,voting_record=1; web_chrome=5
+2002-05-07,scheduled,4,7,838,376,voting_record=2; web_chrome=5
+2002-06-26,scheduled,5,7,954,378,voting_record=2; web_chrome=5
+2002-08-13,scheduled,4,6,829,380,voting_record=1; web_chrome=5
+2002-09-24,scheduled,5,8,932,519,dissent_rationale=1; voting_record=2; web_chrome=5
+2002-11-06,scheduled,7,7,1157,554,discount_rate_requests=1; voting_record=1; web_chrome=5
+2002-12-10,scheduled,4,6,795,382,voting_record=1; web_chrome=5
+2003-01-29,scheduled,4,6,787,377,voting_record=1; web_chrome=5
+2003-03-18,scheduled,7,6,1214,375,voting_record=1; web_chrome=5
+2003-05-06,scheduled,7,6,1110,372,voting_record=1; web_chrome=5
+2003-06-25,scheduled,9,9,1242,695,discount_rate_requests=1; dissent_rationale=1; voting_record=2; web_chrome=5
+2003-08-12,scheduled,8,6,1069,362,voting_record=1; web_chrome=5
+2003-09-16,scheduled,8,6,1060,365,voting_record=1; web_chrome=5
+2003-10-28,scheduled,8,6,1062,363,voting_record=1; web_chrome=5
+2003-12-09,scheduled,7,6,964,377,voting_record=1; web_chrome=5
+2004-01-28,scheduled,8,6,987,372,voting_record=1; web_chrome=5
+2004-03-16,scheduled,8,6,960,370,voting_record=1; web_chrome=5
+2004-05-04,scheduled,7,6,971,368,voting_record=1; web_chrome=5
+2004-06-30,scheduled,8,7,1234,626,discount_rate_requests=1; voting_record=1; web_chrome=5
+2004-08-10,scheduled,10,7,1349,629,discount_rate_requests=1; voting_record=1; web_chrome=5
+2004-09-21,scheduled,8,7,1239,632,discount_rate_requests=1; voting_record=1; web_chrome=5
+2004-11-10,scheduled,8,7,1126,608,discount_rate_requests=1; voting_record=1; web_chrome=5
+2004-12-14,scheduled,11,9,1469,683,discount_rate_requests=1; for_immediate_release=1; release_date_header=1; voting_record=1; web_chrome=5
+2005-02-02,scheduled,8,9,1150,681,discount_rate_requests=1; for_immediate_release=1; release_date_header=1; voting_record=1; web_chrome=5
+2005-03-22,scheduled,9,9,1349,656,discount_rate_requests=1; for_immediate_release=1; release_date_header=1; voting_record=1; web_chrome=5
+2005-05-03,scheduled,10,9,1317,661,discount_rate_requests=1; for_immediate_release=1; release_date_header=1; voting_record=1; web_chrome=5
+2005-06-30,scheduled,8,9,1197,665,discount_rate_requests=1; for_immediate_release=1; release_date_header=1; voting_record=1; web_chrome=5
+2005-08-09,scheduled,8,9,1283,647,discount_rate_requests=1; for_immediate_release=1; release_date_header=1; voting_record=1; web_chrome=5
+2005-09-20,scheduled,12,10,1735,693,discount_rate_requests=1; for_immediate_release=1; release_date_header=1; voting_record=2; web_chrome=5
+2005-11-01,scheduled,8,9,1312,651,discount_rate_requests=1; for_immediate_release=1; release_date_header=1; voting_record=1; web_chrome=5
+2005-12-13,scheduled,7,9,937,653,discount_rate_requests=1; for_immediate_release=1; release_date_header=1; voting_record=1; web_chrome=5
+2006-01-31,scheduled,7,2,901,494,discount_rate_requests=1; voting_record=1
+2006-03-28,scheduled,8,2,1217,508,discount_rate_requests=1; voting_record=1
+2006-05-10,scheduled,8,2,1332,508,discount_rate_requests=1; voting_record=1
+2006-06-29,scheduled,9,2,1326,478,discount_rate_requests=1; voting_record=1
+2006-08-08,scheduled,6,2,1010,361,voting_record=2
+2006-09-20,scheduled,6,2,934,382,voting_record=2
+2006-10-25,scheduled,7,2,947,385,voting_record=2
+2006-12-12,scheduled,7,2,1020,385,voting_record=2
+2007-01-31,scheduled,7,1,825,274,voting_record=1
+2007-03-21,scheduled,7,1,786,259,voting_record=1
+2007-05-09,scheduled,7,1,773,259,voting_record=1
+2007-06-28,scheduled,8,1,867,259,voting_record=1
+2007-08-07,scheduled,9,1,1078,257,voting_record=1
+2007-08-10,unscheduled,4,0,524,0,
+2007-08-16,unscheduled,3,1,552,261,voting_record=1
+2007-09-18,scheduled,8,2,1183,464,discount_rate_requests=1; voting_record=1
+2007-10-31,scheduled,9,3,1379,535,discount_rate_requests=1; voting_record=2
+2007-12-11,scheduled,9,3,1267,575,discount_rate_requests=1; voting_record=2
+2008-01-21,unscheduled,8,4,1041,568,discount_rate_requests=1; voting_record=3
+2008-01-30,scheduled,8,3,1007,587,discount_rate_requests=1; voting_record=2
+2008-03-10,unscheduled,14,3,2218,400,link_list=1; non_sentence_fragment=1; trailing_headline=1
+2008-03-18,scheduled,12,3,1385,496,discount_rate_requests=1; voting_record=2
+2008-04-30,scheduled,11,3,1459,536,discount_rate_requests=1; voting_record=2
+2008-06-25,scheduled,9,2,1262,362,voting_record=2
+2008-08-08,scheduled,9,2,1206,381,voting_record=2
+2008-09-16,scheduled,9,2,1127,303,voting_record=2
+2008-10-07,unscheduled,14,3,2054,724,discount_rate_requests=1; link_list=1; voting_record=1
+2008-10-29,scheduled,9,2,1469,429,discount_rate_requests=1; voting_record=1
+2008-12-16,scheduled,15,2,2215,439,discount_rate_requests=1; voting_record=1
+2009-01-28,scheduled,15,2,2746,396,voting_record=2
+2009-03-17,scheduled,13,1,2448,257,voting_record=1
+2009-04-29,scheduled,14,1,2490,257,voting_record=1
+2009-06-24,scheduled,13,1,2153,257,voting_record=1
+2009-08-11,scheduled,14,1,2418,257,voting_record=1
+2009-09-22,scheduled,13,1,2463,257,voting_record=1
+2009-11-04,scheduled,14,1,2753,257,voting_record=1
+2009-12-15,scheduled,17,1,3444,257,voting_record=1
+2010-01-27,scheduled,16,2,3061,488,voting_record=2
+2010-03-16,scheduled,12,2,2352,578,voting_record=2
+2010-04-28,scheduled,11,2,2021,650,voting_record=2
+2010-05-09,unscheduled,9,2,1394,328,link_list=1; trailing_headline=1
+2010-06-23,scheduled,11,2,1743,650,voting_record=2
+2010-08-10,scheduled,10,7,1989,1012,desk_technical_note=1; dissent_rationale=2; link_list=2; voting_record=2
+2010-09-21,scheduled,12,4,2014,791,dissent_rationale=2; voting_record=2
+2010-11-03,scheduled,15,5,2546,687,dissent_rationale=2; non_sentence_fragment=1; voting_record=2
+2010-12-14,scheduled,15,3,2622,596,dissent_rationale=1; voting_record=2
+2011-01-26,scheduled,14,1,2599,284,voting_record=1
+2011-03-15,scheduled,15,1,2760,268,voting_record=1
+2011-04-27,scheduled,15,1,2759,268,voting_record=1
+2011-06-22,scheduled,16,1,2707,268,voting_record=1
+2011-08-09,scheduled,19,2,2951,469,voting_record=2
+2011-09-21,scheduled,22,7,3394,545,non_sentence_fragment=4; trailing_headline=1; voting_record=2
+2011-11-02,scheduled,16,2,2886,357,voting_record=2
+2011-12-13,scheduled,14,2,2529,357,voting_record=2
+2012-01-25,scheduled,13,2,2339,453,voting_record=2
+2012-03-13,scheduled,15,2,2423,432,voting_record=2
+2012-04-25,scheduled,16,2,2473,432,voting_record=2
+2012-06-20,scheduled,18,3,2787,452,trailing_headline=1; voting_record=2
+2012-08-01,scheduled,15,2,2492,490,voting_record=2
+2012-09-13,scheduled,18,3,3150,606,trailing_headline=1; voting_record=2
+2012-10-24,scheduled,18,2,3084,587,voting_record=2
+2012-12-12,scheduled,21,3,4092,585,trailing_headline=1; voting_record=2
+2013-01-30,scheduled,19,2,3847,537,voting_record=2
+2013-03-20,scheduled,19,2,3814,537,voting_record=2
+2013-05-01,scheduled,20,2,3982,537,voting_record=2
+2013-06-19,scheduled,19,2,3992,689,voting_record=2
+2013-07-31,scheduled,19,2,4169,537,voting_record=2
+2013-09-18,scheduled,20,2,4865,498,voting_record=2
+2013-10-30,scheduled,21,2,4737,498,voting_record=2
+2013-12-18,scheduled,22,3,5251,641,trailing_headline=1; voting_record=2
+2014-01-29,scheduled,23,2,5326,353,trailing_headline=1; voting_record=1
+2014-03-19,scheduled,26,3,5431,602,trailing_headline=1; voting_record=2
+2014-04-30,scheduled,25,2,5244,333,trailing_headline=1; voting_record=1
+2014-06-18,scheduled,24,2,5160,350,trailing_headline=1; voting_record=1
+2014-07-30,scheduled,24,4,5067,806,trailing_headline=2; voting_record=2
+2014-09-17,scheduled,23,5,5076,1073,dissent_rationale=2; trailing_headline=1; voting_record=2
+2014-10-29,scheduled,23,4,4143,878,trailing_headline=2; voting_record=2
+2014-12-17,scheduled,22,2,3897,1120,voting_record=2
+2015-01-28,scheduled,22,1,3680,254,voting_record=1
+2015-03-18,scheduled,22,1,3703,254,voting_record=1
+2015-04-29,scheduled,20,1,3584,254,voting_record=1
+2015-06-17,scheduled,19,1,3461,254,voting_record=1
+2015-07-29,scheduled,19,1,3423,254,voting_record=1
+2015-09-17,scheduled,20,2,3587,386,voting_record=2
+2015-10-28,scheduled,19,2,3502,386,voting_record=2
+2015-12-16,scheduled,20,1,3722,254,voting_record=1
+2016-01-27,scheduled,18,2,3460,290,implementation_note_link=1; voting_record=1
+2016-03-16,scheduled,19,3,3387,423,implementation_note_link=1; voting_record=2
+2016-04-27,scheduled,19,3,3413,423,implementation_note_link=1; voting_record=2
+2016-06-15,scheduled,19,2,3322,287,implementation_note_link=1; voting_record=1
+2016-07-27,scheduled,20,3,3329,422,implementation_note_link=1; voting_record=2
+2016-09-21,scheduled,20,3,3531,442,implementation_note_link=1; voting_record=2
+2016-11-02,scheduled,20,3,3508,439,implementation_note_link=1; voting_record=2
+2016-12-14,scheduled,19,2,3317,291,implementation_note_link=1; voting_record=1
+2017-02-01,scheduled,19,2,3100,289,implementation_note_link=1; voting_record=1
+2017-03-15,scheduled,18,3,3139,412,implementation_note_link=1; voting_record=2
+2017-05-03,scheduled,20,2,3270,265,implementation_note_link=1; voting_record=1
+2017-06-14,scheduled,19,3,3337,392,implementation_note_link=1; voting_record=2
+2017-07-26,scheduled,18,2,3152,267,implementation_note_link=1; voting_record=1
+2017-09-20,scheduled,19,2,3312,272,implementation_note_link=1; voting_record=1
+2017-11-01,scheduled,19,2,3194,272,implementation_note_link=1; voting_record=1
+2017-12-13,scheduled,17,3,2851,401,implementation_note_link=1; voting_record=2
+2018-01-31,scheduled,15,2,2519,278,implementation_note_link=1; voting_record=1
+2018-03-21,scheduled,17,2,2703,262,implementation_note_link=1; voting_record=1
+2018-05-02,scheduled,16,2,2527,259,implementation_note_link=1; voting_record=1
+2018-06-13,scheduled,12,2,1889,261,implementation_note_link=1; voting_record=1
+2018-08-01,scheduled,12,2,1825,262,implementation_note_link=1; voting_record=1
+2018-09-26,scheduled,11,2,1675,286,implementation_note_link=1; voting_record=1
+2018-11-08,scheduled,11,2,1757,280,implementation_note_link=1; voting_record=1
+2018-12-19,scheduled,11,2,1916,301,implementation_note_link=1; voting_record=1
+2019-01-30,scheduled,11,2,1917,300,implementation_note_link=1; voting_record=1
+2019-03-20,scheduled,11,2,2015,298,implementation_note_link=1; voting_record=1
+2019-05-01,scheduled,11,2,1858,289,implementation_note_link=1; voting_record=1
+2019-06-19,scheduled,11,3,1969,417,implementation_note_link=1; voting_record=2
+2019-07-31,scheduled,12,3,2238,431,implementation_note_link=1; voting_record=2
+2019-09-18,scheduled,11,3,2055,511,implementation_note_link=1; voting_record=2
+2019-10-04,unscheduled,7,14,1784,2984,directive_preamble=1; implementation_directive=8; more_information=1; trailing_headline=4
+2019-10-30,scheduled,11,3,1928,413,implementation_note_link=1; voting_record=2
+2019-12-11,scheduled,11,2,1845,289,implementation_note_link=1; voting_record=1
+2020-01-29,scheduled,11,2,1856,286,implementation_note_link=1; voting_record=1
+2020-03-03,unscheduled,4,3,534,322,implementation_note_link=1; media_contact=1; voting_record=1
+2020-03-15,unscheduled,24,6,3853,761,implementation_note_link=1; media_contact=1; more_information=1; trailing_headline=1; voting_record=2
+2020-03-23,unscheduled,7,14,1187,2802,directive_preamble=1; implementation_directive=8; media_contact=1; more_information=2; trailing_headline=1; voting_record=1
+2020-04-29,scheduled,14,2,2560,284,implementation_note_link=1; voting_record=1
+2020-06-10,scheduled,14,2,2563,283,implementation_note_link=1; voting_record=1
+2020-07-29,scheduled,15,2,2696,283,implementation_note_link=1; voting_record=1
+2020-09-16,scheduled,15,3,2718,853,implementation_note_link=1; voting_record=2
+2020-11-05,scheduled,15,3,2708,339,implementation_note_link=1; voting_record=2
+2020-12-16,scheduled,16,2,2871,287,implementation_note_link=1; voting_record=1
+2021-01-27,scheduled,16,2,2917,310,implementation_note_link=1; voting_record=1
+2021-03-17,scheduled,16,2,2885,308,implementation_note_link=1; voting_record=1
+2021-04-28,scheduled,17,2,2872,308,implementation_note_link=1; voting_record=1
+2021-06-16,scheduled,17,2,2835,307,implementation_note_link=1; voting_record=1
+2021-07-28,scheduled,17,2,2918,307,implementation_note_link=1; voting_record=1
+2021-09-22,scheduled,18,2,3021,312,implementation_note_link=1; voting_record=1
+2021-11-03,scheduled,21,2,3701,310,implementation_note_link=1; voting_record=1
+2021-12-15,scheduled,19,2,3100,311,implementation_note_link=1; voting_record=1
+2022-01-26,scheduled,17,3,2459,330,implementation_note_link=1; voting_record=2
+2022-03-16,scheduled,12,4,1804,488,implementation_note_link=1; voting_record=3
+2022-05-04,scheduled,15,3,2122,325,implementation_note_link=1; voting_record=2
+2022-06-15,scheduled,14,4,1896,534,implementation_note_link=1; voting_record=3
+2022-07-27,scheduled,13,2,1780,321,implementation_note_link=1; voting_record=1
+2022-09-21,scheduled,13,2,1772,326,implementation_note_link=1; voting_record=1
+2022-11-02,scheduled,15,3,2170,397,implementation_note_link=1; media_contact=1; voting_record=1
+2022-12-14,scheduled,15,3,2170,398,implementation_note_link=1; media_contact=1; voting_record=1
+2023-02-01,scheduled,14,3,1921,394,implementation_note_link=1; media_contact=1; voting_record=1
+2023-03-22,scheduled,17,3,2137,377,implementation_note_link=1; media_contact=1; voting_record=1
+2023-05-03,scheduled,16,3,1928,374,implementation_note_link=1; media_contact=1; voting_record=1
+2023-06-14,scheduled,16,3,1994,376,implementation_note_link=1; media_contact=1; voting_record=1
+2023-07-26,scheduled,16,3,1951,376,implementation_note_link=1; media_contact=1; voting_record=1
+2023-09-20,scheduled,16,3,1964,400,implementation_note_link=1; media_contact=1; voting_record=1
+2023-11-01,scheduled,16,3,2002,398,implementation_note_link=1; media_contact=1; voting_record=1
+2023-12-13,scheduled,16,3,2055,399,implementation_note_link=1; media_contact=1; voting_record=1
+2024-01-31,scheduled,14,3,1869,401,implementation_note_link=1; media_contact=1; voting_record=1
+2024-03-20,scheduled,14,3,1835,399,implementation_note_link=1; media_contact=1; voting_record=1
+2024-05-01,scheduled,17,3,2321,396,implementation_note_link=1; media_contact=1; voting_record=1
+2024-06-12,scheduled,15,3,1923,398,implementation_note_link=1; media_contact=1; voting_record=1
+2024-07-31,scheduled,15,4,1937,463,implementation_note_link=1; media_contact=1; voting_record=2
+2024-09-18,scheduled,13,4,1852,539,implementation_note_link=1; media_contact=1; voting_record=2
+2024-11-07,scheduled,13,3,1770,399,implementation_note_link=1; media_contact=1; voting_record=1
+2024-12-18,scheduled,13,4,1795,526,implementation_note_link=1; media_contact=1; voting_record=2
+2025-01-29,scheduled,13,3,1692,408,implementation_note_link=1; media_contact=1; voting_record=1
+2025-03-19,scheduled,15,4,1907,573,implementation_note_link=1; media_contact=1; voting_record=2
+2025-05-07,scheduled,13,4,1743,458,implementation_note_link=1; media_contact=1; voting_record=2
+2025-06-18,scheduled,13,3,1641,405,implementation_note_link=1; media_contact=1; voting_record=1
+2025-07-30,scheduled,13,5,1637,572,implementation_note_link=1; media_contact=1; voting_record=3
+2025-09-17,scheduled,13,4,1694,547,implementation_note_link=1; media_contact=1; voting_record=2
+2025-10-29,scheduled,13,4,1783,638,implementation_note_link=1; media_contact=1; voting_record=2
+2025-12-10,scheduled,14,4,1905,642,implementation_note_link=1; media_contact=1; voting_record=2
+2026-01-28,scheduled,12,4,1455,534,implementation_note_link=1; media_contact=1; voting_record=2
+2026-03-18,scheduled,13,4,1545,528,implementation_note_link=1; media_contact=1; voting_record=2
+2026-04-29,scheduled,12,4,1568,686,implementation_note_link=1; media_contact=1; voting_record=2
+2026-06-17,scheduled,7,3,734,209,implementation_note_link=1; media_contact=1; vote_preamble=1
+2026-07-29,scheduled,7,4,737,414,implementation_note_link=1; media_contact=1; vote_preamble=1; voting_record=1
+2026-09-16,scheduled,9,3,738,214,implementation_note_link=1; media_contact=1; vote_preamble=1
+2026-10-28,scheduled,9,4,805,400,implementation_note_link=1; media_contact=1; vote_preamble=1; voting_record=1

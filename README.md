@@ -165,12 +165,38 @@ approved a … discount rate" is **kept**, because it is policy content.
 | `in_history` | true for statements that build the history (scheduled) |
 | `history_meetings` | scheduled statements before t |
 | `observable_<bin>` | whether t has enough history for that bin's lower edge |
+| `<m>_dev`, `<m>_z` | era-normalised versions of each measure (see below) |
 
 `share_new + share_recent + Σ share_revived_* = 1` for every meeting. All shares use
 **all** distinct n-grams as the denominator, not only the revived ones. A statement
 with no history before it is flagged `is_first`: every n-gram in it is new by
 construction, so plots leave it out. "Recent" and "previous" always mean the previous
 scheduled statement.
+
+**Era normalisation.** Statements became far more templated over time: the median
+`share_new` at scheduled meetings is 0.30 under Greenspan and 0.08 under Powell. For
+every measure in `normalise.measures`, `measures.csv` adds:
+- `<m>_dev`: m minus the mean of the last `normalise.window` (16, about two years)
+  scheduled statements strictly before t;
+- `<m>_z`: that deviation divided by the same window's s.d.
+
+The window never includes t or anything later, and it never includes unscheduled
+statements; an unscheduled statement is compared with the scheduled ones before it.
+Rows with fewer than `min_periods` (8) earlier values get NaN.
+
+Each Chair's median `share_new_z` lies between −0.47 and −0.26 for Greenspan, Bernanke,
+Yellen and Powell, so the era level is gone. (Medians sit below zero because the
+measures are right-skewed.) Two things to watch:
+- **Use `_dev` before `_z` for the revival bins.** In quiet stretches the rolling s.d.
+  is tiny, so small spikes become very large z-scores. For example, 13+ revival of
+  0.02 in June 2001 gives z = 5.6.
+- **Normalising raises revival's overlap with dissimilarity.** Detrended 13+ revival
+  correlates 0.49 with detrended `tfidf_dissim_prev` at scheduled meetings, against
+  0.25 for the raw series. Part of the raw independence came from the two series
+  drifting differently across eras. Within an era, revival and dissimilarity move
+  together more than the raw numbers suggest.
+
+`chair` is in every row for era fixed effects as an alternative.
 
 The TF-IDF measure is a one-step baseline in the style of Ehrmann and Talmi (2020).
 With `tfidf.idf: expanding` (the default), the IDF is fitted on the scheduled
@@ -187,7 +213,9 @@ and number of prior uses.
 `outputs/figures/overview.svg` holds all of them stacked. Chair terms (`chairs` in
 the config) are shaded. The line joins scheduled statements only; unscheduled ones
 are hollow rings off the line. A dashed line on each revived-bin panel marks where
-that bin becomes observable. Hovering a point shows its date, type, Chair and value. The charts are hand-written SVG
+that bin becomes observable. `outputs/figures/overview_normalised.svg` stacks the
+`_dev` series, with a zero line at the trailing mean. Hovering a point shows its date,
+type, Chair and value. The charts are hand-written SVG
 because matplotlib is not installed and nothing could be downloaded. They follow
 the viewer's light or dark mode.
 
@@ -219,10 +247,14 @@ the day after Powell's term ended; no 2026 meeting falls between those dates.
   different documents and still score high on `share_new` and `tfidf_dissim_prev`.
   They no longer affect any other statement's scores. Filter on `meeting_type` before
   you pool them.
-- Raw novelty drifts with era: the median `share_new` at scheduled meetings is about
-  0.3 under Greenspan and 0.08 under Powell. Normalise against a rolling baseline or
-  add era controls before regressing on it. `share_new` also correlates 0.88 with
-  `tfidf_dissim_prev`; the revived bins are far less correlated with it (13+: 0.15).
+- Raw novelty drifts with era; use the `_dev` / `_z` columns or Chair fixed effects
+  (see "Era normalisation"). `share_new` correlates 0.88 with `tfidf_dissim_prev` raw
+  and 0.86 detrended, so it adds little beyond the Ehrmann-Talmi control. The revival
+  bins overlap less, but detrending raises 13+ revival's correlation from 0.25 to 0.49.
+- In 2000-2001 the trailing window still contains the sparse, differently worded
+  pre-2000 statements, so the baseline is off there. For example,
+  `share_revived_1_4_dev` sits below zero through 2000-2001. Consider dropping the
+  first two years of the `_dev` / `_z` series or setting `outcome_start` later.
 - Generated parquet files under `data/processed/` are git-ignored, following the
   parent repo's rule against committing data. The derived outputs in `outputs/` are
   committed so they can be audited.

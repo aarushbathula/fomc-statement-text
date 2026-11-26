@@ -113,3 +113,23 @@ def test_tfidf_previous_is_previous_history_doc():
     docs = ["rate hold steady", "swap line liquidity", "rate hold steady"]
     d = tfidf_dissimilarity(docs, cfg, [True, False, True])
     assert pd.isna(d[0]) and d[1] > 0.9 and d[2] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_rolling_baseline_is_point_in_time_and_skips_unscheduled():
+    from fomc_phrases.measures import rolling_baseline
+    m = pd.DataFrame({
+        "x":          [9.0, 1.0, 2.0, 3.0, 100.0, 4.0, 5.0],
+        "in_history": [True, True, True, True, False, True, True],
+        "is_first":   [True, False, False, False, False, False, False],
+    })
+    mu, sd = rolling_baseline(m, "x", window=2, min_periods=2)
+    # row 0 is_first and excluded; row 1, 2 have < 2 earlier history values
+    assert mu[:3].isna().all()
+    assert mu[3] == pytest.approx(1.5)      # mean of rows 1, 2 (never row 3 itself)
+    assert mu[4] == pytest.approx(2.5)      # unscheduled: rows 2, 3
+    assert mu[5] == pytest.approx(2.5)      # row 4 (unscheduled, 100) never enters
+    assert mu[6] == pytest.approx(3.5)      # rows 3, 5
+    assert sd[6] == pytest.approx(pd.Series([3.0, 4.0]).std())
+    # changing a later value never changes an earlier baseline
+    m2 = m.copy(); m2.loc[6, "x"] = -50
+    assert rolling_baseline(m2, "x", 2, 2)[0][:7].equals(mu[:7])

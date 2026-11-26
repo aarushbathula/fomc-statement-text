@@ -162,6 +162,17 @@ ngrams:
     - {label: "5_12",  lo: 5,  hi: 12}
     - {label: "13p",   lo: 13, hi: null}
 
+normalise:
+  # Raw novelty drifts with era (statements became far more templated). For
+  # each measure listed, measures.csv adds <m>_dev = m - rolling mean and
+  # <m>_z = (m - rolling mean) / rolling s.d., where the rolling window is the
+  # last `window` scheduled statements strictly before t (no look-ahead;
+  # 16 = about two years). Fewer than `min_periods` earlier values -> NaN.
+  window: 16
+  min_periods: 8
+  measures: [share_new, share_recent, share_revived, share_revived_1_4, share_revived_5_12,
+             share_revived_13p, tfidf_dissim_prev]
+
 tfidf:
   ngram_range: [1, 1]
   sublinear_tf: true

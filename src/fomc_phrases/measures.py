@@ -23,6 +23,23 @@ from .config import load_config
 from .phrases import meeting_sequence
 
 
+def rolling_baseline(m: pd.DataFrame, col: str, window: int, min_periods: int) -> tuple[pd.Series, pd.Series]:
+    """Mean and s.d. of `col` over the last `window` history statements strictly before t.
+
+    Point-in-time: row t never sees its own value or any later one. Only
+    history (scheduled) statements enter the window; an unscheduled statement
+    is compared with the scheduled statements before it. Rows flagged
+    is_first (all n-grams new by construction) are left out of the window.
+    """
+    vals = m[col].where(m["in_history"] & ~m["is_first"])
+    hv = vals.dropna()
+    mean = hv.rolling(window, min_periods=min_periods).mean().reindex(m.index).ffill().shift(1)
+    std = hv.rolling(window, min_periods=min_periods).std().reindex(m.index).ffill().shift(1)
+    # ffill must not carry a window across a row that has none yet
+    started = vals.notna().cumsum().shift(1).fillna(0) >= min_periods
+    return mean.where(started), std.where(started)
+
+
 def chair_for(dates: pd.Series, chairs: list[dict]) -> pd.Series:
     d = pd.to_datetime(dates)
     out = pd.Series(pd.NA, index=dates.index, dtype="string")
@@ -95,6 +112,14 @@ def main(cfg_path: str | None = None) -> None:
     # A revived bin can only be non-zero once the history is long enough for its lower edge.
     for b in cfg["ngrams"]["dormancy_bins"]:
         m[f"observable_{b['label']}"] = m["history_meetings"] - 1 >= b["lo"]
+
+    # Era normalisation: deviation from, and z-score against, a trailing
+    # window of earlier scheduled statements (config `normalise`).
+    nz = cfg.get("normalise") or {}
+    for col in nz.get("measures", []):
+        mu, sd = rolling_baseline(m, col, nz["window"], nz["min_periods"])
+        m[f"{col}_dev"] = m[col] - mu
+        m[f"{col}_z"] = (m[col] - mu) / sd.where(sd > 0)
 
     outcome_start = pd.Timestamp(cfg["sequence"]["outcome_start"])
     m = m[m["date"] >= outcome_start].reset_index(drop=True)

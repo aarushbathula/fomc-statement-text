@@ -70,10 +70,17 @@ def panel(df: pd.DataFrame, col: str, title: str, chairs: list[dict], x0: float,
         return x0 + left + pw * (d - t0).days / span
 
     vals = df[col].dropna()
-    ymax = _nice_max(float(vals.max()) if len(vals) else 1.0)
+    lo = min(0.0, float(vals.min())) if len(vals) else 0.0
+    hi = float(vals.max()) if len(vals) else 1.0
+    if lo == 0:
+        ymin, ymax = 0.0, _nice_max(hi)
+        step = ymax / 4
+    else:  # round tick step, axis on whole steps so 0 is a tick
+        step = _nice_max((hi - lo) / 4)
+        ymin, ymax = math.floor(lo / step) * step, math.ceil(hi / step) * step
 
     def Y(v):
-        return y0 + top + ph * (1 - v / ymax)
+        return y0 + top + ph * (ymax - v) / (ymax - ymin)
 
     out = [f'<text class="t1" x="{x0 + left}" y="{y0 + 18}">{escape(title)}</text>']
     if subtitle:
@@ -86,10 +93,12 @@ def panel(df: pd.DataFrame, col: str, title: str, chairs: list[dict], x0: float,
                    f'width="{X(b) - X(a):.1f}" height="{ph}"/>')
         if X(b) - X(a) > 40:
             out.append(f'<text class="t3" x="{X(a) + 4:.1f}" y="{y0 + top + 13}">{escape(c["name"])}</text>')
-    for k in range(5):
-        v = ymax * k / 4
+    if ymin < 0:
+        out.append(f'<line class="axis" x1="{x0 + left}" x2="{x0 + left + pw}" y1="{Y(0):.1f}" y2="{Y(0):.1f}"/>')
+    for k in range(int(round((ymax - ymin) / step)) + 1):
+        v = ymin + step * k
         out.append(f'<line class="grid" x1="{x0 + left}" x2="{x0 + left + pw}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>')
-        lab = f"{v:.2f}".rstrip("0").rstrip(".") if ymax < 10 else f"{v:.0f}"
+        lab = f"{v:.2f}".rstrip("0").rstrip(".") if ymax - ymin < 10 else f"{v:.0f}"
         out.append(f'<text class="t3" x="{x0 + left - 6}" y="{Y(v) + 4:.1f}" text-anchor="end">{lab}</text>')
     for yr in range(t0.year + 1, t1.year + 1):
         if yr % 2 == 0:
@@ -148,7 +157,18 @@ def main(cfg_path: str | None = None) -> None:
                      for i, (c, t) in enumerate(MEASURES.items()))
     body += f'\n<text class="t2" x="46" y="{len(MEASURES) * h + 16}">{escape(note)}</text>'
     (fig / "overview.svg").write_text(svg(w, len(MEASURES) * h + 26, body, "All measures over time"))
-    print(f"wrote {len(MEASURES) + 1} figures to {fig}")
+    # Era-normalised: deviation from the trailing window of scheduled statements.
+    nz = cfg.get("normalise") or {}
+    dev = {f"{c}_dev": f"{t}, minus trailing {nz.get('window')}-statement mean"
+           for c, t in MEASURES.items() if f"{c}_dev" in m}
+    if dev:
+        body = "\n".join(panel(m, c, t, cfg["chairs"], 0, i * h, w, h, t0, t1)
+                         for i, (c, t) in enumerate(dev.items()))
+        body += (f'\n<text class="t2" x="46" y="{len(dev) * h + 16}">'
+                 f'{escape(note + " Zero line: no change from the trailing mean.")}</text>')
+        (fig / "overview_normalised.svg").write_text(
+            svg(w, len(dev) * h + 26, body, "Era-normalised measures over time"))
+    print(f"wrote {len(MEASURES) + 1 + bool(dev)} figures to {fig}")
 
 
 if __name__ == "__main__":

@@ -4,9 +4,13 @@ For each meeting t (in date order) and each distinct n-gram g it uses:
   first_use_date        date of the first meeting that used g (t itself if new)
   last_prior_use_date   most recent meeting before t that used g (NaT if new)
   n_prior_uses          number of earlier meetings that used g
-  dormancy              meetings strictly between last prior use and t in
-                        which g was not used (0 = used at the previous meeting)
-Everything is computed from meetings up to t only.
+  dormancy              history meetings strictly between last prior use and
+                        t in which g was not used (0 = used at the previous
+                        history meeting)
+  history_meetings      history meetings before t (bounds observable dormancy)
+Everything is computed from meetings before t only. By default only scheduled
+statements form the history; unscheduled ones are scored against it as
+separate events (config sequence.unscheduled).
 
 Writes data/processed/tokens.parquet and data/processed/ngram_history.parquet.
 """
@@ -22,10 +26,18 @@ from .text import Lemmatizer, ngrams, tokenize
 
 
 def meeting_sequence(cfg: dict) -> pd.DataFrame:
+    """All statements in date order, with `in_history` marking those that build
+    the phrase history (scheduled ones; unscheduled ones too if
+    sequence.unscheduled == "history")."""
     st = pd.read_parquet(cfg["paths"]["processed_dir"] / "statements.parquet")
-    if not cfg["sequence"]["include_unscheduled"]:
+    mode = cfg["sequence"]["unscheduled"]
+    if mode not in ("score_only", "exclude", "history"):
+        raise ValueError(f"sequence.unscheduled must be score_only|exclude|history, got {mode!r}")
+    if mode == "exclude":
         st = st[st["meeting_type"] == "scheduled"]
-    return st[["date", "meeting_type"]].sort_values("date").reset_index(drop=True)
+    st = st.sort_values("date").reset_index(drop=True)
+    st["in_history"] = (st["meeting_type"] == "scheduled") | (mode == "history")
+    return st[["date", "meeting_type", "in_history"]]
 
 
 def lemmatize_sentences(sents: pd.DataFrame, cfg: dict) -> pd.DataFrame:
@@ -39,25 +51,36 @@ def lemmatize_sentences(sents: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     return out
 
 
-def phrase_history(meeting_ngrams: list[set[str]], dates: list) -> pd.DataFrame:
-    """One row per (meeting, distinct n-gram). See module docstring."""
-    first: dict[str, int] = {}
-    last: dict[str, int] = {}
+def phrase_history(meeting_ngrams: list[set[str]], dates: list,
+                   in_history: list[bool] | None = None) -> pd.DataFrame:
+    """One row per (meeting, distinct n-gram). See module docstring.
+
+    Only meetings with in_history=True add to the history and advance the
+    dormancy clock. Others ("score-only", e.g. unscheduled statements) are
+    measured against the history before them but leave no trace in it, so the
+    next scheduled statement is compared with the previous scheduled one.
+    """
+    in_history = [True] * len(meeting_ngrams) if in_history is None else list(in_history)
+    first: dict[str, int] = {}   # meeting index of first history use
+    last: dict[str, int] = {}    # meeting index of last history use
+    last_pos: dict[str, int] = {}  # history-clock position of last use
     count: Counter = Counter()
+    pos = 0  # number of history meetings before the current one
     rows = []
     for t, grams in enumerate(meeting_ngrams):
         for g in sorted(grams):
             if g in last:
-                s = last[g]
-                rows.append((t, g, first[g], s, count[g], t - s - 1))
+                rows.append((t, g, first[g], last[g], count[g], pos - last_pos[g] - 1, pos))
             else:
-                first[g] = t
-                rows.append((t, g, t, -1, 0, -1))
-        for g in grams:
-            last[g] = t
-            count[g] += 1
+                rows.append((t, g, t, -1, 0, -1, pos))
+        if in_history[t]:
+            for g in grams:
+                first.setdefault(g, t)
+                last[g], last_pos[g] = t, pos
+                count[g] += 1
+            pos += 1
     h = pd.DataFrame(rows, columns=["meeting_idx", "ngram", "first_idx", "prior_idx",
-                                    "n_prior_uses", "dormancy"])
+                                    "n_prior_uses", "dormancy", "history_meetings"])
     d = np.array(dates, dtype="datetime64[D]")
     h["date"] = d[h["meeting_idx"]]
     h["first_use_date"] = d[h["first_idx"]]
@@ -65,7 +88,7 @@ def phrase_history(meeting_ngrams: list[set[str]], dates: list) -> pd.DataFrame:
     h["dormancy"] = h["dormancy"].where(h["prior_idx"] >= 0).astype("Int64")
     h["n"] = h["ngram"].str.count(" ") + 1
     return h[["date", "meeting_idx", "ngram", "n", "first_use_date", "last_prior_use_date",
-              "n_prior_uses", "dormancy"]]
+              "n_prior_uses", "dormancy", "history_meetings"]]
 
 
 def classify(h: pd.DataFrame, cfg_ng: dict) -> pd.DataFrame:
@@ -95,7 +118,7 @@ def build(cfg: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     by_date = {d: set() for d in seq["date"]}
     for d, l in zip(lem["date"], lem["lemmas"]):
         by_date[d].update(ngrams(l.split(), ng["n_min"], ng["n_max"]))
-    hist = phrase_history([by_date[d] for d in seq["date"]], list(seq["date"]))
+    hist = phrase_history([by_date[d] for d in seq["date"]], list(seq["date"]), list(seq["in_history"]))
     return seq, lem, classify(hist, ng)
 
 

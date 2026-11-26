@@ -114,8 +114,23 @@ def load_statements(cfg: dict) -> tuple[pd.DataFrame, dict]:
     sched_calendar = {d for d in scheduled if overrides.get(d) != "unscheduled"}
     sched_calendar |= {date.fromisoformat(s) for s in cfg["calendar"]["scheduled_1999_unverified"]}
     audit["scheduled_calendar"] = sorted(sched_calendar)
+
+    # History-only text from extra folders (e.g. pre-2000). Never overrides the main source.
+    extra = []
+    for d in p.get("extra_history_dirs") or []:
+        for f in sorted(d.glob("*.txt")):
+            dt = date.fromisoformat(f.stem)
+            if dt in set(df["date"]):
+                continue
+            extra.append({"date": dt, "raw_text": f.read_text(encoding="utf-8"), "source_file": str(f),
+                          "release_date": dt, "meeting_type": overrides.get(dt, "scheduled")})
+    audit["extra_history"] = sorted(e["date"] for e in extra)
+    if extra:
+        df = pd.concat([df, pd.DataFrame(extra)], ignore_index=True)
+    outcome_start = date.fromisoformat(cfg["sequence"]["outcome_start"])
+    df["history_only"] = df["date"] < outcome_start
     df = df.sort_values("date").reset_index(drop=True)
-    return df[["date", "meeting_type", "raw_text", "release_date", "source_file"]], audit
+    return df[["date", "meeting_type", "history_only", "raw_text", "release_date", "source_file"]], audit
 
 
 def coverage_report(df: pd.DataFrame, audit: dict, cfg: dict) -> str:
@@ -126,10 +141,16 @@ def coverage_report(df: pd.DataFrame, audit: dict, cfg: dict) -> str:
     missing = [d for d in cal if d not in stmt_dates]
     unverified = {date.fromisoformat(s) for s in cfg["calendar"]["scheduled_1999_unverified"]}
 
+    hist_only, outc = df[df["history_only"]], df[~df["history_only"]]
     L = ["# Coverage report: local FOMC statements", ""]
-    n_s = int((df.meeting_type == "scheduled").sum())
-    L += [f"- Statements loaded: **{len(df)}** ({n_s} scheduled, {len(df) - n_s} unscheduled)",
-          f"- Date range: **{df['date'].min()} to {last}**",
+    L += [f"- History-only statements (before `sequence.outcome_start`, from `extra_history_dirs` or the main "
+          f"source): **{len(hist_only)}**" + (f", {hist_only['date'].min()} to {hist_only['date'].max()}"
+                                              if len(hist_only) else
+                                              " - none available locally, so the phrase history starts with "
+                                              "the first statement in 2000")]
+    n_s = int((outc.meeting_type == "scheduled").sum())
+    L += [f"- Outcome statements: **{len(outc)}** ({n_s} scheduled, {len(outc) - n_s} unscheduled)",
+          f"- Date range: **{outc['date'].min()} to {last}**",
           f"- Calendar checked against: scheduled meetings parsed from the minutes headers "
           f"in `source_communications.csv` (2000 on) plus a hand-entered, unverified 1999 list "
           f"in config.yaml; window {start} to {last}.", ""]

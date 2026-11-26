@@ -2,7 +2,9 @@
 
 Pure-Python SVG (matplotlib is not installed in this environment). Each point
 carries a native <title> tooltip. Unscheduled meetings are hollow rings.
-The first statement is left out (every n-gram is new by construction).
+Statements with no history before them are left out (every n-gram is new by
+construction). The line joins scheduled statements only. Revived-bin panels
+mark where that bin's dormancy first becomes observable.
 
 Writes outputs/figures/<measure>.svg and outputs/figures/overview.svg.
 """
@@ -58,7 +60,8 @@ def _nice_max(v: float) -> float:
 
 
 def panel(df: pd.DataFrame, col: str, title: str, chairs: list[dict], x0: float, y0: float,
-          w: float, h: float, t0: date, t1: date, subtitle: str | None = None) -> str:
+          w: float, h: float, t0: date, t1: date, subtitle: str | None = None,
+          observable_from: date | None = None) -> str:
     left, right, top, bottom = 46, 12, 44 if subtitle else 30, 26
     pw, ph = w - left - right, h - top - bottom
     span = (t1 - t0).days
@@ -95,8 +98,14 @@ def panel(df: pd.DataFrame, col: str, title: str, chairs: list[dict], x0: float,
             out.append(f'<text class="t3" x="{xx:.1f}" y="{y0 + top + ph + 17}" text-anchor="middle">{yr}</text>')
     out.append(f'<line class="axis" x1="{x0 + left}" x2="{x0 + left + pw}" y1="{y0 + top + ph}" y2="{y0 + top + ph}"/>')
 
+    if observable_from and observable_from > t0:
+        xx = X(observable_from)
+        out.append(f'<line class="axis" stroke-dasharray="4 3" x1="{xx:.1f}" x2="{xx:.1f}" '
+                   f'y1="{y0 + top}" y2="{y0 + top + ph}"/>')
+        out.append(f'<text class="t3" x="{xx + 4:.1f}" y="{y0 + top + 28}">bin observable from here</text>')
     d = df.dropna(subset=[col])
-    pts = " ".join(f"{X(r.date):.1f},{Y(getattr(r, col)):.1f}" for r in d.itertuples())
+    # The line joins history (scheduled) statements only; unscheduled ones are separate events.
+    pts = " ".join(f"{X(r.date):.1f},{Y(getattr(r, col)):.1f}" for r in d[d["in_history"]].itertuples())
     out.append(f'<polyline class="line" points="{pts}"/>')
     for r in d.itertuples():
         v = getattr(r, col)
@@ -121,12 +130,21 @@ def main(cfg_path: str | None = None) -> None:
     m = m[~m["is_first"]]
     t0, t1 = date(m["date"].min().year, 1, 1), date(m["date"].max().year + 1, 1, 1)
     fig = cfg["paths"]["figures_dir"]
-    note = "Shaded bands: Chair terms. Hollow rings: unscheduled meetings. Hover a point for its value."
+    note = ("Bands: Chair terms. Line: scheduled statements. Rings: unscheduled, scored against "
+            "the scheduled history. Hover for values.")
+
+    def obs(col):
+        c = f"observable_{col.replace('share_revived_', '')}"
+        if col.startswith("share_revived_") and c in m:
+            ok = m.loc[m[c], "date"]
+            return ok.min() if len(ok) else None
+        return None
     for col, title in MEASURES.items():
-        body = panel(m, col, title, cfg["chairs"], 0, 0, 960, 340, t0, t1, subtitle=note)
+        body = panel(m, col, title, cfg["chairs"], 0, 0, 960, 340, t0, t1, subtitle=note,
+                     observable_from=obs(col))
         (fig / f"{col}.svg").write_text(svg(960, 340, body, title))
     w, h = 960, 230
-    body = "\n".join(panel(m, c, t, cfg["chairs"], 0, i * h, w, h, t0, t1)
+    body = "\n".join(panel(m, c, t, cfg["chairs"], 0, i * h, w, h, t0, t1, observable_from=obs(c))
                      for i, (c, t) in enumerate(MEASURES.items()))
     body += f'\n<text class="t2" x="46" y="{len(MEASURES) * h + 16}">{escape(note)}</text>'
     (fig / "overview.svg").write_text(svg(w, len(MEASURES) * h + 26, body, "All measures over time"))

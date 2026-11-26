@@ -113,8 +113,18 @@ approved a … discount rate" is **kept**, because it is policy content.
   - **new**: never used before;
   - **recent**: dormancy ≤ `recent_max_dormancy` (default 0);
   - **revived**: anything else, binned by `dormancy_bins` (1–4, 5–12, 13+).
-- Dormancy counts the statement sequence. That sequence includes unscheduled
-  statements unless `sequence.include_unscheduled: false`.
+- **Only scheduled statements form the history** (`sequence.unscheduled: score_only`).
+  The dormancy clock counts scheduled statements. An unscheduled statement is scored
+  against the scheduled history before it as a separate event, but its phrases never
+  enter the history. So the scheduled meeting after it is compared with the previous
+  *scheduled* statement, and a return to the usual template is not counted as revival.
+  Before this change, 30 Oct 2019 (after the 4 Oct repo announcement) scored 0.94
+  revived after 1–4 meetings; it now scores 0.96 reused from the previous meeting and 0
+  revived. Other options: `exclude` (drop unscheduled statements) and `history` (the
+  old behaviour).
+- `history_meetings` is the number of scheduled statements before t. A dormancy of d
+  needs at least d + 1 of them, so `measures.csv` adds `observable_<bin>` flags. With
+  history starting in Feb 2000, the 13+ bin is first observable at 2001-11-06.
 
 ### 3. Measures (`outputs/measures.csv`, one row per meeting)
 
@@ -124,27 +134,33 @@ approved a … discount rate" is **kept**, because it is policy content.
 | `share_recent` | n-grams also used at the previous meeting / distinct n-grams |
 | `share_revived_1_4`, `_5_12`, `_13p` | revived n-grams in each dormancy bin / distinct n-grams |
 | `share_revived` | sum of the revived bins |
-| `tfidf_dissim_prev` | 1 − cosine(TF-IDF(t), TF-IDF(t−1)) on the cleaned, lemmatised text |
+| `tfidf_dissim_prev` | 1 − cosine(TF-IDF(t), TF-IDF(previous scheduled statement)) on the cleaned, lemmatised text |
+| `in_history` | true for statements that build the history (scheduled) |
+| `history_meetings` | scheduled statements before t |
+| `observable_<bin>` | whether t has enough history for that bin's lower edge |
 
 `share_new + share_recent + Σ share_revived_* = 1` for every meeting. All shares use
-**all** distinct n-grams as the denominator, not only the revived ones. The first
-statement is flagged `is_first`: every n-gram in it is new by construction, so
-plots leave it out.
+**all** distinct n-grams as the denominator, not only the revived ones. A statement
+with no history before it is flagged `is_first`: every n-gram in it is new by
+construction, so plots leave it out. "Recent" and "previous" always mean the previous
+scheduled statement.
 
 The TF-IDF measure is a one-step baseline in the style of Ehrmann and Talmi (2020).
-With `tfidf.idf: expanding` (the default), the IDF for the pair (t−1, t) is fitted
-only on statements up to t, so there is no look-ahead. Set it to `full` for the
+With `tfidf.idf: expanding` (the default), the IDF is fitted on the scheduled
+statements before t plus t itself, so there is no look-ahead. Set it to `full` for the
 in-sample version. Unigrams are the default (`tfidf.ngram_range`).
 
 `outputs/revived_phrases.csv` has one row per revival: ngram, n, dormancy, bin,
-prior use date, revival date, first use date, and number of prior uses.
+prior use date, revival date, the reviving statement's meeting type, first use date,
+and number of prior uses.
 
 ### 4. Plots
 
 `outputs/figures/<measure>.svg` holds one chart per measure, and
 `outputs/figures/overview.svg` holds all of them stacked. Chair terms (`chairs` in
-the config) are shaded. Unscheduled meetings are drawn as hollow rings, and hovering
-a point shows its date, type, Chair and value. The charts are hand-written SVG
+the config) are shaded. The line joins scheduled statements only; unscheduled ones
+are hollow rings off the line. A dashed line on each revived-bin panel marks where
+that bin becomes observable. Hovering a point shows its date, type, Chair and value. The charts are hand-written SVG
 because matplotlib is not installed and nothing could be downloaded. They follow
 the viewer's light or dark mode.
 
@@ -162,14 +178,24 @@ stop after 2026-04-29. The last entry in `chairs` is a placeholder starting
 
 ## Caveats
 
-- 1999 is not covered.
+- **No pre-2000 history.** Nothing earlier than 2000 exists locally. To give the
+  long-dormancy bins history from 1994, put `<YYYY-MM-DD>.txt` statements in a folder
+  and list it under `paths.extra_history_dirs`. Statements before
+  `sequence.outcome_start` (2000-01-01) build the history but get no output rows. They
+  count as scheduled unless listed in `calendar.overrides`, so add the intermeeting
+  moves there. Before 2000 the Fed issued statements mostly when policy changed, so the
+  pre-2000 clock would count statements rather than meetings.
 - Lemmatisation is heuristic. Check the `tokens` vs `lemmas` columns in
   `data/processed/tokens.parquet` and extend `lemma_keep` / `lemma_irregular` as
   needed.
 - Unscheduled statements (2007-08, 2008-03, 2010-05 swap lines, 2019-10-04) are
-  different documents and show up as spikes in `share_new` and
-  `tfidf_dissim_prev`. Filter on `meeting_type` or set
-  `sequence.include_unscheduled: false`.
+  different documents and still score high on `share_new` and `tfidf_dissim_prev`.
+  They no longer affect any other statement's scores. Filter on `meeting_type` before
+  you pool them.
+- Raw novelty drifts with era: the median `share_new` at scheduled meetings is about
+  0.3 under Greenspan and 0.08 under Powell. Normalise against a rolling baseline or
+  add era controls before regressing on it. `share_new` also correlates 0.88 with
+  `tfidf_dissim_prev`; the revived bins are far less correlated with it (13+: 0.15).
 - Generated parquet files under `data/processed/` are git-ignored, following the
   parent repo's rule against committing data. The derived outputs in `outputs/` are
   committed so they can be audited.

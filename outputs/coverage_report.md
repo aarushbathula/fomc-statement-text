@@ -1,6 +1,7 @@
 # Coverage report: local FOMC statements
 
-- Statements loaded: **227** (214 scheduled, 13 unscheduled)
+- History-only statements (before `sequence.outcome_start`, from `extra_history_dirs` or the main source): **0** - none available locally, so the phrase history starts with the first statement in 2000
+- Outcome statements: **227** (214 scheduled, 13 unscheduled)
 - Date range: **2000-02-02 to 2026-10-28**
 - Calendar checked against: scheduled meetings parsed from the minutes headers in `source_communications.csv` (2000 on) plus a hand-entered, unverified 1999 list in config.yaml; window 1999-01-01 to 2026-10-28.
 

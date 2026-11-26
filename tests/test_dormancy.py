@@ -83,3 +83,33 @@ def test_tokenize_masks_numbers_and_months_and_lemmatizer():
 def test_ngrams_stay_within_sentence_and_range():
     assert ngrams("a b c d".split(), 3, 5) == ["a b c", "b c d", "a b c d"]
     assert ngrams("a b".split(), 3, 5) == []
+
+
+def test_score_only_meeting_does_not_enter_history():
+    # 0 scheduled, 1 unscheduled (different text), 2 scheduled back to template
+    sets = [{"tmpl"}, {"repo"}, {"tmpl", "repo"}]
+    h = classify(phrase_history(sets, DATES[:3], [True, False, True]), NG)
+    # the template phrase is "recent" at 2: the unscheduled statement does not break the run
+    r = row(h, 2, "tmpl")
+    assert r.status == "recent" and r.dormancy == 0 and r.last_prior_use_date == pd.Timestamp(DATES[0])
+    # the unscheduled statement's own phrase never entered the history
+    assert row(h, 2, "repo").status == "new"
+    # the unscheduled statement is itself scored against the scheduled history
+    assert row(h, 1, "repo").status == "new" and row(h, 1, "repo").history_meetings == 1
+
+
+def test_score_only_dormancy_counts_history_meetings_only():
+    # g used at 0; scheduled 1, 2 skip it; unscheduled 3 uses it; scheduled 4 uses it
+    sets = [{"g"}, set(), set(), {"g"}, {"g"}]
+    h = classify(phrase_history(sets, DATES[:5], [True, True, True, False, True]), NG)
+    assert row(h, 3, "g").dormancy == 2   # scored: 2 scheduled meetings skipped
+    r = row(h, 4, "g")
+    assert r.dormancy == 2 and r.n_prior_uses == 1 and r.status == "revived"
+
+
+def test_tfidf_previous_is_previous_history_doc():
+    from fomc_phrases.measures import tfidf_dissimilarity
+    cfg = load_config()["tfidf"]
+    docs = ["rate hold steady", "swap line liquidity", "rate hold steady"]
+    d = tfidf_dissimilarity(docs, cfg, [True, False, True])
+    assert pd.isna(d[0]) and d[1] > 0.9 and d[2] == pytest.approx(0.0, abs=1e-9)

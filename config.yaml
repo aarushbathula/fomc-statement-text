@@ -6,11 +6,13 @@ paths:
   raw_text_dir: ../data/raw/fomc_statements/text          # one <YYYY-MM-DD>.txt per statement
   raw_statements_csv: ../data/raw/fomc_statements/statements.csv
   raw_communications_csv: ../data/raw/fomc_statements/source_communications.csv
-  # Extra statement text used as history only (e.g. 1994-1999), one
-  # <YYYY-MM-DD>.txt per statement. None are available locally; add folders
-  # here once you have the files. Their meeting type is "scheduled" unless
-  # listed in calendar.overrides.
-  extra_history_dirs: []
+  # History-only statements from other sources (e.g. FRASER for 1994-1999).
+  # Each manifest is a CSV with end_date, kind (scheduled/unscheduled) and
+  # statement_file; texts sit in statements/<end_date>.txt next to it. The
+  # manifest's meetings also extend the calendar used for the coverage report.
+  # Fetch the texts with `make fetch` (the only networked step).
+  extra_history_manifests:
+    - data/external/fraser/meetings_1994_1999.csv
   processed_dir: data/processed
   output_dir: outputs
   figures_dir: outputs/figures
@@ -25,19 +27,7 @@ calendar:
   # Where the source dates a scheduled meeting on a different day than its
   # minutes header, accept a match within this many days (and report it).
   header_match_tolerance_days: 4
-  # 1999 is not covered by the local data. These are the 1999 scheduled
-  # meeting (end) dates as entered by hand, NOT verified against a local
-  # source; they are used only for the coverage report.
-  scheduled_1999_unverified:
-    - "1999-02-03"
-    - "1999-03-30"
-    - "1999-05-18"
-    - "1999-06-30"
-    - "1999-08-24"
-    - "1999-10-05"
-    - "1999-11-16"
-    - "1999-12-21"
-  coverage_start: "1999-01-01"
+  coverage_start: "1994-01-01"
 
 chairs:
   # Used only to shade plots. Dates are term start/end as Chair.
@@ -70,7 +60,7 @@ cleaning:
   line_rules:
     for_immediate_release: '^\s*For immediate release\s*$'
     release_date_header:  '^\s*Release Date:.*$'
-    web_chrome:           '^\s*(Home\s*\|.*|Home \||News and( events)?|events|Accessibility|Last update:.*|\d{4} Monetary policy)\s*$'
+    web_chrome:           '^\s*(Home\s*\|.*|Home \||News and( events)?|events|Accessibility(\s*\|.*)?|Last update:.*|\d{4} Monetary policy)\s*$'
     implementation_note_link: '^\s*Implementation Note issued .*$'
     # Headline/link lines with no sentence-final punctuation and few words
     # (titles of related releases, PDF/FAQ links appended to the page).
@@ -83,8 +73,8 @@ cleaning:
     voting_record: '^\s*(Voting\b|Absent and not voting|Not voting was)|\bvoted as (an |the )?alternate\b'
     media_contact: '^\s*For media inquiries'
     more_information: '^\s*More information\b.*\b(website|may be found|can be found)'
-    discount_rate_requests: 'In taking (the discount rate|this) action, the (Federal Reserve )?Board approved (the )?requests? submitted by'
-    discount_rate_definition: '^\s*The discount rate is the rate charged'
+    discount_rate_requests: 'In taking (the discount( rate)?|this) action, the (Federal Reserve )?Board approved (the )?requests? submitted by'
+    discount_rate_definition: '^\s*The discount rate is the (interest )?rate (that is )?charged'
     # Reasons given for a dissent, which follow the vote in the same paragraph.
     dissent_rationale: '\b(President|Governor|Mr\.|Ms\.|Mrs\.) [A-Z][a-z]+( and (President|Governor) [A-Z][a-z]+)? (also )?(preferred|believed|did not believe|was concerned|also was concerned|objected|judged|dissented)\b|^\s*Accordingly, (he|she) believed\b'
     desk_technical_note: '^\s*The (Open Market )?Desk will issue a technical note'
@@ -93,6 +83,13 @@ cleaning:
     # markers, and any fragment with no sentence-final punctuation.
     link_list: '\(\d+ KB PDF\)|^\s*(Return to text|\d+\.)\s*$'
     non_sentence_fragment: '^[^.!?]*[^.!?:;"\x27\s]\s*$'
+
+  # Stage 2a: lead-ins glued to the first policy sentence (pre-2000 texts are
+  # hard-wrapped, so these are not on lines of their own). The matched prefix
+  # is cut off and logged; the rest of the sentence is kept.
+  prefix_rules:
+    release_preamble: '^\s*The Federal Reserve released the following statement after today.s Federal Open Market Committee meeting:\s*'
+    actions_preamble: '^\s*The Federal Reserve (today )?announced (today )?the following (set of )?(monetary )?policy actions:\s*'
 
   # Stage 2b: contiguous spans of sentences (the Desk directive that two
   # statements quote verbatim). Dropped from the start match through the end

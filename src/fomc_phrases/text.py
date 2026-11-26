@@ -21,7 +21,7 @@ _MONTH_RX = re.compile(
 # "May" is a month only after a temporal preposition ("met in May") or before a number.
 _MAY_RX = re.compile(r"\b(in|of|since|late|early|mid|by|through|until)(\s+|-)May\b")
 # 5-3/4, 1/4, 0.25, 2,000, $40, 2015, 4%
-_NUM_RX = re.compile(r"\$?\d+(?:,\d{3})*(?:\.\d+)?(?:-\d+/\d+|/\d+)?%?")
+_NUM_RX = re.compile(r"\$?\d+(?:,\d{3})*(?:\.\d+)?(?:[- ]\d+/\d+|/\d+)?%?")  # also "4 3/4"
 _TOKEN_RX = re.compile(r"<num>|<month>|[a-z]+")
 
 

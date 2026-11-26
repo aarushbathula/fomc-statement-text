@@ -1,4 +1,135 @@
 date,stage,rule,text
+1994-02-04,line,release_date_header,"Release Date: February 4, 1994"
+1994-02-04,line,for_immediate_release,For immediate release
+1994-02-04,line,web_chrome,Home | Press releases
+1994-02-04,line,web_chrome,Accessibility | Contact Us
+1994-02-04,line,web_chrome,"Last update: April 20, 2007"
+1994-03-22,line,release_date_header,"Release Date: March 22, 1994"
+1994-03-22,line,for_immediate_release,For immediate release
+1994-03-22,line,web_chrome,Home | Press releases
+1994-03-22,line,web_chrome,Accessibility | Contact Us
+1994-03-22,line,web_chrome,"Last update: April 20, 2007"
+1994-04-18,line,release_date_header,"Release Date: April 18, 1994"
+1994-04-18,line,for_immediate_release,For immediate release
+1994-04-18,line,web_chrome,Home | Press releases
+1994-04-18,line,web_chrome,Accessibility | Contact Us
+1994-04-18,line,web_chrome,"Last update: April 20, 2007"
+1994-05-17,line,release_date_header,"Release Date: May 17, 1994"
+1994-05-17,line,for_immediate_release,For immediate release
+1994-05-17,line,web_chrome,Home | Press releases
+1994-05-17,line,web_chrome,Accessibility | Contact Us
+1994-05-17,line,web_chrome,"Last update: April 20, 2007"
+1994-05-17,sentence,discount_rate_requests,"In taking the discount action, the Board approved requests submitted by the Boards of Directors of eleven Federal Reserve Banks -- Boston, New York, Philadelphia, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas and San Francisco."
+1994-05-17,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Bank.
+1994-08-16,line,release_date_header,"Release Date: August 16, 1994"
+1994-08-16,line,for_immediate_release,For immediate release
+1994-08-16,line,web_chrome,Home | Press releases
+1994-08-16,line,web_chrome,Accessibility | Contact Us
+1994-08-16,line,web_chrome,"Last update: April 20, 2007"
+1994-08-16,prefix,actions_preamble,The Federal Reserve announced today the following monetary policy actions:
+1994-08-16,sentence,discount_rate_requests,"In taking the discount rate action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Richmond, Kansas City, and Dallas."
+1994-08-16,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Banks.
+1994-11-15,line,release_date_header,"Release Date: November 15, 1994"
+1994-11-15,line,for_immediate_release,For immediate release
+1994-11-15,line,web_chrome,Home | Press releases
+1994-11-15,line,web_chrome,Accessibility | Contact Us
+1994-11-15,line,web_chrome,"Last update: April 20, 2007"
+1994-11-15,sentence,discount_rate_requests,"In taking the discount rate action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, St. Louis, and Kansas City."
+1994-11-15,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve banks.
+1995-02-01,line,release_date_header,"Release Date: February 1, 1995"
+1995-02-01,line,for_immediate_release,For immediate release
+1995-02-01,line,web_chrome,Home | News and events
+1995-02-01,line,web_chrome,Accessibility
+1995-02-01,line,web_chrome,"Last update: April 20, 2007"
+1995-02-01,sentence,discount_rate_requests,"In taking the discount action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Richmond, Chicago, St. Louis, Kansas City and San Francisco."
+1995-02-01,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Banks.
+1995-07-06,line,release_date_header,"Release Date: July 6, 1995"
+1995-07-06,line,for_immediate_release,For immediate release
+1995-07-06,line,web_chrome,Home | News and events
+1995-07-06,line,web_chrome,Accessibility
+1995-07-06,line,web_chrome,"Last update: April 20, 2007"
+1995-12-19,line,release_date_header,"Release Date: December 19, 1995"
+1995-12-19,line,for_immediate_release,For immediate release
+1995-12-19,line,web_chrome,Home | News and events
+1995-12-19,line,web_chrome,Accessibility
+1995-12-19,line,web_chrome,"Last update: April 20, 2007"
+1996-01-31,line,release_date_header,"Release Date: January 31, 1996"
+1996-01-31,line,for_immediate_release,For immediate release
+1996-01-31,line,web_chrome,1996 Monetary policy
+1996-01-31,line,web_chrome,"Last update: March 16, 2001"
+1996-01-31,prefix,actions_preamble,The Federal Reserve today announced the following policy actions:
+1996-01-31,sentence,discount_rate_requests,"In taking the discount action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Philadelphia, Cleveland, Atlanta, Minneapolis, and Dallas."
+1997-03-25,line,release_date_header,"Release Date: March 25, 1997"
+1997-03-25,line,for_immediate_release,For immediate release
+1997-03-25,line,web_chrome,1997 Monetary policy
+1997-03-25,line,web_chrome,Home | News and events
+1997-03-25,line,web_chrome,Accessibility
+1997-03-25,line,web_chrome,"Last update: March 25, 1997 3:00 PM"
+1998-09-29,line,release_date_header,"Release Date: September 29, 1998"
+1998-09-29,line,for_immediate_release,For immediate release
+1998-09-29,line,web_chrome,1998 Monetary policy
+1998-09-29,line,web_chrome,Home | News and events
+1998-09-29,line,web_chrome,Accessibility
+1998-09-29,line,web_chrome,"Last update: September 29, 1998, 2:15 PM"
+1998-10-15,line,release_date_header,"Release Date: October 15, 1998"
+1998-10-15,line,for_immediate_release,For immediate release
+1998-10-15,line,web_chrome,1998 Monetary policy
+1998-10-15,line,web_chrome,Home | News and events
+1998-10-15,line,web_chrome,Accessibility
+1998-10-15,line,web_chrome,"Last update: October 15, 1998, 3:15 PM"
+1998-10-15,prefix,actions_preamble,The Federal Reserve today announced the following set of policy actions:
+1998-10-15,sentence,discount_rate_requests,"In taking the discount rate action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Philadelphia, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, and San Francisco."
+1998-10-15,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Banks.
+1998-11-17,line,release_date_header,"Release Date: November 17, 1998"
+1998-11-17,line,for_immediate_release,For immediate release
+1998-11-17,line,web_chrome,1998 Monetary policy
+1998-11-17,line,web_chrome,Home | News and events
+1998-11-17,line,web_chrome,Accessibility
+1998-11-17,line,web_chrome,"Last update: November 17, 1998, 2:15 PM"
+1998-11-17,prefix,actions_preamble,The Federal Reserve today announced the following set of policy actions:
+1998-11-17,sentence,discount_rate_requests,"In taking the discount rate action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Philadelphia, and Dallas."
+1998-11-17,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Banks.
+1999-05-18,line,release_date_header,"Release Date: May 18, 1999"
+1999-05-18,line,for_immediate_release,For immediate release
+1999-05-18,line,web_chrome,1999 Monetary policy
+1999-05-18,line,web_chrome,Home | News and events
+1999-05-18,line,web_chrome,Accessibility
+1999-05-18,line,web_chrome,"Last update: May 18, 1999, 2:15 PM"
+1999-05-18,prefix,release_preamble,The Federal Reserve released the following statement after today's Federal Open Market Committee meeting:
+1999-06-30,line,release_date_header,"Release Date: June 30, 1999"
+1999-06-30,line,for_immediate_release,For immediate release
+1999-06-30,line,web_chrome,1999 Monetary policy
+1999-06-30,line,web_chrome,Home | News and events
+1999-06-30,line,web_chrome,Accessibility
+1999-06-30,line,web_chrome,"Last update: June 30, 1999"
+1999-08-24,line,release_date_header,"Release Date: August 24, 1999"
+1999-08-24,line,for_immediate_release,For immediate release
+1999-08-24,line,web_chrome,1999 Monetary policy
+1999-08-24,line,web_chrome,Home | News and events
+1999-08-24,line,web_chrome,Accessibility
+1999-08-24,line,web_chrome,"Last update: August 24, 1999"
+1999-08-24,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Kansas City, and San Francisco."
+1999-08-24,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Banks.
+1999-10-05,line,release_date_header,"Release Date: October 5, 1999"
+1999-10-05,line,for_immediate_release,For immediate release
+1999-10-05,line,web_chrome,1999 Monetary policy
+1999-10-05,line,web_chrome,Home | News and events
+1999-10-05,line,web_chrome,Accessibility
+1999-10-05,line,web_chrome,"Last update: October 5, 1999"
+1999-11-16,line,release_date_header,"Release Date: November 16, 1999"
+1999-11-16,line,for_immediate_release,For immediate release
+1999-11-16,line,web_chrome,1999 Monetary policy
+1999-11-16,line,web_chrome,Home | News and events
+1999-11-16,line,web_chrome,Accessibility
+1999-11-16,line,web_chrome,"Last update: November 16, 1999"
+1999-11-16,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, Cleveland, Richmond and Kansas City."
+1999-11-16,sentence,discount_rate_definition,The discount rate is the rate charged depository institutions when they borrow short-term adjustment credit from their district Federal Reserve Banks.
+1999-12-21,line,release_date_header,"Release Date: December 21, 1999"
+1999-12-21,line,for_immediate_release,For immediate release
+1999-12-21,line,web_chrome,1999 Monetary policy
+1999-12-21,line,web_chrome,Home | News and events
+1999-12-21,line,web_chrome,Accessibility
+1999-12-21,line,web_chrome,"Last update: December 21, 1999"
 2000-02-02,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Kansas City and San Francisco."
 2000-02-02,sentence,discount_rate_definition,The discount rate is the rate charged depository institutions when they borrow short-term adjustment credit from their district Federal Reserve Banks.
 2000-03-21,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City and San Francisco."

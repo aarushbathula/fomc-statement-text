@@ -2,10 +2,11 @@
 
 This pipeline measures how much of each FOMC statement is new language, how much is
 carried over from the last meeting, and how much brings back phrases that had dropped
-out for a while. It runs entirely offline on the statements already in this repo and
-uses no downloaded models.
+out for a while. It uses no downloaded models. Apart from `make fetch`, which
+downloads the 1994-1999 statements from FRASER once, it runs offline.
 
 ```bash
+make fetch      # once: download the 20 FRASER 1994-1999 statements (only networked step)
 make all        # load -> clean -> phrase history -> measures -> plots, then tests
 make test       # tests only
 make distclean  # delete generated files (inside this directory only)
@@ -26,6 +27,16 @@ The pipeline reads `../data/raw/fomc_statements/` and never writes to it:
 | `source_communications.csv` | minutes, whose headers give the meeting calendar used for meeting type and gaps |
 
 Source: `vtasca/fed-statement-scraping` (see `SOURCE.txt` there).
+
+It also reads `data/external/fraser/`, which holds 1994-1999 statements from
+FRASER (St. Louis Fed). They are used as **history only**; see
+[its README](data/external/fraser/README.md):
+
+| file | used for |
+|---|---|
+| `meetings_1994_1999.csv` | all 58 FOMC meetings and telephone conferences 1994-1999: calendar, meeting type, and which ones have a statement (20) |
+| `statements/<YYYY-MM-DD>.txt` | the 20 statement texts, fetched by `make fetch` (git-ignored) |
+| `download_log.csv` | URL, HTTP status, bytes, sha256 and fetch time for each text |
 
 ## Pipeline
 
@@ -48,12 +59,14 @@ meeting held in place of the scheduled March 17-18 meeting).
 
 Results (details in `outputs/coverage_report.md`):
 
-- 227 statements, 2000-02-02 to 2026-10-28: 214 scheduled, 13 unscheduled.
-- From 2000 on, every year has all of its scheduled meetings: 8 a year, except 2020
-  with 7 and 2026 with 7 so far (Dec 9 is still ahead).
-- **Gap: all of 1999 is missing.** The source starts in 2000. The 1999 calendar in
-  config.yaml was entered by hand and could not be checked against a local source.
-  Not every 1999 meeting had a statement anyway.
+- Outcome period: 227 statements, 2000-02-02 to 2026-10-28, 214 scheduled and 13
+  unscheduled. There are no gaps: every year has all of its scheduled meetings (8 a
+  year, except 2020 with 7 and 2026 with 7 so far, since Dec 9 is still ahead).
+- History only (FRASER): 20 statements from 1994-02-04 to 1999-12-21, 18 scheduled
+  and 2 telephone conferences (1994-04-18, 1998-10-15). Of the 48 scheduled meetings
+  in 1994-1999, 30 issued no statement. That is expected: before 2000 the FOMC issued
+  a statement mainly when it changed policy (and, from May 1999, its bias). 1999 has 6
+  statements; the February and March 1999 meetings issued none.
 - No duplicate dates and no duplicate texts.
 - Dating quirks, kept as the source has them and listed in the report:
   - 2008-08-08 is the 2008-08-05 meeting.
@@ -69,9 +82,13 @@ Results (details in `outputs/coverage_report.md`):
    release", "Release Date:", web-page navigation, "Implementation Note issued …",
    related-release headlines, and the 2026 "approved the following statement … by a
    N-M vote:" preamble.
-3. Reflow the paragraphs and split them into sentences. The splitter is rule-based
+3. **Prefix rules** (`cleaning.prefix_rules`) cut lead-ins that the hard-wrapped
+   pre-2000 texts glue onto the first policy sentence ("The Federal Reserve released the
+   following statement after today's … meeting:", "… announced the following policy
+   actions:"). The rest of the sentence is kept.
+4. Reflow the paragraphs and split them into sentences. The splitter is rule-based
    and protects abbreviations (`U.S.`, `Jr.`, `St.`), middle initials and decimals.
-4. **Sentence rules** (`cleaning.sentence_rules`) remove sentences:
+5. **Sentence rules** (`cleaning.sentence_rules`) remove sentences:
    - the voting record and alternate-member notes;
    - the reasons given for dissents;
    - discount-rate request lists ("approved the requests submitted by the Boards of
@@ -79,13 +96,13 @@ Results (details in `outputs/coverage_report.md`):
    - media contacts, "more information … website", and the Desk technical-note
      sentence;
    - PDF link lists and fragments with no sentence-final punctuation.
-5. **Span rules** (`cleaning.span_rules`) remove the Desk directive that
+6. **Span rules** (`cleaning.span_rules`) remove the Desk directive that
    2019-10-04 and 2020-03-23 quote in full. Its lead-in sentence ("…the following
    domestic policy directive:") is removed by a sentence rule.
 
 Each removed piece is written to `outputs/stripped_log.csv` as (date, stage, rule,
-text). `outputs/stripped_summary.csv` gives counts per statement. Result: 2,915
-sentences kept, 734 pieces removed. "In a related action, the Board of Governors
+text). `outputs/stripped_summary.csv` gives counts per statement. Result across all 247
+statements: 3,004 sentences kept, 865 pieces removed. "In a related action, the Board of Governors
 approved a … discount rate" is **kept**, because it is policy content.
 
 ### 2. Phrase history
@@ -124,7 +141,17 @@ approved a … discount rate" is **kept**, because it is policy content.
   old behaviour).
 - `history_meetings` is the number of scheduled statements before t. A dormancy of d
   needs at least d + 1 of them, so `measures.csv` adds `observable_<bin>` flags. With
-  history starting in Feb 2000, the 13+ bin is first observable at 2001-11-06.
+  the FRASER history, Feb 2000 already has 18 scheduled statements behind it, so every
+  bin is observable over the whole outcome period. Without it, 13+ would only become
+  observable at 2001-11-06.
+- Statements before `sequence.outcome_start` (2000-01-01) build the history but get no
+  rows in `measures.csv` or `revived_phrases.csv`. **Pre-2000 the clock counts
+  statements, not meetings**: the 30 scheduled meetings without a statement do not
+  advance it. For example, a phrase used on 1997-03-25 and again on 1998-09-29 has
+  dormancy 0 ("recent"), because no statement was issued between them, although 11
+  scheduled meetings were held. For phrases last used before 2000, dormancy is therefore
+  a lower bound in meetings. From May 1999 on, every scheduled meeting has a statement,
+  so the two clocks agree.
 
 ### 3. Measures (`outputs/measures.csv`, one row per meeting)
 
@@ -171,20 +198,20 @@ the day after Powell's term ended; no 2026 meeting falls between those dates.
 ## Tests
 
 - `tests/test_clean.py`: the sentence splitter (initials, abbreviations, quotes);
-  removal and logging of each boilerplate type; the directive span rule.
+  removal and logging of each boilerplate type; the directive span rule; a
+  hard-wrapped FRASER text with a lead-in prefix.
 - `tests/test_dormancy.py`: new, recent and revived classification; dormancy
-  counting and bin edges (1, 4, 5, 12, 13); no look-ahead; shares summing to 1;
-  tokeniser masks and lemmatiser; n-gram windows.
+  counting and bin edges (1, 4, 5, 12, 13); no look-ahead; unscheduled statements
+  scored without entering the history; TF-IDF "previous" skipping them; shares summing
+  to 1; tokeniser masks and lemmatiser; n-gram windows.
 
 ## Caveats
 
-- **No pre-2000 history.** Nothing earlier than 2000 exists locally. To give the
-  long-dormancy bins history from 1994, put `<YYYY-MM-DD>.txt` statements in a folder
-  and list it under `paths.extra_history_dirs`. Statements before
-  `sequence.outcome_start` (2000-01-01) build the history but get no output rows. They
-  count as scheduled unless listed in `calendar.overrides`, so add the intermeeting
-  moves there. Before 2000 the Fed issued statements mostly when policy changed, so the
-  pre-2000 clock would count statements rather than meetings.
+- **Pre-2000 history is sparse.** It has 20 statements over six years, mostly at policy
+  changes, and their style is different ("Chairman Alan Greenspan announced today…",
+  "degree of pressure on reserve positions"). Revivals of pre-2000 phrases (499 rows in
+  `revived_phrases.csv`) are real, but the dormancy of phrases first used before 2000
+  counts statements, not meetings. Filter on `prior_use_date` if that matters.
 - Lemmatisation is heuristic. Check the `tokens` vs `lemmas` columns in
   `data/processed/tokens.parquet` and extend `lemma_keep` / `lemma_irregular` as
   needed.

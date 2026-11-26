@@ -6,7 +6,7 @@ RUN := PYTHONPATH=src $(PY) -m
 PROC := data/processed
 OUT  := outputs
 
-.PHONY: all load clean phrases measures plots test distclean
+.PHONY: all fetch load clean phrases measures plots test distclean
 
 all: plots test
 
@@ -16,7 +16,12 @@ phrases: $(PROC)/ngram_history.parquet
 measures: $(OUT)/measures.csv
 plots: $(OUT)/figures/overview.svg
 
-$(PROC)/statements.parquet: config.yaml src/fomc_phrases/load.py
+# The only networked step: downloads the FRASER 1994-1999 statement texts
+# listed in data/external/fraser/meetings_1994_1999.csv. Skips files it has.
+fetch:
+	$(PY) -I scripts/fetch_fraser.py
+
+$(PROC)/statements.parquet: config.yaml src/fomc_phrases/load.py data/external/fraser/meetings_1994_1999.csv
 	$(RUN) fomc_phrases.load
 
 $(PROC)/sentences.parquet: $(PROC)/statements.parquet src/fomc_phrases/clean.py

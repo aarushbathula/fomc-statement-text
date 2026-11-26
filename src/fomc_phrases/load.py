@@ -112,19 +112,25 @@ def load_statements(cfg: dict) -> tuple[pd.DataFrame, dict]:
     audit["has_minutes_row"] = set(minutes["date"])
 
     sched_calendar = {d for d in scheduled if overrides.get(d) != "unscheduled"}
-    sched_calendar |= {date.fromisoformat(s) for s in cfg["calendar"]["scheduled_1999_unverified"]}
-    audit["scheduled_calendar"] = sorted(sched_calendar)
 
-    # History-only text from extra folders (e.g. pre-2000). Never overrides the main source.
-    extra = []
-    for d in p.get("extra_history_dirs") or []:
-        for f in sorted(d.glob("*.txt")):
-            dt = date.fromisoformat(f.stem)
-            if dt in set(df["date"]):
+    # History-only statements listed in extra manifests (e.g. FRASER 1994-1999).
+    extra, known = [], set(df["date"])
+    for man in p.get("extra_history_manifests") or []:
+        mf = pd.read_csv(man, dtype=str, keep_default_na=False)
+        for r in mf.itertuples():
+            dt = date.fromisoformat(r.end_date)
+            if r.kind == "scheduled" and overrides.get(dt) != "unscheduled":
+                sched_calendar.add(dt)
+            f = man.parent / "statements" / f"{r.end_date}.txt"
+            if not r.statement_file or dt in known:
                 continue
-            extra.append({"date": dt, "raw_text": f.read_text(encoding="utf-8"), "source_file": str(f),
-                          "release_date": dt, "meeting_type": overrides.get(dt, "scheduled")})
+            if not f.exists():
+                raise FileNotFoundError(f"{f} missing: run `make fetch`")
+            extra.append({"date": dt, "raw_text": f.read_text(encoding="utf-8"),
+                          "source_file": str(f.relative_to(man.parent.parent)), "release_date": dt,
+                          "meeting_type": overrides.get(dt, r.kind)})
     audit["extra_history"] = sorted(e["date"] for e in extra)
+    audit["scheduled_calendar"] = sorted(sched_calendar)
     if extra:
         df = pd.concat([df, pd.DataFrame(extra)], ignore_index=True)
     outcome_start = date.fromisoformat(cfg["sequence"]["outcome_start"])
@@ -139,12 +145,10 @@ def coverage_report(df: pd.DataFrame, audit: dict, cfg: dict) -> str:
     stmt_dates = set(df["date"])
     cal = [d for d in audit["scheduled_calendar"] if start <= d <= last]
     missing = [d for d in cal if d not in stmt_dates]
-    unverified = {date.fromisoformat(s) for s in cfg["calendar"]["scheduled_1999_unverified"]}
 
     hist_only, outc = df[df["history_only"]], df[~df["history_only"]]
     L = ["# Coverage report: local FOMC statements", ""]
-    L += [f"- History-only statements (before `sequence.outcome_start`, from `extra_history_dirs` or the main "
-          f"source): **{len(hist_only)}**" + (f", {hist_only['date'].min()} to {hist_only['date'].max()}"
+    L += [f"- History-only statements (before `sequence.outcome_start`): **{len(hist_only)}**" + (f", {hist_only['date'].min()} to {hist_only['date'].max()}"
                                               if len(hist_only) else
                                               " - none available locally, so the phrase history starts with "
                                               "the first statement in 2000")]
@@ -152,8 +156,8 @@ def coverage_report(df: pd.DataFrame, audit: dict, cfg: dict) -> str:
     L += [f"- Outcome statements: **{len(outc)}** ({n_s} scheduled, {len(outc) - n_s} unscheduled)",
           f"- Date range: **{outc['date'].min()} to {last}**",
           f"- Calendar checked against: scheduled meetings parsed from the minutes headers "
-          f"in `source_communications.csv` (2000 on) plus a hand-entered, unverified 1999 list "
-          f"in config.yaml; window {start} to {last}.", ""]
+          f"in `source_communications.csv` (2000 on) plus the FRASER 1994-1999 meeting list; "
+          f"window {start} to {last}.", ""]
 
     L += ["## Per year", "", "| year | statements | scheduled | unscheduled | scheduled meetings in calendar |",
           "|---|---|---|---|---|"]
@@ -167,23 +171,27 @@ def coverage_report(df: pd.DataFrame, audit: dict, cfg: dict) -> str:
 
     L += ["## Unscheduled statements", ""]
     for r in df[df.meeting_type == "unscheduled"].itertuples():
-        why = ("config override" if r.date in audit["overrides"]
+        why = ("telephone conference (FRASER, history only)" if r.history_only
+               else "config override" if r.date in audit["overrides"]
                else "conference call folded into another meeting's minutes"
                if r.date in audit["has_minutes_row"] else "no minutes of its own")
         L.append(f"- {r.date}: {why}")
     L.append("")
 
-    L += ["## Gaps: scheduled meetings with no statement", ""]
-    if missing:
-        for d in missing:
-            tag = " (1999 calendar entered by hand, not verified locally)" if d in unverified else ""
-            L.append(f"- {d}{tag}")
-    else:
-        L.append("- none")
-    L += ["", "The source starts in February 2000, so all of 1999 is missing. In 1999 the FOMC did not "
-          "yet issue a statement after every meeting (that began in 2000), so some 1999 meetings had "
-          "no statement at all. Which 1999 statements exist cannot be checked without a source that "
-          "is not available locally.", ""]
+    outcome_start = date.fromisoformat(cfg["sequence"]["outcome_start"])
+    L += ["## Gaps: scheduled meetings with no statement", "",
+          f"From {outcome_start} (outcome period):"]
+    late = [d for d in missing if d >= outcome_start]
+    L += [f"- {d}" for d in late] or ["- none"]
+    early = [d for d in missing if d < outcome_start]
+    L += ["", f"Before {outcome_start} (history only): {len(early)} scheduled meetings without a statement. "
+          "Before 2000 the FOMC issued a statement mainly when it changed policy (and, from May 1999, its "
+          "bias), so this is expected rather than missing data. The 1994-1999 calendar and statements "
+          "come from FRASER (see data/external/fraser/README.md)."]
+    by_year: dict[int, list[str]] = {}
+    for d in early:
+        by_year.setdefault(d.year, []).append(d.strftime("%m-%d"))
+    L += [f"- {y}: {', '.join(v)}" for y, v in sorted(by_year.items())] + [""]
     if audit["future_scheduled"]:
         L.append(f"Upcoming scheduled meetings listed in the source (not gaps): "
                  f"{', '.join(map(str, audit['future_scheduled'][:3]))}, ...")

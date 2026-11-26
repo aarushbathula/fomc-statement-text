@@ -65,3 +65,33 @@ def test_span_rule_drops_quoted_directive():
     assert [k["text"] for k in kept] == ["The Committee took action today.",
                                          "The Committee will monitor developments."]
     assert [d["rule"] for d in dropped] == ["directive_preamble"] + ["implementation_directive"] * 3
+
+
+FRASER_RAW = """Release Date: May 18, 1999
+
+For immediate release
+The Federal Reserve released the following statement after today's Federal Open Market
+Committee meeting:
+While the FOMC did not take action today, the Committee adopted a directive that is tilted
+toward the possibility of a firming. Trend increases in costs have remained subdued.
+In taking the discount action, the Board approved requests submitted by the Boards of
+Directors of the Federal Reserve Banks of Boston, St.
+Louis, and Dallas. The discount rate is the interest rate that is charged depository
+institutions when they borrow from their district Federal Reserve Banks.
+1999 Monetary policy
+Home | Press releases
+Accessibility | Contact Us
+Last update: May 18, 1999, 2:15 PM
+"""
+
+
+def test_fraser_hard_wrapped_text_and_lead_in():
+    kept, dropped = clean_statement(FRASER_RAW, CFG)
+    assert [k["text"] for k in kept] == [
+        "While the FOMC did not take action today, the Committee adopted a directive that is tilted "
+        "toward the possibility of a firming.",
+        "Trend increases in costs have remained subdued.",
+    ]
+    rules = {d["rule"] for d in dropped}
+    assert {"release_date_header", "for_immediate_release", "release_preamble", "discount_rate_requests",
+            "discount_rate_definition", "web_chrome"} <= rules

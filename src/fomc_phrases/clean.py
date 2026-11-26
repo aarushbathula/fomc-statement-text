@@ -2,7 +2,8 @@
 
 Three passes, all driven by config.yaml `cleaning`:
   1. line_rules     drop whole raw lines (web chrome, release headers, links)
-  2. sentence_rules drop sentences (voting record, media contact, ...)
+  2. prefix_rules   cut lead-ins glued to a sentence ("...the following policy actions:")
+     sentence_rules drop sentences (voting record, media contact, ...)
   3. span_rules     drop runs of sentences (the quoted Desk directive)
 Every dropped line/sentence is logged with its rule so it can be audited.
 
@@ -78,8 +79,14 @@ def clean_statement(raw: str, cfg_clean: dict) -> tuple[list[dict], list[dict]]:
     dropped = [{"stage": "line", "rule": r, "text": t} for r, t in dropped_lines]
 
     sents = [(pi, s) for pi, p in enumerate(paras) for s in split_sentences(p, cfg_clean["abbreviations"])]
+    prefixes = compile_rules(cfg_clean.get("prefix_rules"))
     kept, open_span = [], None
     for pi, s in sents:
+        for name, rx in prefixes.items():
+            m = rx.match(s)
+            if m and m.end() < len(s):
+                dropped.append({"stage": "prefix", "rule": name, "text": m.group(0).strip()})
+                s = s[m.end():]
         if open_span:
             dropped.append({"stage": "span", "rule": open_span, "text": s})
             if spans[open_span][1].search(s):

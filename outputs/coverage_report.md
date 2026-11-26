@@ -1,15 +1,20 @@
 # Coverage report: local FOMC statements
 
-- History-only statements (before `sequence.outcome_start`, from `extra_history_dirs` or the main source): **0** - none available locally, so the phrase history starts with the first statement in 2000
+- History-only statements (before `sequence.outcome_start`): **20**, 1994-02-04 to 1999-12-21
 - Outcome statements: **227** (214 scheduled, 13 unscheduled)
 - Date range: **2000-02-02 to 2026-10-28**
-- Calendar checked against: scheduled meetings parsed from the minutes headers in `source_communications.csv` (2000 on) plus a hand-entered, unverified 1999 list in config.yaml; window 1999-01-01 to 2026-10-28.
+- Calendar checked against: scheduled meetings parsed from the minutes headers in `source_communications.csv` (2000 on) plus the FRASER 1994-1999 meeting list; window 1994-01-01 to 2026-10-28.
 
 ## Per year
 
 | year | statements | scheduled | unscheduled | scheduled meetings in calendar |
 |---|---|---|---|---|
-| 1999 | 0 | 0 | 0 | 8 |
+| 1994 | 6 | 5 | 1 | 8 |
+| 1995 | 3 | 3 | 0 | 8 |
+| 1996 | 1 | 1 | 0 | 8 |
+| 1997 | 1 | 1 | 0 | 8 |
+| 1998 | 3 | 2 | 1 | 8 |
+| 1999 | 6 | 6 | 0 | 8 |
 | 2000 | 8 | 8 | 0 | 8 |
 | 2001 | 11 | 8 | 3 | 8 |
 | 2002 | 8 | 8 | 0 | 8 |
@@ -40,6 +45,8 @@
 
 ## Unscheduled statements
 
+- 1994-04-18: telephone conference (FRASER, history only)
+- 1998-10-15: telephone conference (FRASER, history only)
 - 2001-01-03: conference call folded into another meeting's minutes
 - 2001-04-18: conference call folded into another meeting's minutes
 - 2001-09-17: conference call folded into another meeting's minutes
@@ -56,16 +63,16 @@
 
 ## Gaps: scheduled meetings with no statement
 
-- 1999-02-03 (1999 calendar entered by hand, not verified locally)
-- 1999-03-30 (1999 calendar entered by hand, not verified locally)
-- 1999-05-18 (1999 calendar entered by hand, not verified locally)
-- 1999-06-30 (1999 calendar entered by hand, not verified locally)
-- 1999-08-24 (1999 calendar entered by hand, not verified locally)
-- 1999-10-05 (1999 calendar entered by hand, not verified locally)
-- 1999-11-16 (1999 calendar entered by hand, not verified locally)
-- 1999-12-21 (1999 calendar entered by hand, not verified locally)
+From 2000-01-01 (outcome period):
+- none
 
-The source starts in February 2000, so all of 1999 is missing. In 1999 the FOMC did not yet issue a statement after every meeting (that began in 2000), so some 1999 meetings had no statement at all. Which 1999 statements exist cannot be checked without a source that is not available locally.
+Before 2000-01-01 (history only): 30 scheduled meetings without a statement. Before 2000 the FOMC issued a statement mainly when it changed policy (and, from May 1999, its bias), so this is expected rather than missing data. The 1994-1999 calendar and statements come from FRASER (see data/external/fraser/README.md).
+- 1994: 07-06, 09-27, 12-20
+- 1995: 03-28, 05-23, 08-22, 09-26, 11-15
+- 1996: 03-26, 05-21, 07-03, 08-20, 09-24, 11-13, 12-17
+- 1997: 02-05, 05-20, 07-02, 08-19, 09-30, 11-12, 12-16
+- 1998: 02-04, 03-31, 05-19, 07-01, 08-18, 12-22
+- 1999: 02-03, 03-30
 
 Upcoming scheduled meetings listed in the source (not gaps): 2026-12-09, 2027-01-27, 2027-03-17, ...
 

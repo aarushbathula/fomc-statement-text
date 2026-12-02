@@ -1,0 +1,99 @@
+# FOMC run: `pit-rbi fomc-ingest`, then `pit-rbi first-test --config config_fomc.yaml`.
+# The design (targets, controls, min_train, measures, PCA size) was fixed before any
+# result was seen. Everything not marked FOMC is the same as config.yaml.
+# Loaded into pydantic models
+# (src/pit_rbi/config.py); unknown keys are rejected.
+
+timezone: America/New_York  # FOMC. Everything is stored in UTC.
+device: cpu                 # cpu | mps | cuda
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/fomc/processed
+  surprises: data/fomc/surprises.csv
+  registry_cache: data/interim/vintage_registry.json
+  probes: probes.yaml
+
+ingest:
+  # Default public-release time per doc type, in `timezone`, relative to the
+  # meeting date in the filename. Override per file in data/raw/manifest.csv.
+  # FOMC: unused, release times come from USMPD via `fomc-ingest`.
+  release_defaults:
+    statement:          {days_after: 0,  time: "10:00"}
+    governor_statement: {days_after: 0,  time: "10:00"}
+    minutes:            {days_after: 14, time: "17:00"}
+    other:              {days_after: 0,  time: "17:00"}
+  # A surprise is only *known* once its measurement window has closed. Labels
+  # become available this long after the event.
+  label_lag_hours: 24
+
+events:
+  # Documents that count as the event's own text (the thing being measured).
+  input_doc_types: [statement]
+  # An input document must be public no later than event time + this.
+  input_tolerance_minutes: 0
+
+vintages:
+  org: manelalab
+  pattern: '^manelalab/chrono-bert-v1-(\d{8})$'
+  confirmed: manelalab/chrono-bert-v1-19991231
+  override: null            # force one checkpoint (still must predate each event)
+
+chunking:
+  window: 1024              # tokens per chunk incl. special tokens
+  stride: 896               # => 128-token overlap
+
+embedding:
+  pooling: mean             # mean | cls
+  batch_size: 4
+  pca_components: 8
+
+tfidf:
+  max_features: 5000
+  min_df: 2
+  svd_components: 8
+  refit: window             # window | yearly
+
+lda:
+  num_topics: 8
+  passes: 5
+  no_below: 2
+  no_above: 0.9
+  seed: 0
+  refit: window             # window | yearly
+
+unconstrained:
+  enabled: true
+  model: answerdotai/ModernBERT-base   # NOT point-in-time: contamination benchmark only
+
+expanding:
+  min_train: 48             # FOMC: six years; events before this many labelled past events are skipped
+  cv_splits: 3
+  alphas: [0.01, 0.1, 1.0, 10.0, 100.0]
+
+first_test:
+  target: path              # FOMC primary outcome
+  decision_columns: [rate_change_bps]
+  decision_categoricals:
+    stance_change: [none, tighter, looser, ambiguous]   # hand-coded, see fomc_phrases
+  # Warn when a decision column has |corr| below this with the dependent
+  # variable on a training window (or is constant there).
+  orthogonality_warn_below: 0.05
+
+# FOMC secondary outcome: size of the path surprise, with unsigned controls.
+secondary_tests:
+  - target: abs_path
+    decision_columns: [abs_rate_change_bps, guidance_change]
+
+phrases:
+  table: data/fomc/phrases.csv
+  measures:
+    revival: [share_revived_1_4_dev, share_revived_5_12_dev, share_revived_13p_dev]
+    novelty: [share_new_dev, tfidf_dissim_prev_dev]
+
+smoke:                      # overrides applied by `pit-rbi smoke` (synthetic data only)
+  data_dir: data/smoke
+  vintage_override: manelalab/chrono-bert-v1-19991231
+  min_train: 12
+  unconstrained_enabled: false   # would be a second ~600 MB download

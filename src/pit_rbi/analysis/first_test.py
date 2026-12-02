@@ -35,6 +35,7 @@ import pandas as pd
 
 from ..asof import Store
 from ..models.expanding import Featurizer, RidgeWindowModel, WindowModel, oos_r2, run_expanding, score
+from .inference import gain_inference
 
 
 @dataclass(frozen=True)
@@ -72,6 +73,7 @@ def run_first_test(store: Store, featurizers: Sequence[Featurizer], spec: Regres
                 "r2_decision_only": r2_a,
                 "r2_decision_plus_text": r2_b,
                 "r2_gain": r2_b - r2_a,
+                **{k: v for k, v in gain_inference(base, full).items() if k != "gain"},
                 "point_in_time": "CONTAMINATED" not in f.name,
                 "synthetic_data": store.synthetic,
             }

@@ -134,6 +134,28 @@ first use (~600 MB each); embeddings are cached in
 `data/processed/embeddings/` keyed by `(doc_id, vintage, pooling, chunk config)`
 and never recomputed.
 
+## FOMC run
+
+```bash
+pit-rbi fomc-ingest
+```
+
+```bash
+pit-rbi first-test --config config_fomc.yaml
+```
+
+`fomc-ingest` reads the `fomc_phrases/` subproject's outputs (scheduled statements,
+point-in-time GSS factors, decision controls, phrase measures) and writes the harness
+inputs under `data/fomc/`. `config_fomc.yaml` holds the design, fixed before any result
+was seen: `path` is the primary outcome, `abs_path` secondary, 48 training meetings
+before the first prediction. Two extra measures, `revival` and `novelty`, are the
+era-normalised phrase measures. Each gain comes with a block-bootstrap 95% interval
+(`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`).
+
+Known non-point-in-time pieces: the guidance codes and cleaning rules were written with
+the whole sample in view, and the phrase lemmatiser checks words against the full
+corpus vocabulary. The first two reach every row of the table, including decision-only.
+
 ## What the first test reports
 
 For each text measure, out-of-sample R² (vs the expanding historical mean) of the

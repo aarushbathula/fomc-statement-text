@@ -97,6 +97,13 @@ class FirstTestCfg(_Cfg):
     orthogonality_warn_below: float = Field(default=0.05, ge=0)
 
 
+class PhrasesCfg(_Cfg):
+    """Precomputed measures: a CSV keyed by doc_id, and named column groups."""
+
+    table: Path
+    measures: Dict[str, List[str]]
+
+
 class SmokeCfg(_Cfg):
     data_dir: Path
     vintage_override: str
@@ -118,6 +125,8 @@ class Config(_Cfg):
     unconstrained: UnconstrainedCfg
     expanding: ExpandingCfg
     first_test: FirstTestCfg
+    secondary_tests: List[FirstTestCfg] = Field(default_factory=list)
+    phrases: Optional[PhrasesCfg] = None
     smoke: SmokeCfg
 
     @property

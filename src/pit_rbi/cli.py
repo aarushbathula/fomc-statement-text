@@ -10,13 +10,17 @@ import pandas as pd
 import typer
 
 from .analysis.first_test import RegressionSpec, run_first_test
+from .analysis.inference import gain_inference
 from .asof import Store
 from .baselines.lda import LdaFeaturizer
+from .baselines.table import TableFeaturizer
 from .baselines.tfidf import TfidfFeaturizer
-from .baselines.unconstrained import unconstrained_featurizer
+from .baselines.unconstrained import CONTAMINATED_NAME, unconstrained_featurizer
 from .chunking import ChunkConfig
-from .config import Config, load_config
+from .config import Config, FirstTestCfg, load_config
 from .embed import EmbeddingCache, EmbeddingFeaturizer, embed_documents, get_encoder
+from .ingest.fomc import load_fomc
+from .ingest.gss import full_sample_gss, load_usmpd_statements, pit_gss
 from .ingest.rbi import ingest_raw, load_documents, save_documents
 from .ingest.surprises import decision_feature_names, load_surprises, require_decision_columns
 from .vintages import get_registry
@@ -47,10 +51,12 @@ def _ingest(cfg: Config, synthetic: bool) -> Path:
     return out
 
 
-def _first_test(cfg: Config, documents: Path) -> pd.DataFrame:
+def _first_test(cfg: Config, documents: Path, ft: Optional[FirstTestCfg] = None, suffix: str = "") -> pd.DataFrame:
     docs = load_documents(documents)
-    ft = cfg.first_test
-    surprises = load_surprises(cfg.paths.surprises, cfg.label_lag, cfg.timezone, ft.decision_categoricals)
+    ft = ft or cfg.first_test
+    # The CSV serves every configured test, so text columns any of them declares must parse.
+    categoricals = {k: v for t in (cfg.first_test, *cfg.secondary_tests) for k, v in t.decision_categoricals.items()}
+    surprises = load_surprises(cfg.paths.surprises, cfg.label_lag, cfg.timezone, categoricals)
     decision = decision_feature_names(ft.decision_columns, ft.decision_categoricals)
     require_decision_columns(surprises, decision)
     store = Store(
@@ -81,6 +87,9 @@ def _first_test(cfg: Config, documents: Path) -> pd.DataFrame:
         LdaFeaturizer(cfg.lda.num_topics, cfg.lda.passes, cfg.lda.no_below, cfg.lda.no_above,
                       cfg.lda.seed, cfg.lda.refit),
     ]
+    if cfg.phrases is not None:
+        featurizers += [TableFeaturizer.from_csv(name, cfg.phrases.table, cols)
+                        for name, cols in cfg.phrases.measures.items()]
     if cfg.unconstrained.enabled:
         featurizers.append(
             unconstrained_featurizer(cfg.unconstrained.model, embedder, cfg.embedding.pca_components, inputs)
@@ -93,12 +102,17 @@ def _first_test(cfg: Config, documents: Path) -> pd.DataFrame:
 
     prefix = "SYNTHETIC_" if store.synthetic else ""
     cfg.paths.processed.mkdir(parents=True, exist_ok=True)
-    table.to_csv(cfg.paths.processed / f"{prefix}first_test.csv", index=False)
-    preds.to_parquet(cfg.paths.processed / f"{prefix}first_test_predictions.parquet", index=False)
+    table.to_csv(cfg.paths.processed / f"{prefix}first_test{suffix}.csv", index=False)
+    preds.to_parquet(cfg.paths.processed / f"{prefix}first_test{suffix}_predictions.parquet", index=False)
     if store.synthetic:
         typer.echo(SYNTHETIC_BANNER)
     typer.echo(table.to_string(index=False, float_format=lambda x: f"{x: .3f}"))
-    typer.echo(f"\nwritten to {cfg.paths.processed / (prefix + 'first_test.csv')}")
+    if CONTAMINATED_NAME in set(preds["measure"]):
+        by = {k: g for k, g in preds.groupby("measure")}
+        c = gain_inference(by["chrono"], by[CONTAMINATED_NAME])
+        typer.echo(f"contaminated minus chrono, R2: {c['gain']:.3f} [{c['gain_lo']:.3f}, {c['gain_hi']:.3f}] "
+                   "(non-nested: ignore Clark-West)")
+    typer.echo(f"\nwritten to {cfg.paths.processed / f'{prefix}first_test{suffix}.csv'}")
     return table
 
 
@@ -116,11 +130,47 @@ def ingest(config: Path = Path("config.yaml")):
     _ingest(_setup(config), synthetic=False)
 
 
+@app.command("fomc-gss")
+def fomc_gss(
+    usmpd: Path = Path("data/surprises/frbsf_usmpd/USMPD.xlsx"),
+    out_dir: Path = Path("data/surprises"),
+    min_train: int = 40,
+):
+    """Point-in-time GSS target/path factors for FOMC statements from USMPD.
+
+    Writes fomc_gss_pit.csv (each event fit on earlier events only) and
+    fomc_gss_fullsample_CONTAMINATED.csv (gss.R's full-sample fit, comparison only)."""
+    events = load_usmpd_statements(usmpd)
+    pit = pit_gss(events, min_train=min_train)
+    full = full_sample_gss(events)
+    pit.to_csv(out_dir / "fomc_gss_pit.csv", index=False)
+    full.to_csv(out_dir / "fomc_gss_fullsample_CONTAMINATED.csv", index=False)
+    typer.echo(f"{len(pit)} point-in-time events ({pit['event_datetime'].min()} to {pit['event_datetime'].max()}), "
+               f"{len(events) - len(pit)} dropped for < {min_train} earlier events")
+
+
+@app.command("fomc-ingest")
+def fomc_ingest(root: Path = Path("fomc_phrases"), config: Path = Path("config_fomc.yaml")):
+    """Build the FOMC documents, surprise CSV and phrase table from fomc_phrases' outputs."""
+    cfg = _setup(config)
+    if cfg.phrases is None:
+        raise typer.BadParameter("config has no `phrases` section")
+    docs, surprises, phrases = load_fomc(root)
+    save_documents(docs, cfg.paths.processed / "documents.parquet")
+    for df, path in ((surprises, cfg.paths.surprises), (phrases, cfg.phrases.table)):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(path, index=False)
+    typer.echo(f"{len(docs)} statements, {docs[0].period} to {docs[-1].period} -> {cfg.paths.processed}")
+
+
 @app.command("first-test")
 def first_test(config: Path = Path("config.yaml")):
     """Expanding-window test: does text explain path surprises beyond the decision?"""
     cfg = _setup(config)
-    _first_test(cfg, cfg.paths.processed / "documents.parquet")
+    documents = cfg.paths.processed / "documents.parquet"
+    _first_test(cfg, documents)
+    for ft in cfg.secondary_tests:
+        _first_test(cfg, documents, ft, f"_{ft.target}")
 
 
 @app.command()

@@ -9,6 +9,7 @@ data/interim/*
 data/processed/*
 data/surprises/*
 data/smoke/
+data/fomc/
 !data/*/.gitkeep
 .ruff_cache/
 .DS_Store

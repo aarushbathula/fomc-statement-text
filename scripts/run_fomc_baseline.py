@@ -45,13 +45,21 @@ def main():
     shutil.copyfile(ROOT / "data/fomc/staging_manifest.json", args.output / "staging_manifest.json")
     paths = [ROOT / "config_fomc.yaml", ROOT / "fomc_phrases/config.yaml",
              ROOT / "fomc_phrases/src/fomc_phrases/pit_sensitivity.py",
-             ROOT / "src/pit_rbi/analysis/fomc_baseline.py", ROOT / "scripts/run_fomc_baseline.py",
+             ROOT / "fomc_phrases/src/fomc_phrases/phrases.py",
+             ROOT / "fomc_phrases/src/fomc_phrases/measures.py",
+             ROOT / "fomc_phrases/src/fomc_phrases/text.py",
+             ROOT / "src/pit_rbi/analysis/fomc_baseline.py",
+             ROOT / "src/pit_rbi/analysis/first_test.py",
+             ROOT / "src/pit_rbi/analysis/inference.py",
+             ROOT / "src/pit_rbi/models/expanding.py",
+             ROOT / "src/pit_rbi/baselines/tfidf.py",
+             ROOT / "src/pit_rbi/baselines/table.py", ROOT / "scripts/run_fomc_baseline.py",
              ROOT / "data/fomc/phrases_pit_sensitivity.csv",
              args.output / "summary.csv", args.output / "event_predictions.csv", args.output / "dropped_events.csv"]
     metadata = {"dataset": "replacement text plus saved phrase and surprise snapshot",
                 "python": platform.python_version(),
-                "packages": {name: importlib.metadata.version(name) for name in
-                             ("numpy", "pandas", "scipy", "scikit-learn", "pyarrow", "pydantic", "PyYAML")},
+                "packages": {d.metadata["Name"]: d.version for d in importlib.metadata.distributions()
+                             if d.metadata.get("Name")},
                 "sha256": {str(path.relative_to(ROOT) if path.is_absolute() else path):
                            hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}}
     (args.output / "run_manifest.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")

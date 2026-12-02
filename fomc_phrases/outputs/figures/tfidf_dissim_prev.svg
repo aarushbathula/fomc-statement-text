@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-label="TF-IDF cosine dissimilarity to previous statement">
+<style>
+  .surface { fill: #fcfcfb; }
+  .band-a { fill: #efeee9; } .band-b { fill: #fcfcfb; }
+  .grid { stroke: #e3e2dc; stroke-width: 1; }
+  .axis { stroke: #8a8984; stroke-width: 1; }
+  .t1 { fill: #0b0b0b; font: 600 15px system-ui, sans-serif; }
+  .t2 { fill: #52514e; font: 12px system-ui, sans-serif; }
+  .t3 { fill: #6f6e69; font: 11px system-ui, sans-serif; }
+  .line { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linejoin: round; }
+  .pt { fill: #2a78d6; } .pt-u { fill: #fcfcfb; stroke: #2a78d6; stroke-width: 2; }
+  .hit { fill: transparent; } .hit:hover + .pt, .hit:hover + .pt-u { stroke: #0b0b0b; stroke-width: 2; }
+  @media (prefers-color-scheme: dark) {
+    .surface, .band-b, .pt-u { fill: #1a1a19; } .band-a { fill: #262624; }
+    .grid { stroke: #33332f; } .axis { stroke: #77766f; }
+    .t1 { fill: #f0efec; } .t2 { fill: #c3c2b7; } .t3 { fill: #a3a29a; }
+    .line { stroke: #3987e5; } .pt { fill: #3987e5; } .pt-u { stroke: #3987e5; }
+  }
+</style>
+<rect class="surface" width="960" height="340"/>
+<text class="t1" x="46" y="18">TF-IDF cosine dissimilarity to previous statement</text>
+<text class="t2" x="46" y="34">Bands: Chair terms. Line: scheduled statements. Rings: unscheduled, scored against the scheduled history. Hover for values.</text>
+<rect class="band-a" x="46.0" y="44" width="203.2" height="270"/>
+<text class="t3" x="50.0" y="57">Greenspan</text>
+<rect class="band-b" x="249.3" y="44" width="267.2" height="270"/>
+<text class="t3" x="253.3" y="57">Bernanke</text>
+<rect class="band-a" x="516.8" y="44" width="133.6" height="270"/>
+<text class="t3" x="520.8" y="57">Yellen</text>
+<rect class="band-b" x="650.6" y="44" width="276.3" height="270"/>
+<text class="t3" x="654.6" y="57">Powell</text>
+<rect class="band-a" x="927.0" y="44" width="21.0" height="270"/>
+<line class="grid" x1="46" x2="948" y1="314.0" y2="314.0"/>
+<text class="t3" x="40" y="318.0" text-anchor="end">0</text>
+<line class="grid" x1="46" x2="948" y1="246.5" y2="246.5"/>
+<text class="t3" x="40" y="250.5" text-anchor="end">0.25</text>
+<line class="grid" x1="46" x2="948" y1="179.0" y2="179.0"/>
+<text class="t3" x="40" y="183.0" text-anchor="end">0.5</text>
+<line class="grid" x1="46" x2="948" y1="111.5" y2="111.5"/>
+<text class="t3" x="40" y="115.5" text-anchor="end">0.75</text>
+<line class="grid" x1="46" x2="948" y1="44.0" y2="44.0"/>
+<text class="t3" x="40" y="48.0" text-anchor="end">1</text>
+<line class="axis" x1="112.9" x2="112.9" y1="314" y2="318"/>
+<text class="t3" x="112.9" y="331" text-anchor="middle">2002</text>
+<line class="axis" x1="179.6" x2="179.6" y1="314" y2="318"/>
+<text class="t3" x="179.6" y="331" text-anchor="middle">2004</text>
+<line class="axis" x1="246.5" x2="246.5" y1="314" y2="318"/>
+<text class="t3" x="246.5" y="331" text-anchor="middle">2006</text>
+<line class="axis" x1="313.3" x2="313.3" y1="314" y2="318"/>
+<text class="t3" x="313.3" y="331" text-anchor="middle">2008</text>
+<line class="axis" x1="380.1" x2="380.1" y1="314" y2="318"/>
+<text class="t3" x="380.1" y="331" text-anchor="middle">2010</text>
+<line class="axis" x1="446.9" x2="446.9" y1="314" y2="318"/>
+<text class="t3" x="446.9" y="331" text-anchor="middle">2012</text>
+<line class="axis" x1="513.7" x2="513.7" y1="314" y2="318"/>
+<text class="t3" x="513.7" y="331" text-anchor="middle">2014</text>
+<line class="axis" x1="580.5" x2="580.5" y1="314" y2="318"/>
+<text class="t3" x="580.5" y="331" text-anchor="middle">2016</text>
+<line class="axis" x1="647.4" x2="647.4" y1="314" y2="318"/>
+<text class="t3" x="647.4" y="331" text-anchor="middle">2018</text>
+<line class="axis" x1="714.1" x2="714.1" y1="314" y2="318"/>
+<text class="t3" x="714.1" y="331" text-anchor="middle">2020</text>
+<line class="axis" x1="781.0" x2="781.0" y1="314" y2="318"/>
+<text class="t3" x="781.0" y="331" text-anchor="middle">2022</text>
+<line class="axis" x1="847.8" x2="847.8" y1="314" y2="318"/>
+<text class="t3" x="847.8" y="331" text-anchor="middle">2024</text>
+<line class="axis" x1="914.6" x2="914.6" y1="314" y2="318"/>
+<text class="t3" x="914.6" y="331" text-anchor="middle">2026</text>
+<line class="axis" x1="46" x2="948" y1="314" y2="314"/>
+<polyline class="line" points="48.9,165.3 53.3,270.3 58.4,243.2 62.4,179.2 67.4,255.8 71.2,235.7 75.2,218.4 78.3,155.8 82.2,140.7 86.6,164.0 91.7,170.9 95.7,193.1 100.7,272.2 104.5,202.5 107.7,239.5 110.9,242.7 115.5,176.0 119.9,138.3 124.4,201.6 129.0,253.3 133.3,145.3 137.2,205.2 141.1,164.1 144.2,219.9 148.8,174.9 153.2,191.3 157.7,114.3 162.2,174.3 166.6,206.4 169.8,299.6 173.7,305.7 177.5,237.7 182.1,277.0 186.5,277.9 191.0,223.7 196.2,208.4 199.9,253.6 203.8,244.8 208.3,275.8 211.5,247.5 216.0,249.0 220.4,262.4 224.3,269.9 229.6,258.5 233.2,280.9 237.1,185.3 240.9,203.5 244.7,201.6 249.2,289.6 254.4,195.1 258.3,229.0 262.9,247.9 266.5,260.5 270.4,283.2 273.6,288.0 278.0,296.3 282.6,234.9 287.1,219.4 291.6,288.2 296.1,248.8 299.8,256.5 303.6,145.3 307.6,231.0 311.3,247.7 315.9,202.8 320.3,250.3 324.2,273.1 329.3,244.3 333.1,258.0 336.9,270.4 340.9,159.8 345.3,125.0 349.2,225.7 353.7,212.0 357.5,249.9 362.6,270.5 367.1,292.8 371.0,277.0 374.8,287.0 378.6,227.4 382.5,270.7 386.9,241.9 390.8,286.4 395.9,239.8 400.3,248.8 404.2,248.4 408.1,246.4 411.8,304.8 415.8,299.0 420.2,263.5 424.1,287.1 429.2,237.5 433.6,266.3 437.5,237.0 441.4,270.3 445.1,275.8 449.1,291.2 453.5,276.8 457.4,293.0 462.5,265.3 466.4,276.8 470.3,224.3 474.0,303.3 478.5,257.2 483.0,289.3 487.5,296.7 491.3,304.7 495.8,305.3 499.7,301.8 504.1,278.8 508.0,307.7 512.5,280.3 516.3,309.1 520.8,280.6 524.6,299.3 529.1,301.2 532.9,301.5 537.4,305.6 541.3,260.2 545.7,289.0 549.6,296.7 554.1,271.5 557.9,269.8 562.4,292.0 566.2,302.5 570.8,302.2 574.6,302.7 579.0,240.1 582.9,279.4 587.4,298.0 591.2,300.5 595.7,297.2 599.5,295.1 604.7,294.5 608.5,306.5 612.3,297.5 616.8,289.6 620.7,286.9 625.1,291.4 629.0,260.4 632.8,295.8 637.9,245.1 641.8,273.2 645.6,278.6 650.1,284.4 654.6,301.6 658.4,298.8 662.3,277.6 666.8,300.1 671.9,307.6 675.8,302.1 679.6,300.1 683.4,260.1 687.9,284.0 691.7,297.6 696.2,275.4 700.0,285.3 704.5,290.3 708.4,302.6 712.2,297.1 716.7,311.7 725.0,140.4 728.9,300.2 733.3,300.8 737.8,250.7 742.4,309.2 746.1,305.3 750.0,299.8 754.5,300.4 758.3,300.2 762.8,300.3 766.6,295.4 771.8,296.8 775.6,277.8 779.4,288.4 783.3,282.5 787.8,196.0 792.2,271.2 796.1,291.3 799.9,265.6 805.0,309.1 808.9,291.6 812.7,310.0 817.2,282.5 821.7,258.3 825.5,293.3 829.4,298.3 833.2,301.8 838.3,308.5 842.2,305.5 846.0,307.2 850.5,228.7 855.0,309.4 858.8,261.4 862.7,268.9 867.1,299.8 871.6,285.4 876.2,289.8 880.0,311.5 883.8,291.1 888.3,263.2 892.8,252.5 896.6,301.0 900.4,303.1 904.9,271.1 908.8,284.3 912.6,269.8 917.1,238.3 921.6,277.6 925.4,291.6 929.9,154.7 933.7,311.0 938.2,212.9 942.1,270.8"/>
+<g><title>2000-02-02 (scheduled, Greenspan): 0.551</title><circle class="hit" cx="48.9" cy="165.3" r="7"/><circle class="pt" cx="48.9" cy="165.3" r="1.8"/></g>
+<g><title>2000-03-21 (scheduled, Greenspan): 0.162</title><circle class="hit" cx="53.3" cy="270.3" r="7"/><circle class="pt" cx="53.3" cy="270.3" r="1.8"/></g>
+<g><title>2000-05-16 (scheduled, Greenspan): 0.262</title><circle class="hit" cx="58.4" cy="243.2" r="7"/><circle class="pt" cx="58.4" cy="243.2" r="1.8"/></g>
+<g><title>2000-06-28 (scheduled, Greenspan): 0.499</title><circle class="hit" cx="62.4" cy="179.2" r="7"/><circle class="pt" cx="62.4" cy="179.2" r="1.8"/></g>
+<g><title>2000-08-22 (scheduled, Greenspan): 0.216</title><circle class="hit" cx="67.4" cy="255.8" r="7"/><circle class="pt" cx="67.4" cy="255.8" r="1.8"/></g>
+<g><title>2000-10-03 (scheduled, Greenspan): 0.290</title><circle class="hit" cx="71.2" cy="235.7" r="7"/><circle class="pt" cx="71.2" cy="235.7" r="1.8"/></g>
+<g><title>2000-11-15 (scheduled, Greenspan): 0.354</title><circle class="hit" cx="75.2" cy="218.4" r="7"/><circle class="pt" cx="75.2" cy="218.4" r="1.8"/></g>
+<g><title>2000-12-19 (scheduled, Greenspan): 0.586</title><circle class="hit" cx="78.3" cy="155.8" r="7"/><circle class="pt" cx="78.3" cy="155.8" r="1.8"/></g>
+<g><title>2001-01-03 (unscheduled, Greenspan): 0.584</title><circle class="hit" cx="79.7" cy="156.4" r="7"/><circle class="pt-u" cx="79.7" cy="156.4" r="4"/></g>
+<g><title>2001-01-31 (scheduled, Greenspan): 0.642</title><circle class="hit" cx="82.2" cy="140.7" r="7"/><circle class="pt" cx="82.2" cy="140.7" r="1.8"/></g>
+<g><title>2001-03-20 (scheduled, Greenspan): 0.556</title><circle class="hit" cx="86.6" cy="164.0" r="7"/><circle class="pt" cx="86.6" cy="164.0" r="1.8"/></g>
+<g><title>2001-04-18 (unscheduled, Greenspan): 0.543</title><circle class="hit" cx="89.3" cy="167.4" r="7"/><circle class="pt-u" cx="89.3" cy="167.4" r="4"/></g>
+<g><title>2001-05-15 (scheduled, Greenspan): 0.530</title><circle class="hit" cx="91.7" cy="170.9" r="7"/><circle class="pt" cx="91.7" cy="170.9" r="1.8"/></g>
+<g><title>2001-06-27 (scheduled, Greenspan): 0.448</title><circle class="hit" cx="95.7" cy="193.1" r="7"/><circle class="pt" cx="95.7" cy="193.1" r="1.8"/></g>
+<g><title>2001-08-21 (scheduled, Greenspan): 0.155</title><circle class="hit" cx="100.7" cy="272.2" r="7"/><circle class="pt" cx="100.7" cy="272.2" r="1.8"/></g>
+<g><title>2001-09-17 (unscheduled, Greenspan): 0.520</title><circle class="hit" cx="103.2" cy="173.5" r="7"/><circle class="pt-u" cx="103.2" cy="173.5" r="4"/></g>
+<g><title>2001-10-02 (scheduled, Greenspan): 0.413</title><circle class="hit" cx="104.5" cy="202.5" r="7"/><circle class="pt" cx="104.5" cy="202.5" r="1.8"/></g>
+<g><title>2001-11-06 (scheduled, Greenspan): 0.276</title><circle class="hit" cx="107.7" cy="239.5" r="7"/><circle class="pt" cx="107.7" cy="239.5" r="1.8"/></g>
+<g><title>2001-12-11 (scheduled, Greenspan): 0.264</title><circle class="hit" cx="110.9" cy="242.7" r="7"/><circle class="pt" cx="110.9" cy="242.7" r="1.8"/></g>
+<g><title>2002-01-30 (scheduled, Greenspan): 0.511</title><circle class="hit" cx="115.5" cy="176.0" r="7"/><circle class="pt" cx="115.5" cy="176.0" r="1.8"/></g>
+<g><title>2002-03-19 (scheduled, Greenspan): 0.651</title><circle class="hit" cx="119.9" cy="138.3" r="7"/><circle class="pt" cx="119.9" cy="138.3" r="1.8"/></g>
+<g><title>2002-05-07 (scheduled, Greenspan): 0.416</title><circle class="hit" cx="124.4" cy="201.6" r="7"/><circle class="pt" cx="124.4" cy="201.6" r="1.8"/></g>
+<g><title>2002-06-26 (scheduled, Greenspan): 0.225</title><circle class="hit" cx="129.0" cy="253.3" r="7"/><circle class="pt" cx="129.0" cy="253.3" r="1.8"/></g>
+<g><title>2002-08-13 (scheduled, Greenspan): 0.625</title><circle class="hit" cx="133.3" cy="145.3" r="7"/><circle class="pt" cx="133.3" cy="145.3" r="1.8"/></g>
+<g><title>2002-09-24 (scheduled, Greenspan): 0.403</title><circle class="hit" cx="137.2" cy="205.2" r="7"/><circle class="pt" cx="137.2" cy="205.2" r="1.8"/></g>
+<g><title>2002-11-06 (scheduled, Greenspan): 0.555</title><circle class="hit" cx="141.1" cy="164.1" r="7"/><circle class="pt" cx="141.1" cy="164.1" r="1.8"/></g>
+<g><title>2002-12-10 (scheduled, Greenspan): 0.348</title><circle class="hit" cx="144.2" cy="219.9" r="7"/><circle class="pt" cx="144.2" cy="219.9" r="1.8"/></g>
+<g><title>2003-01-29 (scheduled, Greenspan): 0.515</title><circle class="hit" cx="148.8" cy="174.9" r="7"/><circle class="pt" cx="148.8" cy="174.9" r="1.8"/></g>
+<g><title>2003-03-18 (scheduled, Greenspan): 0.455</title><circle class="hit" cx="153.2" cy="191.3" r="7"/><circle class="pt" cx="153.2" cy="191.3" r="1.8"/></g>
+<g><title>2003-05-06 (scheduled, Greenspan): 0.740</title><circle class="hit" cx="157.7" cy="114.3" r="7"/><circle class="pt" cx="157.7" cy="114.3" r="1.8"/></g>
+<g><title>2003-06-25 (scheduled, Greenspan): 0.517</title><circle class="hit" cx="162.2" cy="174.3" r="7"/><circle class="pt" cx="162.2" cy="174.3" r="1.8"/></g>
+<g><title>2003-08-12 (scheduled, Greenspan): 0.398</title><circle class="hit" cx="166.6" cy="206.4" r="7"/><circle class="pt" cx="166.6" cy="206.4" r="1.8"/></g>
+<g><title>2003-09-16 (scheduled, Greenspan): 0.053</title><circle class="hit" cx="169.8" cy="299.6" r="7"/><circle class="pt" cx="169.8" cy="299.6" r="1.8"/></g>
+<g><title>2003-10-28 (scheduled, Greenspan): 0.031</title><circle class="hit" cx="173.7" cy="305.7" r="7"/><circle class="pt" cx="173.7" cy="305.7" r="1.8"/></g>
+<g><title>2003-12-09 (scheduled, Greenspan): 0.283</title><circle class="hit" cx="177.5" cy="237.7" r="7"/><circle class="pt" cx="177.5" cy="237.7" r="1.8"/></g>
+<g><title>2004-01-28 (scheduled, Greenspan): 0.137</title><circle class="hit" cx="182.1" cy="277.0" r="7"/><circle class="pt" cx="182.1" cy="277.0" r="1.8"/></g>
+<g><title>2004-03-16 (scheduled, Greenspan): 0.134</title><circle class="hit" cx="186.5" cy="277.9" r="7"/><circle class="pt" cx="186.5" cy="277.9" r="1.8"/></g>
+<g><title>2004-05-04 (scheduled, Greenspan): 0.335</title><circle class="hit" cx="191.0" cy="223.7" r="7"/><circle class="pt" cx="191.0" cy="223.7" r="1.8"/></g>
+<g><title>2004-06-30 (scheduled, Greenspan): 0.391</title><circle class="hit" cx="196.2" cy="208.4" r="7"/><circle class="pt" cx="196.2" cy="208.4" r="1.8"/></g>
+<g><title>2004-08-10 (scheduled, Greenspan): 0.224</title><circle class="hit" cx="199.9" cy="253.6" r="7"/><circle class="pt" cx="199.9" cy="253.6" r="1.8"/></g>
+<g><title>2004-09-21 (scheduled, Greenspan): 0.256</title><circle class="hit" cx="203.8" cy="244.8" r="7"/><circle class="pt" cx="203.8" cy="244.8" r="1.8"/></g>
+<g><title>2004-11-10 (scheduled, Greenspan): 0.142</title><circle class="hit" cx="208.3" cy="275.8" r="7"/><circle class="pt" cx="208.3" cy="275.8" r="1.8"/></g>
+<g><title>2004-12-14 (scheduled, Greenspan): 0.246</title><circle class="hit" cx="211.5" cy="247.5" r="7"/><circle class="pt" cx="211.5" cy="247.5" r="1.8"/></g>
+<g><title>2005-02-02 (scheduled, Greenspan): 0.241</title><circle class="hit" cx="216.0" cy="249.0" r="7"/><circle class="pt" cx="216.0" cy="249.0" r="1.8"/></g>
+<g><title>2005-03-22 (scheduled, Greenspan): 0.191</title><circle class="hit" cx="220.4" cy="262.4" r="7"/><circle class="pt" cx="220.4" cy="262.4" r="1.8"/></g>
+<g><title>2005-05-03 (scheduled, Greenspan): 0.163</title><circle class="hit" cx="224.3" cy="269.9" r="7"/><circle class="pt" cx="224.3" cy="269.9" r="1.8"/></g>
+<g><title>2005-06-30 (scheduled, Greenspan): 0.205</title><circle class="hit" cx="229.6" cy="258.5" r="7"/><circle class="pt" cx="229.6" cy="258.5" r="1.8"/></g>
+<g><title>2005-08-09 (scheduled, Greenspan): 0.122</title><circle class="hit" cx="233.2" cy="280.9" r="7"/><circle class="pt" cx="233.2" cy="280.9" r="1.8"/></g>
+<g><title>2005-09-20 (scheduled, Greenspan): 0.477</title><circle class="hit" cx="237.1" cy="185.3" r="7"/><circle class="pt" cx="237.1" cy="185.3" r="1.8"/></g>
+<g><title>2005-11-01 (scheduled, Greenspan): 0.409</title><circle class="hit" cx="240.9" cy="203.5" r="7"/><circle class="pt" cx="240.9" cy="203.5" r="1.8"/></g>
+<g><title>2005-12-13 (scheduled, Greenspan): 0.416</title><circle class="hit" cx="244.7" cy="201.6" r="7"/><circle class="pt" cx="244.7" cy="201.6" r="1.8"/></g>
+<g><title>2006-01-31 (scheduled, Greenspan): 0.090</title><circle class="hit" cx="249.2" cy="289.6" r="7"/><circle class="pt" cx="249.2" cy="289.6" r="1.8"/></g>
+<g><title>2006-03-28 (scheduled, Bernanke): 0.440</title><circle class="hit" cx="254.4" cy="195.1" r="7"/><circle class="pt" cx="254.4" cy="195.1" r="1.8"/></g>
+<g><title>2006-05-10 (scheduled, Bernanke): 0.315</title><circle class="hit" cx="258.3" cy="229.0" r="7"/><circle class="pt" cx="258.3" cy="229.0" r="1.8"/></g>
+<g><title>2006-06-29 (scheduled, Bernanke): 0.245</title><circle class="hit" cx="262.9" cy="247.9" r="7"/><circle class="pt" cx="262.9" cy="247.9" r="1.8"/></g>
+<g><title>2006-08-08 (scheduled, Bernanke): 0.198</title><circle class="hit" cx="266.5" cy="260.5" r="7"/><circle class="pt" cx="266.5" cy="260.5" r="1.8"/></g>
+<g><title>2006-09-20 (scheduled, Bernanke): 0.114</title><circle class="hit" cx="270.4" cy="283.2" r="7"/><circle class="pt" cx="270.4" cy="283.2" r="1.8"/></g>
+<g><title>2006-10-25 (scheduled, Bernanke): 0.096</title><circle class="hit" cx="273.6" cy="288.0" r="7"/><circle class="pt" cx="273.6" cy="288.0" r="1.8"/></g>
+<g><title>2006-12-12 (scheduled, Bernanke): 0.066</title><circle class="hit" cx="278.0" cy="296.3" r="7"/><circle class="pt" cx="278.0" cy="296.3" r="1.8"/></g>
+<g><title>2007-01-31 (scheduled, Bernanke): 0.293</title><circle class="hit" cx="282.6" cy="234.9" r="7"/><circle class="pt" cx="282.6" cy="234.9" r="1.8"/></g>
+<g><title>2007-03-21 (scheduled, Bernanke): 0.350</title><circle class="hit" cx="287.1" cy="219.4" r="7"/><circle class="pt" cx="287.1" cy="219.4" r="1.8"/></g>
+<g><title>2007-05-09 (scheduled, Bernanke): 0.096</title><circle class="hit" cx="291.6" cy="288.2" r="7"/><circle class="pt" cx="291.6" cy="288.2" r="1.8"/></g>
+<g><title>2007-06-28 (scheduled, Bernanke): 0.241</title><circle class="hit" cx="296.1" cy="248.8" r="7"/><circle class="pt" cx="296.1" cy="248.8" r="1.8"/></g>
+<g><title>2007-08-07 (scheduled, Bernanke): 0.213</title><circle class="hit" cx="299.8" cy="256.5" r="7"/><circle class="pt" cx="299.8" cy="256.5" r="1.8"/></g>
+<g><title>2007-08-10 (unscheduled, Bernanke): 0.866</title><circle class="hit" cx="300.1" cy="80.1" r="7"/><circle class="pt-u" cx="300.1" cy="80.1" r="4"/></g>
+<g><title>2007-08-17 (unscheduled, Bernanke): 0.696</title><circle class="hit" cx="300.7" cy="126.0" r="7"/><circle class="pt-u" cx="300.7" cy="126.0" r="4"/></g>
+<g><title>2007-09-18 (scheduled, Bernanke): 0.625</title><circle class="hit" cx="303.6" cy="145.3" r="7"/><circle class="pt" cx="303.6" cy="145.3" r="1.8"/></g>
+<g><title>2007-10-31 (scheduled, Bernanke): 0.307</title><circle class="hit" cx="307.6" cy="231.0" r="7"/><circle class="pt" cx="307.6" cy="231.0" r="1.8"/></g>
+<g><title>2007-12-11 (scheduled, Bernanke): 0.246</title><circle class="hit" cx="311.3" cy="247.7" r="7"/><circle class="pt" cx="311.3" cy="247.7" r="1.8"/></g>
+<g><title>2008-01-22 (unscheduled, Bernanke): 0.467</title><circle class="hit" cx="315.2" cy="188.0" r="7"/><circle class="pt-u" cx="315.2" cy="188.0" r="4"/></g>
+<g><title>2008-01-30 (scheduled, Bernanke): 0.412</title><circle class="hit" cx="315.9" cy="202.8" r="7"/><circle class="pt" cx="315.9" cy="202.8" r="1.8"/></g>
+<g><title>2008-03-11 (unscheduled, Bernanke): 0.865</title><circle class="hit" cx="319.7" cy="80.5" r="7"/><circle class="pt-u" cx="319.7" cy="80.5" r="4"/></g>
+<g><title>2008-03-18 (scheduled, Bernanke): 0.236</title><circle class="hit" cx="320.3" cy="250.3" r="7"/><circle class="pt" cx="320.3" cy="250.3" r="1.8"/></g>
+<g><title>2008-04-30 (scheduled, Bernanke): 0.152</title><circle class="hit" cx="324.2" cy="273.1" r="7"/><circle class="pt" cx="324.2" cy="273.1" r="1.8"/></g>
+<g><title>2008-06-25 (scheduled, Bernanke): 0.258</title><circle class="hit" cx="329.3" cy="244.3" r="7"/><circle class="pt" cx="329.3" cy="244.3" r="1.8"/></g>
+<g><title>2008-08-05 (scheduled, Bernanke): 0.208</title><circle class="hit" cx="333.1" cy="258.0" r="7"/><circle class="pt" cx="333.1" cy="258.0" r="1.8"/></g>
+<g><title>2008-09-16 (scheduled, Bernanke): 0.162</title><circle class="hit" cx="336.9" cy="270.4" r="7"/><circle class="pt" cx="336.9" cy="270.4" r="1.8"/></g>
+<g><title>2008-10-08 (unscheduled, Bernanke): 0.658</title><circle class="hit" cx="339.0" cy="136.4" r="7"/><circle class="pt-u" cx="339.0" cy="136.4" r="4"/></g>
+<g><title>2008-10-29 (scheduled, Bernanke): 0.571</title><circle class="hit" cx="340.9" cy="159.8" r="7"/><circle class="pt" cx="340.9" cy="159.8" r="1.8"/></g>
+<g><title>2008-12-16 (scheduled, Bernanke): 0.700</title><circle class="hit" cx="345.3" cy="125.0" r="7"/><circle class="pt" cx="345.3" cy="125.0" r="1.8"/></g>
+<g><title>2009-01-28 (scheduled, Bernanke): 0.327</title><circle class="hit" cx="349.2" cy="225.7" r="7"/><circle class="pt" cx="349.2" cy="225.7" r="1.8"/></g>
+<g><title>2009-03-18 (scheduled, Bernanke): 0.378</title><circle class="hit" cx="353.7" cy="212.0" r="7"/><circle class="pt" cx="353.7" cy="212.0" r="1.8"/></g>
+<g><title>2009-04-29 (scheduled, Bernanke): 0.237</title><circle class="hit" cx="357.5" cy="249.9" r="7"/><circle class="pt" cx="357.5" cy="249.9" r="1.8"/></g>
+<g><title>2009-06-24 (scheduled, Bernanke): 0.161</title><circle class="hit" cx="362.6" cy="270.5" r="7"/><circle class="pt" cx="362.6" cy="270.5" r="1.8"/></g>
+<g><title>2009-08-12 (scheduled, Bernanke): 0.079</title><circle class="hit" cx="367.1" cy="292.8" r="7"/><circle class="pt" cx="367.1" cy="292.8" r="1.8"/></g>
+<g><title>2009-09-23 (scheduled, Bernanke): 0.137</title><circle class="hit" cx="371.0" cy="277.0" r="7"/><circle class="pt" cx="371.0" cy="277.0" r="1.8"/></g>
+<g><title>2009-11-04 (scheduled, Bernanke): 0.100</title><circle class="hit" cx="374.8" cy="287.0" r="7"/><circle class="pt" cx="374.8" cy="287.0" r="1.8"/></g>
+<g><title>2009-12-16 (scheduled, Bernanke): 0.321</title><circle class="hit" cx="378.6" cy="227.4" r="7"/><circle class="pt" cx="378.6" cy="227.4" r="1.8"/></g>
+<g><title>2010-01-27 (scheduled, Bernanke): 0.160</title><circle class="hit" cx="382.5" cy="270.7" r="7"/><circle class="pt" cx="382.5" cy="270.7" r="1.8"/></g>
+<g><title>2010-03-16 (scheduled, Bernanke): 0.267</title><circle class="hit" cx="386.9" cy="241.9" r="7"/><circle class="pt" cx="386.9" cy="241.9" r="1.8"/></g>
+<g><title>2010-04-28 (scheduled, Bernanke): 0.102</title><circle class="hit" cx="390.8" cy="286.4" r="7"/><circle class="pt" cx="390.8" cy="286.4" r="1.8"/></g>
+<g><title>2010-05-09 (unscheduled, Bernanke): 0.870</title><circle class="hit" cx="391.8" cy="79.2" r="7"/><circle class="pt-u" cx="391.8" cy="79.2" r="4"/></g>
+<g><title>2010-06-23 (scheduled, Bernanke): 0.275</title><circle class="hit" cx="395.9" cy="239.8" r="7"/><circle class="pt" cx="395.9" cy="239.8" r="1.8"/></g>
+<g><title>2010-08-10 (scheduled, Bernanke): 0.242</title><circle class="hit" cx="400.3" cy="248.8" r="7"/><circle class="pt" cx="400.3" cy="248.8" r="1.8"/></g>
+<g><title>2010-09-21 (scheduled, Bernanke): 0.243</title><circle class="hit" cx="404.2" cy="248.4" r="7"/><circle class="pt" cx="404.2" cy="248.4" r="1.8"/></g>
+<g><title>2010-11-03 (scheduled, Bernanke): 0.250</title><circle class="hit" cx="408.1" cy="246.4" r="7"/><circle class="pt" cx="408.1" cy="246.4" r="1.8"/></g>
+<g><title>2010-12-14 (scheduled, Bernanke): 0.034</title><circle class="hit" cx="411.8" cy="304.8" r="7"/><circle class="pt" cx="411.8" cy="304.8" r="1.8"/></g>
+<g><title>2011-01-26 (scheduled, Bernanke): 0.055</title><circle class="hit" cx="415.8" cy="299.0" r="7"/><circle class="pt" cx="415.8" cy="299.0" r="1.8"/></g>
+<g><title>2011-03-15 (scheduled, Bernanke): 0.187</title><circle class="hit" cx="420.2" cy="263.5" r="7"/><circle class="pt" cx="420.2" cy="263.5" r="1.8"/></g>
+<g><title>2011-04-27 (scheduled, Bernanke): 0.100</title><circle class="hit" cx="424.1" cy="287.1" r="7"/><circle class="pt" cx="424.1" cy="287.1" r="1.8"/></g>
+<g><title>2011-06-22 (scheduled, Bernanke): 0.283</title><circle class="hit" cx="429.2" cy="237.5" r="7"/><circle class="pt" cx="429.2" cy="237.5" r="1.8"/></g>
+<g><title>2011-08-09 (scheduled, Bernanke): 0.177</title><circle class="hit" cx="433.6" cy="266.3" r="7"/><circle class="pt" cx="433.6" cy="266.3" r="1.8"/></g>
+<g><title>2011-09-21 (scheduled, Bernanke): 0.285</title><circle class="hit" cx="437.5" cy="237.0" r="7"/><circle class="pt" cx="437.5" cy="237.0" r="1.8"/></g>
+<g><title>2011-11-02 (scheduled, Bernanke): 0.162</title><circle class="hit" cx="441.4" cy="270.3" r="7"/><circle class="pt" cx="441.4" cy="270.3" r="1.8"/></g>
+<g><title>2011-12-13 (scheduled, Bernanke): 0.141</title><circle class="hit" cx="445.1" cy="275.8" r="7"/><circle class="pt" cx="445.1" cy="275.8" r="1.8"/></g>
+<g><title>2012-01-25 (scheduled, Bernanke): 0.085</title><circle class="hit" cx="449.1" cy="291.2" r="7"/><circle class="pt" cx="449.1" cy="291.2" r="1.8"/></g>
+<g><title>2012-03-13 (scheduled, Bernanke): 0.138</title><circle class="hit" cx="453.5" cy="276.8" r="7"/><circle class="pt" cx="453.5" cy="276.8" r="1.8"/></g>
+<g><title>2012-04-25 (scheduled, Bernanke): 0.078</title><circle class="hit" cx="457.4" cy="293.0" r="7"/><circle class="pt" cx="457.4" cy="293.0" r="1.8"/></g>
+<g><title>2012-06-20 (scheduled, Bernanke): 0.180</title><circle class="hit" cx="462.5" cy="265.3" r="7"/><circle class="pt" cx="462.5" cy="265.3" r="1.8"/></g>
+<g><title>2012-08-01 (scheduled, Bernanke): 0.138</title><circle class="hit" cx="466.4" cy="276.8" r="7"/><circle class="pt" cx="466.4" cy="276.8" r="1.8"/></g>
+<g><title>2012-09-13 (scheduled, Bernanke): 0.332</title><circle class="hit" cx="470.3" cy="224.3" r="7"/><circle class="pt" cx="470.3" cy="224.3" r="1.8"/></g>
+<g><title>2012-10-24 (scheduled, Bernanke): 0.040</title><circle class="hit" cx="474.0" cy="303.3" r="7"/><circle class="pt" cx="474.0" cy="303.3" r="1.8"/></g>
+<g><title>2012-12-12 (scheduled, Bernanke): 0.211</title><circle class="hit" cx="478.5" cy="257.2" r="7"/><circle class="pt" cx="478.5" cy="257.2" r="1.8"/></g>
+<g><title>2013-01-30 (scheduled, Bernanke): 0.092</title><circle class="hit" cx="483.0" cy="289.3" r="7"/><circle class="pt" cx="483.0" cy="289.3" r="1.8"/></g>
+<g><title>2013-03-20 (scheduled, Bernanke): 0.064</title><circle class="hit" cx="487.5" cy="296.7" r="7"/><circle class="pt" cx="487.5" cy="296.7" r="1.8"/></g>
+<g><title>2013-05-01 (scheduled, Bernanke): 0.035</title><circle class="hit" cx="491.3" cy="304.7" r="7"/><circle class="pt" cx="491.3" cy="304.7" r="1.8"/></g>
+<g><title>2013-06-19 (scheduled, Bernanke): 0.032</title><circle class="hit" cx="495.8" cy="305.3" r="7"/><circle class="pt" cx="495.8" cy="305.3" r="1.8"/></g>
+<g><title>2013-07-31 (scheduled, Bernanke): 0.045</title><circle class="hit" cx="499.7" cy="301.8" r="7"/><circle class="pt" cx="499.7" cy="301.8" r="1.8"/></g>
+<g><title>2013-09-18 (scheduled, Bernanke): 0.131</title><circle class="hit" cx="504.1" cy="278.8" r="7"/><circle class="pt" cx="504.1" cy="278.8" r="1.8"/></g>
+<g><title>2013-10-30 (scheduled, Bernanke): 0.023</title><circle class="hit" cx="508.0" cy="307.7" r="7"/><circle class="pt" cx="508.0" cy="307.7" r="1.8"/></g>
+<g><title>2013-12-18 (scheduled, Bernanke): 0.125</title><circle class="hit" cx="512.5" cy="280.3" r="7"/><circle class="pt" cx="512.5" cy="280.3" r="1.8"/></g>
+<g><title>2014-01-29 (scheduled, Bernanke): 0.018</title><circle class="hit" cx="516.3" cy="309.1" r="7"/><circle class="pt" cx="516.3" cy="309.1" r="1.8"/></g>
+<g><title>2014-03-19 (scheduled, Yellen): 0.124</title><circle class="hit" cx="520.8" cy="280.6" r="7"/><circle class="pt" cx="520.8" cy="280.6" r="1.8"/></g>
+<g><title>2014-04-30 (scheduled, Yellen): 0.055</title><circle class="hit" cx="524.6" cy="299.3" r="7"/><circle class="pt" cx="524.6" cy="299.3" r="1.8"/></g>
+<g><title>2014-06-18 (scheduled, Yellen): 0.048</title><circle class="hit" cx="529.1" cy="301.2" r="7"/><circle class="pt" cx="529.1" cy="301.2" r="1.8"/></g>
+<g><title>2014-07-30 (scheduled, Yellen): 0.046</title><circle class="hit" cx="532.9" cy="301.5" r="7"/><circle class="pt" cx="532.9" cy="301.5" r="1.8"/></g>
+<g><title>2014-09-17 (scheduled, Yellen): 0.031</title><circle class="hit" cx="537.4" cy="305.6" r="7"/><circle class="pt" cx="537.4" cy="305.6" r="1.8"/></g>
+<g><title>2014-10-29 (scheduled, Yellen): 0.199</title><circle class="hit" cx="541.3" cy="260.2" r="7"/><circle class="pt" cx="541.3" cy="260.2" r="1.8"/></g>
+<g><title>2014-12-17 (scheduled, Yellen): 0.093</title><circle class="hit" cx="545.7" cy="289.0" r="7"/><circle class="pt" cx="545.7" cy="289.0" r="1.8"/></g>
+<g><title>2015-01-28 (scheduled, Yellen): 0.064</title><circle class="hit" cx="549.6" cy="296.7" r="7"/><circle class="pt" cx="549.6" cy="296.7" r="1.8"/></g>
+<g><title>2015-03-18 (scheduled, Yellen): 0.158</title><circle class="hit" cx="554.1" cy="271.5" r="7"/><circle class="pt" cx="554.1" cy="271.5" r="1.8"/></g>
+<g><title>2015-04-29 (scheduled, Yellen): 0.164</title><circle class="hit" cx="557.9" cy="269.8" r="7"/><circle class="pt" cx="557.9" cy="269.8" r="1.8"/></g>
+<g><title>2015-06-17 (scheduled, Yellen): 0.081</title><circle class="hit" cx="562.4" cy="292.0" r="7"/><circle class="pt" cx="562.4" cy="292.0" r="1.8"/></g>
+<g><title>2015-07-29 (scheduled, Yellen): 0.043</title><circle class="hit" cx="566.2" cy="302.5" r="7"/><circle class="pt" cx="566.2" cy="302.5" r="1.8"/></g>
+<g><title>2015-09-17 (scheduled, Yellen): 0.044</title><circle class="hit" cx="570.8" cy="302.2" r="7"/><circle class="pt" cx="570.8" cy="302.2" r="1.8"/></g>
+<g><title>2015-10-28 (scheduled, Yellen): 0.042</title><circle class="hit" cx="574.6" cy="302.7" r="7"/><circle class="pt" cx="574.6" cy="302.7" r="1.8"/></g>
+<g><title>2015-12-16 (scheduled, Yellen): 0.274</title><circle class="hit" cx="579.0" cy="240.1" r="7"/><circle class="pt" cx="579.0" cy="240.1" r="1.8"/></g>
+<g><title>2016-01-27 (scheduled, Yellen): 0.128</title><circle class="hit" cx="582.9" cy="279.4" r="7"/><circle class="pt" cx="582.9" cy="279.4" r="1.8"/></g>
+<g><title>2016-03-16 (scheduled, Yellen): 0.059</title><circle class="hit" cx="587.4" cy="298.0" r="7"/><circle class="pt" cx="587.4" cy="298.0" r="1.8"/></g>
+<g><title>2016-04-27 (scheduled, Yellen): 0.050</title><circle class="hit" cx="591.2" cy="300.5" r="7"/><circle class="pt" cx="591.2" cy="300.5" r="1.8"/></g>
+<g><title>2016-06-15 (scheduled, Yellen): 0.062</title><circle class="hit" cx="595.7" cy="297.2" r="7"/><circle class="pt" cx="595.7" cy="297.2" r="1.8"/></g>
+<g><title>2016-07-27 (scheduled, Yellen): 0.070</title><circle class="hit" cx="599.5" cy="295.1" r="7"/><circle class="pt" cx="599.5" cy="295.1" r="1.8"/></g>
+<g><title>2016-09-21 (scheduled, Yellen): 0.072</title><circle class="hit" cx="604.7" cy="294.5" r="7"/><circle class="pt" cx="604.7" cy="294.5" r="1.8"/></g>
+<g><title>2016-11-02 (scheduled, Yellen): 0.028</title><circle class="hit" cx="608.5" cy="306.5" r="7"/><circle class="pt" cx="608.5" cy="306.5" r="1.8"/></g>
+<g><title>2016-12-14 (scheduled, Yellen): 0.061</title><circle class="hit" cx="612.3" cy="297.5" r="7"/><circle class="pt" cx="612.3" cy="297.5" r="1.8"/></g>
+<g><title>2017-02-01 (scheduled, Yellen): 0.090</title><circle class="hit" cx="616.8" cy="289.6" r="7"/><circle class="pt" cx="616.8" cy="289.6" r="1.8"/></g>
+<g><title>2017-03-15 (scheduled, Yellen): 0.100</title><circle class="hit" cx="620.7" cy="286.9" r="7"/><circle class="pt" cx="620.7" cy="286.9" r="1.8"/></g>
+<g><title>2017-05-03 (scheduled, Yellen): 0.084</title><circle class="hit" cx="625.1" cy="291.4" r="7"/><circle class="pt" cx="625.1" cy="291.4" r="1.8"/></g>
+<g><title>2017-06-14 (scheduled, Yellen): 0.198</title><circle class="hit" cx="629.0" cy="260.4" r="7"/><circle class="pt" cx="629.0" cy="260.4" r="1.8"/></g>
+<g><title>2017-07-26 (scheduled, Yellen): 0.067</title><circle class="hit" cx="632.8" cy="295.8" r="7"/><circle class="pt" cx="632.8" cy="295.8" r="1.8"/></g>
+<g><title>2017-09-20 (scheduled, Yellen): 0.255</title><circle class="hit" cx="637.9" cy="245.1" r="7"/><circle class="pt" cx="637.9" cy="245.1" r="1.8"/></g>
+<g><title>2017-11-01 (scheduled, Yellen): 0.151</title><circle class="hit" cx="641.8" cy="273.2" r="7"/><circle class="pt" cx="641.8" cy="273.2" r="1.8"/></g>
+<g><title>2017-12-13 (scheduled, Yellen): 0.131</title><circle class="hit" cx="645.6" cy="278.6" r="7"/><circle class="pt" cx="645.6" cy="278.6" r="1.8"/></g>
+<g><title>2018-01-31 (scheduled, Yellen): 0.110</title><circle class="hit" cx="650.1" cy="284.4" r="7"/><circle class="pt" cx="650.1" cy="284.4" r="1.8"/></g>
+<g><title>2018-03-21 (scheduled, Powell): 0.046</title><circle class="hit" cx="654.6" cy="301.6" r="7"/><circle class="pt" cx="654.6" cy="301.6" r="1.8"/></g>
+<g><title>2018-05-02 (scheduled, Powell): 0.056</title><circle class="hit" cx="658.4" cy="298.8" r="7"/><circle class="pt" cx="658.4" cy="298.8" r="1.8"/></g>
+<g><title>2018-06-13 (scheduled, Powell): 0.135</title><circle class="hit" cx="662.3" cy="277.6" r="7"/><circle class="pt" cx="662.3" cy="277.6" r="1.8"/></g>
+<g><title>2018-08-01 (scheduled, Powell): 0.051</title><circle class="hit" cx="666.8" cy="300.1" r="7"/><circle class="pt" cx="666.8" cy="300.1" r="1.8"/></g>
+<g><title>2018-09-26 (scheduled, Powell): 0.024</title><circle class="hit" cx="671.9" cy="307.6" r="7"/><circle class="pt" cx="671.9" cy="307.6" r="1.8"/></g>
+<g><title>2018-11-08 (scheduled, Powell): 0.044</title><circle class="hit" cx="675.8" cy="302.1" r="7"/><circle class="pt" cx="675.8" cy="302.1" r="1.8"/></g>
+<g><title>2018-12-19 (scheduled, Powell): 0.052</title><circle class="hit" cx="679.6" cy="300.1" r="7"/><circle class="pt" cx="679.6" cy="300.1" r="1.8"/></g>
+<g><title>2019-01-30 (scheduled, Powell): 0.200</title><circle class="hit" cx="683.4" cy="260.1" r="7"/><circle class="pt" cx="683.4" cy="260.1" r="1.8"/></g>
+<g><title>2019-03-20 (scheduled, Powell): 0.111</title><circle class="hit" cx="687.9" cy="284.0" r="7"/><circle class="pt" cx="687.9" cy="284.0" r="1.8"/></g>
+<g><title>2019-05-01 (scheduled, Powell): 0.061</title><circle class="hit" cx="691.7" cy="297.6" r="7"/><circle class="pt" cx="691.7" cy="297.6" r="1.8"/></g>
+<g><title>2019-06-19 (scheduled, Powell): 0.143</title><circle class="hit" cx="696.2" cy="275.4" r="7"/><circle class="pt" cx="696.2" cy="275.4" r="1.8"/></g>
+<g><title>2019-07-31 (scheduled, Powell): 0.106</title><circle class="hit" cx="700.0" cy="285.3" r="7"/><circle class="pt" cx="700.0" cy="285.3" r="1.8"/></g>
+<g><title>2019-09-18 (scheduled, Powell): 0.088</title><circle class="hit" cx="704.5" cy="290.3" r="7"/><circle class="pt" cx="704.5" cy="290.3" r="1.8"/></g>
+<g><title>2019-10-11 (unscheduled, Powell): 0.861</title><circle class="hit" cx="706.6" cy="81.5" r="7"/><circle class="pt-u" cx="706.6" cy="81.5" r="4"/></g>
+<g><title>2019-10-30 (scheduled, Powell): 0.042</title><circle class="hit" cx="708.4" cy="302.6" r="7"/><circle class="pt" cx="708.4" cy="302.6" r="1.8"/></g>
+<g><title>2019-12-11 (scheduled, Powell): 0.063</title><circle class="hit" cx="712.2" cy="297.1" r="7"/><circle class="pt" cx="712.2" cy="297.1" r="1.8"/></g>
+<g><title>2020-01-29 (scheduled, Powell): 0.008</title><circle class="hit" cx="716.7" cy="311.7" r="7"/><circle class="pt" cx="716.7" cy="311.7" r="1.8"/></g>
+<g><title>2020-03-03 (unscheduled, Powell): 0.681</title><circle class="hit" cx="719.8" cy="130.2" r="7"/><circle class="pt-u" cx="719.8" cy="130.2" r="4"/></g>
+<g><title>2020-03-15 (unscheduled, Powell): 0.490</title><circle class="hit" cx="720.9" cy="181.6" r="7"/><circle class="pt-u" cx="720.9" cy="181.6" r="4"/></g>
+<g><title>2020-03-23 (unscheduled, Powell): 0.793</title><circle class="hit" cx="721.6" cy="99.8" r="7"/><circle class="pt-u" cx="721.6" cy="99.8" r="4"/></g>
+<g><title>2020-04-29 (scheduled, Powell): 0.643</title><circle class="hit" cx="725.0" cy="140.4" r="7"/><circle class="pt" cx="725.0" cy="140.4" r="1.8"/></g>
+<g><title>2020-06-10 (scheduled, Powell): 0.051</title><circle class="hit" cx="728.9" cy="300.2" r="7"/><circle class="pt" cx="728.9" cy="300.2" r="1.8"/></g>
+<g><title>2020-07-29 (scheduled, Powell): 0.049</title><circle class="hit" cx="733.3" cy="300.8" r="7"/><circle class="pt" cx="733.3" cy="300.8" r="1.8"/></g>
+<g><title>2020-09-16 (scheduled, Powell): 0.234</title><circle class="hit" cx="737.8" cy="250.7" r="7"/><circle class="pt" cx="737.8" cy="250.7" r="1.8"/></g>
+<g><title>2020-11-05 (scheduled, Powell): 0.018</title><circle class="hit" cx="742.4" cy="309.2" r="7"/><circle class="pt" cx="742.4" cy="309.2" r="1.8"/></g>
+<g><title>2020-12-16 (scheduled, Powell): 0.032</title><circle class="hit" cx="746.1" cy="305.3" r="7"/><circle class="pt" cx="746.1" cy="305.3" r="1.8"/></g>
+<g><title>2021-01-27 (scheduled, Powell): 0.052</title><circle class="hit" cx="750.0" cy="299.8" r="7"/><circle class="pt" cx="750.0" cy="299.8" r="1.8"/></g>
+<g><title>2021-03-17 (scheduled, Powell): 0.050</title><circle class="hit" cx="754.5" cy="300.4" r="7"/><circle class="pt" cx="754.5" cy="300.4" r="1.8"/></g>
+<g><title>2021-04-28 (scheduled, Powell): 0.051</title><circle class="hit" cx="758.3" cy="300.2" r="7"/><circle class="pt" cx="758.3" cy="300.2" r="1.8"/></g>
+<g><title>2021-06-16 (scheduled, Powell): 0.051</title><circle class="hit" cx="762.8" cy="300.3" r="7"/><circle class="pt" cx="762.8" cy="300.3" r="1.8"/></g>
+<g><title>2021-07-28 (scheduled, Powell): 0.069</title><circle class="hit" cx="766.6" cy="295.4" r="7"/><circle class="pt" cx="766.6" cy="295.4" r="1.8"/></g>
+<g><title>2021-09-22 (scheduled, Powell): 0.064</title><circle class="hit" cx="771.8" cy="296.8" r="7"/><circle class="pt" cx="771.8" cy="296.8" r="1.8"/></g>
+<g><title>2021-11-03 (scheduled, Powell): 0.134</title><circle class="hit" cx="775.6" cy="277.8" r="7"/><circle class="pt" cx="775.6" cy="277.8" r="1.8"/></g>
+<g><title>2021-12-15 (scheduled, Powell): 0.095</title><circle class="hit" cx="779.4" cy="288.4" r="7"/><circle class="pt" cx="779.4" cy="288.4" r="1.8"/></g>
+<g><title>2022-01-26 (scheduled, Powell): 0.117</title><circle class="hit" cx="783.3" cy="282.5" r="7"/><circle class="pt" cx="783.3" cy="282.5" r="1.8"/></g>
+<g><title>2022-03-16 (scheduled, Powell): 0.437</title><circle class="hit" cx="787.8" cy="196.0" r="7"/><circle class="pt" cx="787.8" cy="196.0" r="1.8"/></g>
+<g><title>2022-05-04 (scheduled, Powell): 0.159</title><circle class="hit" cx="792.2" cy="271.2" r="7"/><circle class="pt" cx="792.2" cy="271.2" r="1.8"/></g>
+<g><title>2022-06-15 (scheduled, Powell): 0.084</title><circle class="hit" cx="796.1" cy="291.3" r="7"/><circle class="pt" cx="796.1" cy="291.3" r="1.8"/></g>
+<g><title>2022-07-27 (scheduled, Powell): 0.179</title><circle class="hit" cx="799.9" cy="265.6" r="7"/><circle class="pt" cx="799.9" cy="265.6" r="1.8"/></g>
+<g><title>2022-09-21 (scheduled, Powell): 0.018</title><circle class="hit" cx="805.0" cy="309.1" r="7"/><circle class="pt" cx="805.0" cy="309.1" r="1.8"/></g>
+<g><title>2022-11-02 (scheduled, Powell): 0.083</title><circle class="hit" cx="808.9" cy="291.6" r="7"/><circle class="pt" cx="808.9" cy="291.6" r="1.8"/></g>
+<g><title>2022-12-14 (scheduled, Powell): 0.015</title><circle class="hit" cx="812.7" cy="310.0" r="7"/><circle class="pt" cx="812.7" cy="310.0" r="1.8"/></g>
+<g><title>2023-02-01 (scheduled, Powell): 0.117</title><circle class="hit" cx="817.2" cy="282.5" r="7"/><circle class="pt" cx="817.2" cy="282.5" r="1.8"/></g>
+<g><title>2023-03-22 (scheduled, Powell): 0.206</title><circle class="hit" cx="821.7" cy="258.3" r="7"/><circle class="pt" cx="821.7" cy="258.3" r="1.8"/></g>
+<g><title>2023-05-03 (scheduled, Powell): 0.077</title><circle class="hit" cx="825.5" cy="293.3" r="7"/><circle class="pt" cx="825.5" cy="293.3" r="1.8"/></g>
+<g><title>2023-06-14 (scheduled, Powell): 0.058</title><circle class="hit" cx="829.4" cy="298.3" r="7"/><circle class="pt" cx="829.4" cy="298.3" r="1.8"/></g>
+<g><title>2023-07-26 (scheduled, Powell): 0.045</title><circle class="hit" cx="833.2" cy="301.8" r="7"/><circle class="pt" cx="833.2" cy="301.8" r="1.8"/></g>
+<g><title>2023-09-20 (scheduled, Powell): 0.020</title><circle class="hit" cx="838.3" cy="308.5" r="7"/><circle class="pt" cx="838.3" cy="308.5" r="1.8"/></g>
+<g><title>2023-11-01 (scheduled, Powell): 0.031</title><circle class="hit" cx="842.2" cy="305.5" r="7"/><circle class="pt" cx="842.2" cy="305.5" r="1.8"/></g>
+<g><title>2023-12-13 (scheduled, Powell): 0.025</title><circle class="hit" cx="846.0" cy="307.2" r="7"/><circle class="pt" cx="846.0" cy="307.2" r="1.8"/></g>
+<g><title>2024-01-31 (scheduled, Powell): 0.316</title><circle class="hit" cx="850.5" cy="228.7" r="7"/><circle class="pt" cx="850.5" cy="228.7" r="1.8"/></g>
+<g><title>2024-03-20 (scheduled, Powell): 0.017</title><circle class="hit" cx="855.0" cy="309.4" r="7"/><circle class="pt" cx="855.0" cy="309.4" r="1.8"/></g>
+<g><title>2024-05-01 (scheduled, Powell): 0.195</title><circle class="hit" cx="858.8" cy="261.4" r="7"/><circle class="pt" cx="858.8" cy="261.4" r="1.8"/></g>
+<g><title>2024-06-12 (scheduled, Powell): 0.167</title><circle class="hit" cx="862.7" cy="268.9" r="7"/><circle class="pt" cx="862.7" cy="268.9" r="1.8"/></g>
+<g><title>2024-07-31 (scheduled, Powell): 0.053</title><circle class="hit" cx="867.1" cy="299.8" r="7"/><circle class="pt" cx="867.1" cy="299.8" r="1.8"/></g>
+<g><title>2024-09-18 (scheduled, Powell): 0.106</title><circle class="hit" cx="871.6" cy="285.4" r="7"/><circle class="pt" cx="871.6" cy="285.4" r="1.8"/></g>
+<g><title>2024-11-07 (scheduled, Powell): 0.090</title><circle class="hit" cx="876.2" cy="289.8" r="7"/><circle class="pt" cx="876.2" cy="289.8" r="1.8"/></g>
+<g><title>2024-12-18 (scheduled, Powell): 0.009</title><circle class="hit" cx="880.0" cy="311.5" r="7"/><circle class="pt" cx="880.0" cy="311.5" r="1.8"/></g>
+<g><title>2025-01-29 (scheduled, Powell): 0.085</title><circle class="hit" cx="883.8" cy="291.1" r="7"/><circle class="pt" cx="883.8" cy="291.1" r="1.8"/></g>
+<g><title>2025-03-19 (scheduled, Powell): 0.188</title><circle class="hit" cx="888.3" cy="263.2" r="7"/><circle class="pt" cx="888.3" cy="263.2" r="1.8"/></g>
+<g><title>2025-05-07 (scheduled, Powell): 0.228</title><circle class="hit" cx="892.8" cy="252.5" r="7"/><circle class="pt" cx="892.8" cy="252.5" r="1.8"/></g>
+<g><title>2025-06-18 (scheduled, Powell): 0.048</title><circle class="hit" cx="896.6" cy="301.0" r="7"/><circle class="pt" cx="896.6" cy="301.0" r="1.8"/></g>
+<g><title>2025-07-30 (scheduled, Powell): 0.040</title><circle class="hit" cx="900.4" cy="303.1" r="7"/><circle class="pt" cx="900.4" cy="303.1" r="1.8"/></g>
+<g><title>2025-09-17 (scheduled, Powell): 0.159</title><circle class="hit" cx="904.9" cy="271.1" r="7"/><circle class="pt" cx="904.9" cy="271.1" r="1.8"/></g>
+<g><title>2025-10-29 (scheduled, Powell): 0.110</title><circle class="hit" cx="908.8" cy="284.3" r="7"/><circle class="pt" cx="908.8" cy="284.3" r="1.8"/></g>
+<g><title>2025-12-10 (scheduled, Powell): 0.164</title><circle class="hit" cx="912.6" cy="269.8" r="7"/><circle class="pt" cx="912.6" cy="269.8" r="1.8"/></g>
+<g><title>2026-01-28 (scheduled, Powell): 0.281</title><circle class="hit" cx="917.1" cy="238.3" r="7"/><circle class="pt" cx="917.1" cy="238.3" r="1.8"/></g>
+<g><title>2026-03-18 (scheduled, Powell): 0.135</title><circle class="hit" cx="921.6" cy="277.6" r="7"/><circle class="pt" cx="921.6" cy="277.6" r="1.8"/></g>
+<g><title>2026-04-29 (scheduled, Powell): 0.083</title><circle class="hit" cx="925.4" cy="291.6" r="7"/><circle class="pt" cx="925.4" cy="291.6" r="1.8"/></g>
+<g><title>2026-06-17 (scheduled, Warsh): 0.590</title><circle class="hit" cx="929.9" cy="154.7" r="7"/><circle class="pt" cx="929.9" cy="154.7" r="1.8"/></g>
+<g><title>2026-07-29 (scheduled, Warsh): 0.011</title><circle class="hit" cx="933.7" cy="311.0" r="7"/><circle class="pt" cx="933.7" cy="311.0" r="1.8"/></g>
+<g><title>2026-09-16 (scheduled, Warsh): 0.374</title><circle class="hit" cx="938.2" cy="212.9" r="7"/><circle class="pt" cx="938.2" cy="212.9" r="1.8"/></g>
+<g><title>2026-10-28 (scheduled, Warsh): 0.160</title><circle class="hit" cx="942.1" cy="270.8" r="7"/><circle class="pt" cx="942.1" cy="270.8" r="1.8"/></g>
+</svg>

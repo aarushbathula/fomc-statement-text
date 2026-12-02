@@ -1,0 +1,268 @@
+# FOMC statement phrase-history pipeline. Every tunable lives here.
+# Paths are relative to this directory (fomc_phrases/).
+
+paths:
+  # Read-only. The pipeline never writes here.
+  raw_text_dir: ../data/raw/fomc_statements/text          # one <YYYY-MM-DD>.txt per statement
+  raw_statements_csv: ../data/raw/fomc_statements/statements.csv
+  raw_communications_csv: ../data/raw/fomc_statements/source_communications.csv
+  # History-only statements from other sources (e.g. FRASER for 1994-1999).
+  # Each manifest is a CSV with end_date, kind (scheduled/unscheduled) and
+  # statement_file; texts sit in statements/<end_date>.txt next to it. The
+  # manifest's meetings also extend the calendar used for the coverage report.
+  # Fetch the texts with `make fetch` (the only networked step).
+  extra_history_manifests:
+    - data/external/fraser/meetings_1994_1999.csv
+  # Point-in-time GSS factors from the parent repo (`pit-rbi fomc-gss`).
+  gss_csv: ../data/surprises/fomc_gss_pit.csv
+  # Hand-coded direction of each guidance change (see controls.py).
+  guidance_transitions: data/manual/guidance_transitions.csv
+  processed_dir: data/processed
+  output_dir: outputs
+  figures_dir: outputs/figures
+
+calendar:
+  # Meeting type is inferred from the minutes in source_communications.csv:
+  # a statement is "scheduled" when the minutes header names a meeting ending
+  # on that date. Conference calls/unscheduled meetings are folded into the
+  # next scheduled meeting's minutes (or have none). Overrides win over that.
+  overrides:
+    "2020-03-15": unscheduled   # emergency Sunday meeting held in place of the scheduled Mar 17-18 meeting
+  # Where the source dates a scheduled meeting on a different day than its
+  # minutes header, accept a match within this many days (and report it).
+  header_match_tolerance_days: 4
+  # source date -> day the statement was made public. Applied at load, after
+  # meeting types are assigned; the raw files are untouched and the original is
+  # kept as `source_date`.
+  date_corrections:
+    "2007-08-16": "2007-08-17"   # dated on the call; announced next morning
+    "2008-01-21": "2008-01-22"   # dated on the call; announced next morning
+    "2008-03-10": "2008-03-11"   # dated on the call; announced next morning
+    "2008-08-08": "2008-08-05"   # source typo; minutes header says Aug 5
+    "2008-10-07": "2008-10-08"   # dated on the call; announced next morning
+    "2009-03-17": "2009-03-18"   # first day of a two-day meeting
+    "2009-08-11": "2009-08-12"   # first day of a two-day meeting
+    "2009-09-22": "2009-09-23"   # first day of a two-day meeting
+    "2009-12-15": "2009-12-16"   # first day of a two-day meeting
+    "2019-10-04": "2019-10-11"   # dated on the call; source release date is Oct 11
+  coverage_start: "1994-01-01"
+
+chairs:
+  # Used only to shade plots. Dates are term start/end as Chair.
+  - {name: Greenspan, start: "1987-08-11", end: "2006-01-31"}
+  - {name: Bernanke,  start: "2006-02-01", end: "2014-01-31"}
+  - {name: Yellen,    start: "2014-02-03", end: "2018-02-03"}
+  - {name: Powell,    start: "2018-02-05", end: "2026-05-15"}
+  # Name supplied by the user (no local file names him: voting lists stop
+  # after 2026-04-29). Start date is the day after Powell's term ended;
+  # adjust if his swearing-in was later. No 2026 meeting falls in between.
+  - {name: Warsh,     start: "2026-05-16", end: "2099-12-31"}
+
+sequence:
+  # How unscheduled statements enter the phrase history:
+  #   score_only  measured against the scheduled history as separate events,
+  #               but never added to it (default; stops a return to the usual
+  #               template after an unscheduled release looking like revival)
+  #   exclude     dropped entirely
+  #   history     treated like scheduled statements (the old behaviour)
+  unscheduled: score_only
+  # Statements before this date are history only: they build the phrase
+  # history but get no row in measures.csv / revived_phrases.csv.
+  outcome_start: "2000-01-01"
+  # Revived bins whose lower edge exceeds the history available at a meeting
+  # are censored; measures.csv flags them (observable_<bin>).
+
+cleaning:
+  # Stage 1, applied to raw lines before paragraphs are reflowed. A line that
+  # fully matches is removed. (Web-page chrome and release headers.)
+  line_rules:
+    for_immediate_release: '^\s*For immediate release\s*$'
+    release_date_header:  '^\s*Release Date:.*$'
+    web_chrome:           '^\s*(Home\s*\|.*|Home \||News and( events)?|events|Accessibility(\s*\|.*)?|Last update:.*|\d{4} Monetary policy)\s*$'
+    implementation_note_link: '^\s*Implementation Note issued .*$'
+    # Headline/link lines with no sentence-final punctuation and few words
+    # (titles of related releases, PDF/FAQ links appended to the page).
+    trailing_headline: '^\s*(Statement Regarding|Frequently Asked Questions|FAQs:|Federal Reserve (announces|issues|actions)|Information on Related Actions)[^.]*$'
+    vote_preamble: '^\s*The Federal Open Market Committee approved the following statement for release by a .*vote:\s*$'
+
+  # Stage 2, applied to each sentence after splitting. A sentence matching
+  # (search, case-insensitive) is dropped and logged with the rule name.
+  sentence_rules:
+    voting_record: '^\s*(Voting\b|Absent and not voting|Not voting was)|\bvoted as (an |the )?alternate\b'
+    media_contact: '^\s*For media inquiries'
+    more_information: '^\s*More information\b.*\b(website|may be found|can be found)'
+    discount_rate_requests: 'In taking (the discount( rate)?|this) action, the (Federal Reserve )?Board approved (the )?requests? submitted by'
+    discount_rate_definition: '^\s*The discount rate is the (interest )?rate (that is )?charged'
+    # Reasons given for a dissent, which follow the vote in the same paragraph.
+    dissent_rationale: '\b(President|Governor|Mr\.|Ms\.|Mrs\.) [A-Z][a-z]+( and (President|Governor) [A-Z][a-z]+)? (also )?(preferred|believed|did not believe|was concerned|also was concerned|objected|judged|dissented)\b|^\s*Accordingly, (he|she) believed\b'
+    desk_technical_note: '^\s*The (Open Market )?Desk will issue a technical note'
+    directive_preamble: 'in accordance with the following domestic policy directive:?\s*$'
+    # Link lists and headings pasted from the web page: PDF links, footnote
+    # markers, and any fragment with no sentence-final punctuation.
+    link_list: '\(\d+ KB PDF\)|^\s*(Return to text|\d+\.)\s*$'
+    non_sentence_fragment: '^[^.!?]*[^.!?:;"\x27\s]\s*$'
+
+  # Stage 2a: lead-ins glued to the first policy sentence (pre-2000 texts are
+  # hard-wrapped, so these are not on lines of their own). The matched prefix
+  # is cut off and logged; the rest of the sentence is kept.
+  prefix_rules:
+    release_preamble: '^\s*The Federal Reserve released the following statement after today.s Federal Open Market Committee meeting:\s*'
+    actions_heading: '^\s*Federal Reserve Actions(?=The )'   # web heading glued to the next sentence
+    actions_preamble: '^\s*The Federal Reserve (today )?announced (today )?the following (set of )?(monetary )?policy actions:\s*'
+
+  # Stage 2b: contiguous spans of sentences (the Desk directive that two
+  # statements quote verbatim). Dropped from the start match through the end
+  # match inclusive.
+  span_rules:
+    implementation_directive:
+      start: '^\s*"?Effective .*the Federal Open Market Committee directs the Desk'
+      end: '"\s*$'
+
+  # Sentence splitter: tokens ending in "." that are NOT sentence ends.
+  abbreviations: ["U.S", "Jr", "Sr", "St", "Mr", "Ms", "Mrs", "Dr", "No", "Inc", "Corp", "Co", "Ltd", "a.m", "p.m", "e.g", "i.e", "vs", "etc", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec"]
+
+text:
+  lowercase: true
+  mask_numbers: true     # "5-3/4", "2", "$40", "0.25" -> "<num>"
+  mask_months: true      # "met in August" -> "met in <month>"
+  # Rule-based lemmatizer (no external models). Candidate lemmas are only
+  # accepted if they occur as a word form somewhere in the corpus.
+  lemma_min_len: 4
+  lemma_irregular:
+    is: be
+    are: be
+    was: be
+    were: be
+    been: be
+    being: be
+    am: be
+    has: have
+    had: have
+    having: have
+    does: do
+    did: do
+    done: do
+    rose: rise
+    risen: rise
+    fell: fall
+    fallen: fall
+    grew: grow
+    grown: grow
+    began: begin
+    begun: begin
+    held: hold
+    kept: keep
+    led: lead
+    met: meet
+    paid: pay
+    sold: sell
+    took: take
+    taken: take
+    saw: see
+    seen: see
+    made: make
+    left: leave
+    brought: bring
+    sought: seek
+  # Word forms the suffix rules must leave alone.
+  lemma_keep:
+    [news, during, housing, funding, earnings, savings, holdings, always, perhaps, whereas, across, less, unless, thus, various, previous, serious, continuous, numerous, ongoing, outstanding, morning, nothing, something, anything, everything, according, accordingly, notwithstanding, overnight, united, states, data, series, means, analysis, basis, crisis, emphasis, status, stimulus, consensus,
+     incoming, timing, banking, lending, pricing, goods, holding, backed, measured, balanced, limited, concerned, mixed, sustained, elevated]
+
+ngrams:
+  n_min: 3
+  n_max: 5
+  # Dormancy = number of meetings in the sequence between the last prior use
+  # and this meeting in which the n-gram was NOT used. 0 = used at the
+  # immediately preceding meeting.
+  recent_max_dormancy: 0          # dormancy <= this counts as "recently reused"
+  dormancy_bins:                  # revived n-grams (dormancy > recent_max_dormancy)
+    - {label: "1_4",   lo: 1,  hi: 4}
+    - {label: "5_12",  lo: 5,  hi: 12}
+    - {label: "13p",   lo: 13, hi: null}
+
+normalise:
+  # Raw novelty drifts with era (statements became far more templated). For
+  # each measure listed, measures.csv adds <m>_dev = m - rolling mean and
+  # <m>_z = (m - rolling mean) / rolling s.d., where the rolling window is the
+  # last `window` scheduled statements strictly before t (no look-ahead;
+  # 16 = about two years). Fewer than `min_periods` earlier values -> NaN.
+  window: 16
+  min_periods: 8
+  measures: [share_new, share_recent, share_revived, share_revived_1_4, share_revived_5_12,
+             share_revived_13p, tfidf_dissim_prev]
+
+tfidf:
+  ngram_range: [1, 1]
+  sublinear_tf: true
+  # expanding: IDF fitted on statements up to and including t (no look-ahead).
+  # full: one IDF on the whole sample (the usual in-sample variant).
+  idf: expanding
+  min_df: 1
+
+controls:
+  # Earliest statement used to seed the previous target level and guidance.
+  seed_from: "1999-06-30"
+  # First matching pattern wins, so narrower wording comes before broader.
+  guidance_regimes:
+    - {name: symmetric_1999, pattern: 'symmetric directive|directive that is (symmetric|symmetrical)'}
+    - {name: risks_inflation, pattern: 'weighted mainly toward conditions that may generate heightened inflation'}
+    - {name: risks_weakness, pattern: 'weighted mainly toward conditions that may generate economic weakness|risks to achieving its goals is weighted toward weakness|latter concern is likely to predominate'}
+    - {name: risks_balanced, pattern: 'risks are balanced with respect to'}
+    - {name: risks_not_characterised, pattern: 'does not believe it can usefully characterize'}
+    - {name: considerable_period, pattern: 'accommodation can be maintained for a considerable period'}
+    - {name: patient_2004, pattern: 'patient in removing its policy accommodation'}
+    - {name: measured_pace, pattern: 'at a pace that is likely to be measured'}
+    - {name: further_measured_firming, pattern: 'some further measured policy firming is likely'}
+    - {name: further_firming_may, pattern: 'some further policy firming may be needed'}
+    - {name: firming_may_yet, pattern: 'some further policy firming may yet be needed'}
+    - {name: extent_of_firming, pattern: 'extent and timing of any additional firming'}
+    - {name: future_adjustments_2007, pattern: 'Future policy adjustments will depend'}
+    - {name: downside_aug2007, pattern: 'downside risks to growth have increased appreciably'}
+    - {name: risks_balance_oct2007, pattern: 'upside risks to inflation roughly balance the downside'}
+    - {name: timely_2008, pattern: 'act in a timely manner as needed'}
+    - {name: inflation_concern_2008, pattern: 'upside risks to inflation and inflation expectations have increased|upside risks to inflation are also of significant concern'}
+    - {name: both_risks_2008, pattern: 'upside risks to inflation are both of significant concern'}
+    - {name: reduced_inflation_oct2008, pattern: 'reduced the upside risks to inflation'}
+    - {name: downside_oct2008, pattern: 'Nevertheless, downside risks to growth remain'}
+    - {name: assess_act_sep2007, pattern: 'effects of these and other developments on economic prospects and will act as needed'}
+    - {name: assess_act_dec2007, pattern: 'increased the uncertainty surrounding the outlook for economic growth and inflation.*act as needed'}
+    - {name: act_as_needed_2008, pattern: 'act as needed to promote sustainable economic growth and price stability'}
+    - {name: zlb_some_time, pattern: 'exceptionally low levels of the federal funds rate for some time'}
+    - {name: zlb_extended, pattern: 'exceptionally low levels (of|for) the federal funds rate for an extended period'}
+    - {name: zlb_mid2013, pattern: 'at least through mid-2013'}
+    - {name: zlb_late2014, pattern: 'at least through late 2014'}
+    - {name: zlb_mid2015, pattern: 'at least through mid-2015'}
+    - {name: well_past_threshold, pattern: 'well past the time that the unemployment rate'}
+    - {name: thresholds, pattern: 'at least as long as the unemployment rate remains above'}
+    - {name: patient_2014, pattern: 'patient in beginning to normalize'}
+    - {name: considerable_time_2014, pattern: 'target range for the federal funds rate for a considerable time (after|following)'}
+    - {name: unlikely_april2015, pattern: 'remains unlikely at the April FOMC meeting'}
+    - {name: next_meeting_2015, pattern: 'raise the target range at its next meeting'}
+    - {name: some_further_2015, pattern: 'when it has seen some further improvement in the labor market'}
+    - {name: reasonably_confident, pattern: 'when it has seen further improvement in the labor market'}
+    - {name: case_strengthened_2016, pattern: 'case for an increase in the federal funds rate has'}
+    - {name: only_gradual, pattern: 'will warrant only gradual increases'}
+    - {name: gradual, pattern: 'will warrant gradual increases'}
+    - {name: further_gradual_below, pattern: 'will warrant further gradual increases'}
+    - {name: some_further_gradual, pattern: 'some further gradual increases in the target range'}
+    - {name: further_gradual, pattern: 'further gradual increases in the target range'}
+    - {name: patient_2019, pattern: 'will be patient as it determines'}
+    - {name: act_to_sustain_2019, pattern: 'act as appropriate to sustain the expansion'}
+    - {name: assess_path_2019, pattern: 'assesses the appropriate path of the target range'}
+    - {name: weathered_2020, pattern: 'confident that the economy has weathered recent events'}
+    - {name: act_as_appropriate_2020, pattern: 'act as appropriate to support the economy'}
+    - {name: outcome_based_taper, pattern: 'inflation having exceeded 2 percent for some time, the Committee expects it will be appropriate to maintain'}
+    - {name: outcome_based, pattern: 'maintain this target range until labor market conditions have reached'}
+    - {name: soon_raise, pattern: 'soon be appropriate to raise the target range'}
+    - {name: additional_firming_may, pattern: 'some additional policy firming may be appropriate'}
+    - {name: ongoing_extent, pattern: 'determining the extent of future increases'}
+    - {name: ongoing_pace, pattern: 'determining the pace of future increases'}
+    - {name: ongoing, pattern: 'ongoing increases in the target range will be appropriate'}
+    - {name: any_firming, pattern: 'extent of any additional policy firming'}
+    - {name: extent_firming_2023, pattern: 'extent (to which|of) additional policy firming'}
+    - {name: no_cut_until_confident, pattern: 'does not expect it will be appropriate to reduce the target range'}
+    - {name: extent_timing_adjust, pattern: 'considering the extent and timing of additional adjustments'}
+    - {name: additional_adjust, pattern: 'considering additional adjustments'}
+    - {name: accumulate_info_2026, pattern: 'accumulation of more information will help the Committee determine'}
+    - {name: deliver_price_stability, pattern: 'The Committee will deliver price stability'}

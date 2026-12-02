@@ -1,0 +1,869 @@
+date,stage,rule,text
+1994-02-04,line,release_date_header,"Release Date: February 4, 1994"
+1994-02-04,line,for_immediate_release,For immediate release
+1994-02-04,line,web_chrome,Home | Press releases
+1994-02-04,line,web_chrome,Accessibility | Contact Us
+1994-02-04,line,web_chrome,"Last update: April 20, 2007"
+1994-03-22,line,release_date_header,"Release Date: March 22, 1994"
+1994-03-22,line,for_immediate_release,For immediate release
+1994-03-22,line,web_chrome,Home | Press releases
+1994-03-22,line,web_chrome,Accessibility | Contact Us
+1994-03-22,line,web_chrome,"Last update: April 20, 2007"
+1994-04-18,line,release_date_header,"Release Date: April 18, 1994"
+1994-04-18,line,for_immediate_release,For immediate release
+1994-04-18,line,web_chrome,Home | Press releases
+1994-04-18,line,web_chrome,Accessibility | Contact Us
+1994-04-18,line,web_chrome,"Last update: April 20, 2007"
+1994-05-17,line,release_date_header,"Release Date: May 17, 1994"
+1994-05-17,line,for_immediate_release,For immediate release
+1994-05-17,line,web_chrome,Home | Press releases
+1994-05-17,line,web_chrome,Accessibility | Contact Us
+1994-05-17,line,web_chrome,"Last update: April 20, 2007"
+1994-05-17,sentence,discount_rate_requests,"In taking the discount action, the Board approved requests submitted by the Boards of Directors of eleven Federal Reserve Banks -- Boston, New York, Philadelphia, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas and San Francisco."
+1994-05-17,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Bank.
+1994-08-16,line,release_date_header,"Release Date: August 16, 1994"
+1994-08-16,line,for_immediate_release,For immediate release
+1994-08-16,line,web_chrome,Home | Press releases
+1994-08-16,line,web_chrome,Accessibility | Contact Us
+1994-08-16,line,web_chrome,"Last update: April 20, 2007"
+1994-08-16,prefix,actions_preamble,The Federal Reserve announced today the following monetary policy actions:
+1994-08-16,sentence,discount_rate_requests,"In taking the discount rate action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Richmond, Kansas City, and Dallas."
+1994-08-16,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Banks.
+1994-11-15,line,release_date_header,"Release Date: November 15, 1994"
+1994-11-15,line,for_immediate_release,For immediate release
+1994-11-15,line,web_chrome,Home | Press releases
+1994-11-15,line,web_chrome,Accessibility | Contact Us
+1994-11-15,line,web_chrome,"Last update: April 20, 2007"
+1994-11-15,sentence,discount_rate_requests,"In taking the discount rate action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, St. Louis, and Kansas City."
+1994-11-15,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve banks.
+1995-02-01,line,release_date_header,"Release Date: February 1, 1995"
+1995-02-01,line,for_immediate_release,For immediate release
+1995-02-01,line,web_chrome,Home | News and events
+1995-02-01,line,web_chrome,Accessibility
+1995-02-01,line,web_chrome,"Last update: April 20, 2007"
+1995-02-01,sentence,discount_rate_requests,"In taking the discount action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Richmond, Chicago, St. Louis, Kansas City and San Francisco."
+1995-02-01,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Banks.
+1995-07-06,line,release_date_header,"Release Date: July 6, 1995"
+1995-07-06,line,for_immediate_release,For immediate release
+1995-07-06,line,web_chrome,Home | News and events
+1995-07-06,line,web_chrome,Accessibility
+1995-07-06,line,web_chrome,"Last update: April 20, 2007"
+1995-12-19,line,release_date_header,"Release Date: December 19, 1995"
+1995-12-19,line,for_immediate_release,For immediate release
+1995-12-19,line,web_chrome,Home | News and events
+1995-12-19,line,web_chrome,Accessibility
+1995-12-19,line,web_chrome,"Last update: April 20, 2007"
+1996-01-31,line,release_date_header,"Release Date: January 31, 1996"
+1996-01-31,line,for_immediate_release,For immediate release
+1996-01-31,line,web_chrome,1996 Monetary policy
+1996-01-31,line,web_chrome,"Last update: March 16, 2001"
+1996-01-31,prefix,actions_preamble,The Federal Reserve today announced the following policy actions:
+1996-01-31,sentence,discount_rate_requests,"In taking the discount action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Philadelphia, Cleveland, Atlanta, Minneapolis, and Dallas."
+1997-03-25,line,release_date_header,"Release Date: March 25, 1997"
+1997-03-25,line,for_immediate_release,For immediate release
+1997-03-25,line,web_chrome,1997 Monetary policy
+1997-03-25,line,web_chrome,Home | News and events
+1997-03-25,line,web_chrome,Accessibility
+1997-03-25,line,web_chrome,"Last update: March 25, 1997 3:00 PM"
+1998-09-29,line,release_date_header,"Release Date: September 29, 1998"
+1998-09-29,line,for_immediate_release,For immediate release
+1998-09-29,line,web_chrome,1998 Monetary policy
+1998-09-29,line,web_chrome,Home | News and events
+1998-09-29,line,web_chrome,Accessibility
+1998-09-29,line,web_chrome,"Last update: September 29, 1998, 2:15 PM"
+1998-10-15,line,release_date_header,"Release Date: October 15, 1998"
+1998-10-15,line,for_immediate_release,For immediate release
+1998-10-15,line,web_chrome,1998 Monetary policy
+1998-10-15,line,web_chrome,Home | News and events
+1998-10-15,line,web_chrome,Accessibility
+1998-10-15,line,web_chrome,"Last update: October 15, 1998, 3:15 PM"
+1998-10-15,prefix,actions_preamble,The Federal Reserve today announced the following set of policy actions:
+1998-10-15,sentence,discount_rate_requests,"In taking the discount rate action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Philadelphia, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, and San Francisco."
+1998-10-15,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Banks.
+1998-11-17,line,release_date_header,"Release Date: November 17, 1998"
+1998-11-17,line,for_immediate_release,For immediate release
+1998-11-17,line,web_chrome,1998 Monetary policy
+1998-11-17,line,web_chrome,Home | News and events
+1998-11-17,line,web_chrome,Accessibility
+1998-11-17,line,web_chrome,"Last update: November 17, 1998, 2:15 PM"
+1998-11-17,prefix,actions_preamble,The Federal Reserve today announced the following set of policy actions:
+1998-11-17,sentence,discount_rate_requests,"In taking the discount rate action, the Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Philadelphia, and Dallas."
+1998-11-17,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Banks.
+1999-05-18,line,release_date_header,"Release Date: May 18, 1999"
+1999-05-18,line,for_immediate_release,For immediate release
+1999-05-18,line,web_chrome,1999 Monetary policy
+1999-05-18,line,web_chrome,Home | News and events
+1999-05-18,line,web_chrome,Accessibility
+1999-05-18,line,web_chrome,"Last update: May 18, 1999, 2:15 PM"
+1999-05-18,prefix,release_preamble,The Federal Reserve released the following statement after today's Federal Open Market Committee meeting:
+1999-06-30,line,release_date_header,"Release Date: June 30, 1999"
+1999-06-30,line,for_immediate_release,For immediate release
+1999-06-30,line,web_chrome,1999 Monetary policy
+1999-06-30,line,web_chrome,Home | News and events
+1999-06-30,line,web_chrome,Accessibility
+1999-06-30,line,web_chrome,"Last update: June 30, 1999"
+1999-08-24,line,release_date_header,"Release Date: August 24, 1999"
+1999-08-24,line,for_immediate_release,For immediate release
+1999-08-24,line,web_chrome,1999 Monetary policy
+1999-08-24,line,web_chrome,Home | News and events
+1999-08-24,line,web_chrome,Accessibility
+1999-08-24,line,web_chrome,"Last update: August 24, 1999"
+1999-08-24,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Kansas City, and San Francisco."
+1999-08-24,sentence,discount_rate_definition,The discount rate is the interest rate that is charged depository institutions when they borrow from their district Federal Reserve Banks.
+1999-10-05,line,release_date_header,"Release Date: October 5, 1999"
+1999-10-05,line,for_immediate_release,For immediate release
+1999-10-05,line,web_chrome,1999 Monetary policy
+1999-10-05,line,web_chrome,Home | News and events
+1999-10-05,line,web_chrome,Accessibility
+1999-10-05,line,web_chrome,"Last update: October 5, 1999"
+1999-11-16,line,release_date_header,"Release Date: November 16, 1999"
+1999-11-16,line,for_immediate_release,For immediate release
+1999-11-16,line,web_chrome,1999 Monetary policy
+1999-11-16,line,web_chrome,Home | News and events
+1999-11-16,line,web_chrome,Accessibility
+1999-11-16,line,web_chrome,"Last update: November 16, 1999"
+1999-11-16,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, Cleveland, Richmond and Kansas City."
+1999-11-16,sentence,discount_rate_definition,The discount rate is the rate charged depository institutions when they borrow short-term adjustment credit from their district Federal Reserve Banks.
+1999-12-21,line,release_date_header,"Release Date: December 21, 1999"
+1999-12-21,line,for_immediate_release,For immediate release
+1999-12-21,line,web_chrome,1999 Monetary policy
+1999-12-21,line,web_chrome,Home | News and events
+1999-12-21,line,web_chrome,Accessibility
+1999-12-21,line,web_chrome,"Last update: December 21, 1999"
+2000-02-02,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Kansas City and San Francisco."
+2000-02-02,sentence,discount_rate_definition,The discount rate is the rate charged depository institutions when they borrow short-term adjustment credit from their district Federal Reserve Banks.
+2000-03-21,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City and San Francisco."
+2000-03-21,sentence,discount_rate_definition,The discount rate is the rate charged depository institutions when they borrow short-term adjustment credit from their district Federal Reserve Banks.
+2000-05-16,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, Cleveland, Richmond, and San Francisco."
+2000-05-16,sentence,discount_rate_definition,The discount rate is the rate charged depository institutions when they borrow short-term adjustment credit from their district Federal Reserve Banks.
+2001-01-03,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Cleveland, Atlanta, St. Louis, Kansas City, Dallas and San Francisco."
+2001-01-31,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Philadelphia, Cleveland, Atlanta, Chicago, St. Louis, Minneapolis, Dallas and San Francisco."
+2001-03-20,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of all twelve Reserve Banks."
+2001-04-18,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Atlanta, Minneapolis, Dallas, and San Francisco."
+2001-05-15,line,for_immediate_release,For immediate release
+2001-05-15,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Richmond, Chicago, St. Louis and San Francisco."
+2001-06-27,line,web_chrome,2001 Monetary policy
+2001-06-27,line,web_chrome,Home | News and events
+2001-06-27,line,web_chrome,Accessibility
+2001-06-27,line,web_chrome,"Last update: June 27, 2001"
+2001-06-27,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Atlanta, Chicago, Dallas and San Francisco."
+2001-08-21,line,web_chrome,2001 Monetary policy
+2001-08-21,line,web_chrome,Home | News and events
+2001-08-21,line,web_chrome,Accessibility
+2001-08-21,line,web_chrome,"Last update: August 21, 2001"
+2001-08-21,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Richmond, Chicago, Kansas City and Dallas."
+2001-09-17,line,web_chrome,2001 Monetary policy
+2001-09-17,line,web_chrome,Home | News and events
+2001-09-17,line,web_chrome,Accessibility
+2001-09-17,line,web_chrome,"Last update: September 17, 2001"
+2001-09-17,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Richmond, Chicago, Minneapolis, Dallas, and San Francisco."
+2001-10-02,line,web_chrome,2001 Monetary policy
+2001-10-02,line,web_chrome,Home | News and events
+2001-10-02,line,web_chrome,Accessibility
+2001-10-02,line,web_chrome,"Last update: October 2, 2001"
+2001-10-02,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Cleveland, Richmond, Atlanta, St. Louis, Kansas City and San Francisco."
+2001-11-06,line,web_chrome,2001 Monetary policy
+2001-11-06,line,web_chrome,Home | News and events
+2001-11-06,line,web_chrome,Accessibility
+2001-11-06,line,web_chrome,"Last update: November 6, 2001"
+2001-11-06,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved the request submitted by the Board of Directors of the Federal Reserve Bank of Richmond."
+2001-12-11,line,web_chrome,2001 Monetary policy
+2001-12-11,line,web_chrome,Home | News and events
+2001-12-11,line,web_chrome,Accessibility
+2001-12-11,line,web_chrome,"Last update: December 11, 2001"
+2001-12-11,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Chicago and San Francisco."
+2002-01-30,line,web_chrome,2002 Monetary policy
+2002-01-30,line,web_chrome,Home |
+2002-01-30,line,web_chrome,News and events
+2002-01-30,line,web_chrome,Accessibility
+2002-01-30,line,web_chrome,"Last update: January 30, 2002"
+2002-03-19,line,web_chrome,2002 Monetary policy
+2002-03-19,line,web_chrome,Home |
+2002-03-19,line,web_chrome,News and events
+2002-03-19,line,web_chrome,Accessibility
+2002-03-19,line,web_chrome,"Last update: March 19, 2002"
+2002-03-19,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; William J. McDonough, Vice Chairman; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jerry L. Jordan; Robert D. McTeer, Jr.; Mark W. Olson; Anthony M. Santomero, and Gary H. Stern."
+2002-05-07,line,web_chrome,2002 Monetary policy
+2002-05-07,line,web_chrome,Home | News and
+2002-05-07,line,web_chrome,events
+2002-05-07,line,web_chrome,Accessibility
+2002-05-07,line,web_chrome,"Last update: May 7, 2002"
+2002-05-07,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; William J. McDonough, Vice Chairman; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jerry L. Jordan; Robert D. McTeer, Jr.; Mark W. Olson; Anthony M. Santomero, and Gary H. Stern."
+2002-05-07,sentence,voting_record,Voting against the action: none.
+2002-06-26,line,web_chrome,2002 Monetary policy
+2002-06-26,line,web_chrome,Home | News and
+2002-06-26,line,web_chrome,events
+2002-06-26,line,web_chrome,Accessibility
+2002-06-26,line,web_chrome,"Last update: June 26, 2002"
+2002-06-26,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; William J. McDonough, Vice Chairman; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jerry L. Jordan; Robert D. McTeer, Jr.; Mark W. Olson; Anthony M. Santomero, and Gary H. Stern."
+2002-06-26,sentence,voting_record,Voting against the action: none.
+2002-08-13,line,web_chrome,2002 Monetary policy
+2002-08-13,line,web_chrome,Home | News and
+2002-08-13,line,web_chrome,events
+2002-08-13,line,web_chrome,Accessibility
+2002-08-13,line,web_chrome,"Last update: August 13, 2002"
+2002-08-13,sentence,voting_record,"Voting for the FOMC monetary policy action were Alan Greenspan, Chairman; William J. McDonough, Vice Chairman; Ben S. Bernanke, Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jerry L. Jordan; Donald L. Kohn, Robert D. McTeer, Jr.; Mark W. Olson; Anthony M. Santomero, and Gary H. Stern."
+2002-09-24,line,web_chrome,2002 Monetary policy
+2002-09-24,line,web_chrome,Home | News and
+2002-09-24,line,web_chrome,events
+2002-09-24,line,web_chrome,Accessibility
+2002-09-24,line,web_chrome,"Last update: September 24, 2002"
+2002-09-24,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; William J. McDonough, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Jerry L. Jordan; Donald L. Kohn; Mark W. Olson; Anthony M. Santomero, and Gary H. Stern."
+2002-09-24,sentence,voting_record,"Voting against the action were: Edward M. Gramlich and Robert D. McTeer, Jr."
+2002-09-24,sentence,dissent_rationale,Governor Gramlich and President McTeer preferred a reduction in the target for the federal funds rate.
+2002-11-06,line,web_chrome,2002 Monetary policy
+2002-11-06,line,web_chrome,Home | News and
+2002-11-06,line,web_chrome,events
+2002-11-06,line,web_chrome,Accessibility
+2002-11-06,line,web_chrome,"Last update: November 6, 2002"
+2002-11-06,sentence,voting_record,"Voting for the FOMC monetary policy action were Alan Greenspan, Chairman; William J. McDonough, Vice Chairman; Ben S. Bernanke, Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jerry L. Jordan; Donald L. Kohn, Robert D. McTeer, Jr.; Mark W. Olson; Anthony M. Santomero, and Gary H. Stern."
+2002-11-06,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Dallas and New York."
+2002-12-10,line,web_chrome,2002 Monetary policy
+2002-12-10,line,web_chrome,Home | News and
+2002-12-10,line,web_chrome,events
+2002-12-10,line,web_chrome,Accessibility
+2002-12-10,line,web_chrome,"Last update: December 10, 2002"
+2002-12-10,sentence,voting_record,"Voting for the FOMC monetary policy action were Alan Greenspan, Chairman; William J. McDonough, Vice Chairman; Ben S. Bernanke, Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jerry L. Jordan; Donald L. Kohn, Robert D. McTeer, Jr.; Mark W. Olson; Anthony M. Santomero, and Gary H. Stern."
+2003-01-29,line,web_chrome,2003 Monetary policy
+2003-01-29,line,web_chrome,Home | News and
+2003-01-29,line,web_chrome,events
+2003-01-29,line,web_chrome,Accessibility
+2003-01-29,line,web_chrome,"Last update: January 29, 2003"
+2003-01-29,sentence,voting_record,"Voting for the FOMC monetary policy action were Alan Greenspan, Chairman; William J. McDonough, Vice Chairman; Ben S. Bernanke, Susan S. Bies; J. Alfred Broaddus, Jr.; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jack Guynn; Donald L. Kohn; Michael H. Moskow; Mark W. Olson, and Robert T. Parry."
+2003-03-18,line,web_chrome,2003 Monetary policy
+2003-03-18,line,web_chrome,Home | News and
+2003-03-18,line,web_chrome,events
+2003-03-18,line,web_chrome,Accessibility
+2003-03-18,line,web_chrome,"Last update: March 21, 2003"
+2003-03-18,sentence,voting_record,"Voting for the FOMC monetary policy action were Alan Greenspan, Chairman; William J. McDonough, Vice Chairman; Ben S. Bernanke; Susan S. Bies; J. Alfred Broaddus, Jr.; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jack Guynn; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; and Robert T. Parry."
+2003-05-06,line,web_chrome,2003 Monetary policy
+2003-05-06,line,web_chrome,Home | News and
+2003-05-06,line,web_chrome,events
+2003-05-06,line,web_chrome,Accessibility
+2003-05-06,line,web_chrome,"Last update: May 6, 2003"
+2003-05-06,sentence,voting_record,"Voting for the FOMC monetary policy action were Alan Greenspan, Chairman; William J. McDonough, Vice Chairman; Ben S. Bernanke; Susan S. Bies; J. Alfred Broaddus, Jr.; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jack Guynn; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; and Robert T. Parry."
+2003-06-25,line,web_chrome,2003 Monetary policy
+2003-06-25,line,web_chrome,Home | News and
+2003-06-25,line,web_chrome,events
+2003-06-25,line,web_chrome,Accessibility
+2003-06-25,line,web_chrome,"Last update: June 25, 2003"
+2003-06-25,sentence,voting_record,"Voting for the FOMC monetary policy action were Alan Greenspan, Chairman; Ben S. Bernanke; Susan S. Bies; J. Alfred Broaddus, Jr.; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jack Guynn; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; and Jamie B. Stewart, Jr."
+2003-06-25,sentence,voting_record,Voting against the action was Robert T. Parry.
+2003-06-25,sentence,dissent_rationale,President Parry preferred a 50 basis point reduction in the target for the federal funds rate.
+2003-06-25,sentence,discount_rate_requests,"In taking the discount rate action, the Federal Reserve Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, St. Louis, Kansas City, and San Francisco."
+2003-08-12,line,web_chrome,2003 Monetary policy
+2003-08-12,line,web_chrome,Home | News and
+2003-08-12,line,web_chrome,events
+2003-08-12,line,web_chrome,Accessibility
+2003-08-12,line,web_chrome,"Last update: August 12, 2003"
+2003-08-12,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Ben S. Bernanke; Susan S. Bies; J. Alfred Broaddus, Jr.; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jack Guynn; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; Robert T. Parry; and Jamie B. Stewart, Jr."
+2003-09-16,line,web_chrome,2003 Monetary policy
+2003-09-16,line,web_chrome,Home | News and
+2003-09-16,line,web_chrome,events
+2003-09-16,line,web_chrome,Accessibility
+2003-09-16,line,web_chrome,"Last update: September 16, 2003"
+2003-09-16,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Ben S. Bernanke; Susan S. Bies; J. Alfred Broaddus, Jr.; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jack Guynn; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; Robert T. Parry; and Jamie B. Stewart, Jr."
+2003-10-28,line,web_chrome,2003 Monetary policy
+2003-10-28,line,web_chrome,Home | News and
+2003-10-28,line,web_chrome,events
+2003-10-28,line,web_chrome,Accessibility
+2003-10-28,line,web_chrome,"Last update: October 28, 2003"
+2003-10-28,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Ben S. Bernanke; Susan S. Bies; J. Alfred Broaddus, Jr.; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jack Guynn; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; Robert T. Parry; and Jamie B. Stewart, Jr."
+2003-12-09,line,web_chrome,2003 Monetary policy
+2003-12-09,line,web_chrome,Home | News and
+2003-12-09,line,web_chrome,events
+2003-12-09,line,web_chrome,Accessibility
+2003-12-09,line,web_chrome,"Last update: December 9, 2003"
+2003-12-09,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; J. Alfred Broaddus, Jr.; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jack Guynn; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; and Robert T. Parry."
+2004-01-28,line,web_chrome,2004 Monetary policy
+2004-01-28,line,web_chrome,Home | News and
+2004-01-28,line,web_chrome,events
+2004-01-28,line,web_chrome,Accessibility
+2004-01-28,line,web_chrome,"Last update: January 28, 2004"
+2004-01-28,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Thomas M. Hoenig; Donald L. Kohn; Cathy E. Minehan; Mark W. Olson; Sandra Pianalto; and William Poole."
+2004-03-16,line,web_chrome,2004 Monetary policy
+2004-03-16,line,web_chrome,Home | News and
+2004-03-16,line,web_chrome,events
+2004-03-16,line,web_chrome,Accessibility
+2004-03-16,line,web_chrome,"Last update: March 16, 2004"
+2004-03-16,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Thomas M. Hoenig; Donald L. Kohn; Cathy E. Minehan; Mark W. Olson; Sandra Pianalto; and William Poole."
+2004-05-04,line,web_chrome,2004 Monetary policy
+2004-05-04,line,web_chrome,Home | News and
+2004-05-04,line,web_chrome,events
+2004-05-04,line,web_chrome,Accessibility
+2004-05-04,line,web_chrome,"Last update: May 4, 2004"
+2004-05-04,sentence,voting_record,"Voting for the FOMC monetary policy actions were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Thomas M. Hoenig; Donald L. Kohn; Cathy E. Minehan; Mark W. Olson; Sandra Pianalto; and William Poole."
+2004-06-30,line,web_chrome,2004 Monetary policy
+2004-06-30,line,web_chrome,Home | News and
+2004-06-30,line,web_chrome,events
+2004-06-30,line,web_chrome,Accessibility
+2004-06-30,line,web_chrome,"Last update: June 30, 2004"
+2004-06-30,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Thomas M. Hoenig; Donald L. Kohn; Cathy E. Minehan; Mark W. Olson; Sandra Pianalto; and William Poole."
+2004-06-30,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas and San Francisco."
+2004-08-10,line,web_chrome,2004 Monetary policy
+2004-08-10,line,web_chrome,Home | News and
+2004-08-10,line,web_chrome,events
+2004-08-10,line,web_chrome,Accessibility
+2004-08-10,line,web_chrome,"Last update: August 10, 2004"
+2004-08-10,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Thomas M. Hoenig; Donald L. Kohn; Cathy E. Minehan; Mark W. Olson; Sandra Pianalto; and William Poole."
+2004-08-10,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas, and San Francisco."
+2004-09-21,line,web_chrome,2004 Monetary policy
+2004-09-21,line,web_chrome,Home | News and
+2004-09-21,line,web_chrome,events
+2004-09-21,line,web_chrome,Accessibility
+2004-09-21,line,web_chrome,"Last update: September 21, 2004"
+2004-09-21,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Thomas M. Hoenig; Donald L. Kohn; Cathy E. Minehan; Mark W. Olson; Sandra Pianalto; and William Poole."
+2004-09-21,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas, and San Francisco."
+2004-11-10,line,web_chrome,2004 Monetary policy
+2004-11-10,line,web_chrome,Home | News and
+2004-11-10,line,web_chrome,events
+2004-11-10,line,web_chrome,Accessibility
+2004-11-10,line,web_chrome,"Last update: November 10, 2004"
+2004-11-10,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Thomas M. Hoenig; Donald L. Kohn; Cathy E. Minehan; Mark W. Olson; Sandra Pianalto; and William Poole."
+2004-11-10,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, and Kansas City."
+2004-12-14,line,release_date_header,"Release Date: December 14, 2004"
+2004-12-14,line,for_immediate_release,For immediate release
+2004-12-14,line,web_chrome,2004 Monetary policy
+2004-12-14,line,web_chrome,Home | News and
+2004-12-14,line,web_chrome,events
+2004-12-14,line,web_chrome,Accessibility
+2004-12-14,line,web_chrome,"Last update: December 14, 2004"
+2004-12-14,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Thomas M. Hoenig; Donald L. Kohn; Cathy E. Minehan; Mark W. Olson; Sandra Pianalto; and William Poole."
+2004-12-14,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas, and San Francisco."
+2005-02-02,line,release_date_header,"Release Date: February 2, 2005"
+2005-02-02,line,for_immediate_release,For immediate release
+2005-02-02,line,web_chrome,2005 Monetary policy
+2005-02-02,line,web_chrome,Home | News and
+2005-02-02,line,web_chrome,events
+2005-02-02,line,web_chrome,Accessibility
+2005-02-02,line,web_chrome,"Last update: February 2, 2005"
+2005-02-02,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jack Guynn; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; Anthony M. Santomero; and Gary H. Stern."
+2005-02-02,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas, and San Francisco."
+2005-03-22,line,release_date_header,"Release Date: March 22, 2005"
+2005-03-22,line,for_immediate_release,For immediate release
+2005-03-22,line,web_chrome,2005 Monetary policy
+2005-03-22,line,web_chrome,Home | News and
+2005-03-22,line,web_chrome,events
+2005-03-22,line,web_chrome,Accessibility
+2005-03-22,line,web_chrome,"Last update: March 22, 2005"
+2005-03-22,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Ben S. Bernanke; Susan S. Bies; Roger W. Ferguson, Jr.; Edward M. Gramlich; Jack Guynn; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; Anthony M. Santomero; and Gary H. Stern."
+2005-03-22,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, and San Francisco."
+2005-05-03,line,release_date_header,"Release Date: May 3, 2005"
+2005-05-03,line,for_immediate_release,For immediate release
+2005-05-03,line,web_chrome,2005 Monetary policy
+2005-05-03,line,web_chrome,Home | News and
+2005-05-03,line,web_chrome,events
+2005-05-03,line,web_chrome,Accessibility
+2005-05-03,line,web_chrome,"Last update: May 6, 2005"
+2005-05-03,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Roger W. Ferguson, Jr.; Richard W. Fisher; Edward M. Gramlich; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; Anthony M. Santomero; and Gary H. Stern."
+2005-05-03,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas, and San Francisco."
+2005-06-30,line,release_date_header,"Release Date: June 30, 2005"
+2005-06-30,line,for_immediate_release,For immediate release
+2005-06-30,line,web_chrome,2005 Monetary policy
+2005-06-30,line,web_chrome,Home | News and
+2005-06-30,line,web_chrome,events
+2005-06-30,line,web_chrome,Accessibility
+2005-06-30,line,web_chrome,"Last update: June 30, 2005"
+2005-06-30,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Roger W. Ferguson, Jr.; Richard W. Fisher; Edward M. Gramlich; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; Anthony M. Santomero; and Gary H. Stern."
+2005-06-30,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas, and San Francisco."
+2005-08-09,line,release_date_header,"Release Date: August 9, 2005"
+2005-08-09,line,for_immediate_release,For immediate release
+2005-08-09,line,web_chrome,2005 Monetary policy
+2005-08-09,line,web_chrome,Home | News and
+2005-08-09,line,web_chrome,events
+2005-08-09,line,web_chrome,Accessibility
+2005-08-09,line,web_chrome,"Last update: August 9, 2005"
+2005-08-09,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Roger W. Ferguson, Jr.; Richard W. Fisher; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; Anthony M. Santomero; and Gary H. Stern."
+2005-08-09,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas, and San Francisco."
+2005-09-20,line,release_date_header,"Release Date: September 20, 2005"
+2005-09-20,line,for_immediate_release,For immediate release
+2005-09-20,line,web_chrome,2005 Monetary policy
+2005-09-20,line,web_chrome,Home | News and
+2005-09-20,line,web_chrome,events
+2005-09-20,line,web_chrome,Accessibility
+2005-09-20,line,web_chrome,"Last update: September 20, 2005"
+2005-09-20,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Roger W. Ferguson, Jr.; Richard W. Fisher; Donald L. Kohn; Michael H. Moskow; Anthony M. Santomero; and Gary H. Stern."
+2005-09-20,sentence,voting_record,"Voting against was Mark W. Olson, who preferred no change in the federal funds rate target at this meeting."
+2005-09-20,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Richmond, Chicago, Minneapolis, and Kansas City."
+2005-11-01,line,release_date_header,"Release Date: November 1, 2005"
+2005-11-01,line,for_immediate_release,For immediate release
+2005-11-01,line,web_chrome,2005 Monetary policy
+2005-11-01,line,web_chrome,Home | News and
+2005-11-01,line,web_chrome,events
+2005-11-01,line,web_chrome,Accessibility
+2005-11-01,line,web_chrome,"Last update: November 1, 2005"
+2005-11-01,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Roger W. Ferguson, Jr.; Richard W. Fisher; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; Anthony M. Santomero; and Gary H. Stern."
+2005-11-01,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas, and San Francisco."
+2005-12-13,line,release_date_header,"Release Date: December 13, 2005"
+2005-12-13,line,for_immediate_release,For immediate release
+2005-12-13,line,web_chrome,2005 Monetary policy
+2005-12-13,line,web_chrome,Home | News and
+2005-12-13,line,web_chrome,events
+2005-12-13,line,web_chrome,Accessibility
+2005-12-13,line,web_chrome,"Last update: December 13, 2005"
+2005-12-13,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Roger W. Ferguson, Jr.; Richard W. Fisher; Donald L. Kohn; Michael H. Moskow; Mark W. Olson; Anthony M. Santomero; and Gary H. Stern."
+2005-12-13,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas, and San Francisco."
+2006-01-31,sentence,voting_record,"Voting for the FOMC monetary policy action were: Alan Greenspan, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Roger W. Ferguson, Jr.; Jack Guynn; Donald L. Kohn; Jeffrey M. Lacker; Mark W. Olson; Sandra Pianalto; and Janet L. Yellen."
+2006-01-31,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Kansas City, Dallas, and San Francisco."
+2006-03-28,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Jack Guynn; Donald L. Kohn; Randall S. Kroszner; Jeffrey M. Lacker; Mark W. Olson; Sandra Pianalto; Kevin M. Warsh; and Janet L. Yellen."
+2006-03-28,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Dallas, and San Francisco."
+2006-05-10,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Jack Guynn; Donald L. Kohn; Randall S. Kroszner; Jeffrey M. Lacker; Mark W. Olson; Sandra Pianalto; Kevin M. Warsh; and Janet L. Yellen."
+2006-05-10,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Dallas, and San Francisco."
+2006-06-29,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Jack Guynn; Donald L. Kohn; Randall S. Kroszner; Jeffrey M. Lacker; Sandra Pianalto; Kevin M. Warsh; and Janet L. Yellen."
+2006-06-29,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, and Dallas."
+2006-08-08,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Jack Guynn; Donald L. Kohn; Randall S. Kroszner; Sandra Pianalto; Kevin M. Warsh; and Janet L. Yellen."
+2006-08-08,sentence,voting_record,"Voting against was Jeffrey M. Lacker, who preferred an increase of 25 basis points in the federal funds rate target at this meeting."
+2006-09-20,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Jack Guynn; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; Sandra Pianalto; Kevin M. Warsh; and Janet L. Yellen."
+2006-09-20,sentence,voting_record,"Voting against was Jeffrey M. Lacker, who preferred an increase of 25 basis points in the federal funds rate target at this meeting."
+2006-10-25,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; Sandra Pianalto; William Poole; Kevin M. Warsh; and Janet L. Yellen."
+2006-10-25,sentence,voting_record,"Voting against was Jeffrey M. Lacker, who preferred an increase of 25 basis points in the federal funds rate target at this meeting."
+2006-12-12,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; Sandra Pianalto; William Poole; Kevin M. Warsh; and Janet L. Yellen."
+2006-12-12,sentence,voting_record,"Voting against was Jeffrey M. Lacker, who preferred an increase of 25 basis points in the federal funds rate target at this meeting."
+2007-01-31,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Susan S. Bies; Thomas M. Hoenig; Donald L. Kohn; Randall S. Kroszner; Cathy E. Minehan; Frederic S. Mishkin; Michael H. Moskow; William Poole; and Kevin M. Warsh."
+2007-03-21,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Thomas M. Hoenig; Donald L. Kohn; Randall S. Kroszner; Cathy E. Minehan; Frederic S. Mishkin; Michael H. Moskow; William Poole; and Kevin M. Warsh."
+2007-05-09,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Thomas M. Hoenig; Donald L. Kohn; Randall S. Kroszner; Cathy E. Minehan; Frederic S. Mishkin; Michael H. Moskow; William Poole; and Kevin M. Warsh."
+2007-06-28,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Thomas M. Hoenig; Donald L. Kohn; Randall S. Kroszner; Cathy E. Minehan; Frederic S. Mishkin; Michael H. Moskow; William Poole; and Kevin M. Warsh."
+2007-08-07,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Thomas M. Hoenig; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; Michael H. Moskow; William Poole; Eric Rosengren; and Kevin M. Warsh."
+2007-08-17,sentence,voting_record,"Voting in favor of the policy announcement were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Richard W. Fisher; Thomas M. Hoenig; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; Michael H. Moskow; Eric Rosengren; and Kevin M. Warsh."
+2007-09-18,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Charles L. Evans; Thomas M. Hoenig; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; William Poole; Eric Rosengren; and Kevin M. Warsh."
+2007-09-18,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Cleveland, St. Louis, Minneapolis, Kansas City, and San Francisco."
+2007-10-31,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Charles L. Evans; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; William Poole; Eric S. Rosengren; and Kevin M. Warsh."
+2007-10-31,sentence,voting_record,"Voting against was Thomas M. Hoenig, who preferred no change in the federal funds rate at this meeting."
+2007-10-31,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Richmond, Atlanta, Chicago, St. Louis, and San Francisco."
+2007-12-11,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Charles L. Evans; Thomas M. Hoenig; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; William Poole; and Kevin M. Warsh."
+2007-12-11,sentence,voting_record,"Voting against was Eric S. Rosengren, who preferred to lower the target for the federal funds rate by 50 basis points at this meeting."
+2007-12-11,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, and St. Louis."
+2008-01-22,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Charles L. Evans; Thomas M. Hoenig; Donald L. Kohn; Randall S. Kroszner; Eric S. Rosengren; and Kevin M. Warsh."
+2008-01-22,sentence,voting_record,"Voting against was William Poole, who did not believe that current conditions justified policy action before the regularly scheduled meeting next week."
+2008-01-22,sentence,voting_record,Absent and not voting was Frederic S. Mishkin.
+2008-01-22,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Chicago and Minneapolis."
+2008-01-30,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; Sandra Pianalto; Charles I. Plosser; Gary H. Stern; and Kevin M. Warsh."
+2008-01-30,sentence,voting_record,"Voting against was Richard W. Fisher, who preferred no change in the target for the federal funds rate at this meeting."
+2008-01-30,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Philadelphia, Cleveland, Atlanta, Chicago, St. Louis, Kansas City, and San Francisco."
+2008-03-11,line,trailing_headline,Information on Related Actions Being Taken by Other Central BanksInformation on the actions that will be taken by other central banks is available at the following websites:
+2008-03-11,prefix,actions_heading,Federal Reserve Actions
+2008-03-11,sentence,link_list,Bank of Canada Bank of England European Central Bank Swiss National Bank (61 KB PDF) Statements by Other Central BanksBank of Japan Sveriges Riksbank
+2008-03-11,sentence,non_sentence_fragment,Term Securities Lending FacilityTerms and conditionsFrequently asked questions
+2008-03-18,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; Sandra Pianalto; Gary H. Stern; and Kevin M. Warsh."
+2008-03-18,sentence,voting_record,"Voting against were Richard W. Fisher and Charles I. Plosser, who preferred less aggressive action at this meeting."
+2008-03-18,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, and San Francisco."
+2008-04-30,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; Sandra Pianalto; Gary H. Stern; and Kevin M. Warsh."
+2008-04-30,sentence,voting_record,"Voting against were Richard W. Fisher and Charles I. Plosser, who preferred no change in the target for the federal funds rate at this meeting."
+2008-04-30,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Cleveland, Atlanta, and San Francisco."
+2008-06-25,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; Sandra Pianalto; Charles I. Plosser; Gary H. Stern; and Kevin M. Warsh."
+2008-06-25,sentence,voting_record,"Voting against was Richard W. Fisher, who preferred an increase in the target for the federal funds rate at this meeting."
+2008-08-05,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Elizabeth A. Duke; Donald L. Kohn; Randall S. Kroszner; Frederic S. Mishkin; Sandra Pianalto; Charles I. Plosser; Gary H. Stern; and Kevin M. Warsh."
+2008-08-05,sentence,voting_record,"Voting against was Richard W. Fisher, who preferred an increase in the target for the federal funds rate at this meeting."
+2008-09-16,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Christine M. Cumming; Elizabeth A. Duke; Richard W. Fisher; Donald L. Kohn; Randall S. Kroszner; Sandra Pianalto; Charles I. Plosser; Gary H. Stern; and Kevin M. Warsh."
+2008-09-16,sentence,voting_record,Ms. Cumming voted as the alternate for Timothy F. Geithner.
+2008-10-08,prefix,actions_heading,Federal Reserve Actions
+2008-10-08,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Elizabeth A. Duke; Richard W. Fisher; Donald L. Kohn; Randall S. Kroszner; Sandra Pianalto; Charles I. Plosser; Gary H. Stern; and Kevin M. Warsh."
+2008-10-08,sentence,discount_rate_requests,"In taking this action, the Board approved the request submitted by the Board of Directors of the Federal Reserve Bank of Boston."
+2008-10-08,sentence,link_list,Information on Actions Taken by Other Central BanksInformation on the actions that will be taken by other central banks is available at the following websites: Bank of Canada Bank of England European Central Bank Sveriges Riksbank (Bank of Sweden) Swiss National Bank (68 KB PDF) Statements by Other Central BanksBank of Japan (79 KB PDF)
+2008-10-29,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Timothy F. Geithner, Vice Chairman; Elizabeth A. Duke; Richard W. Fisher; Donald L. Kohn; Randall S. Kroszner; Sandra Pianalto; Charles I. Plosser; Gary H. Stern; and Kevin M. Warsh."
+2008-10-29,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of Boston, New York, Cleveland, and San Francisco."
+2008-12-16,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; Christine M. Cumming; Elizabeth A. Duke; Richard W. Fisher; Donald L. Kohn; Randall S. Kroszner; Sandra Pianalto; Charles I. Plosser; Gary H. Stern; and Kevin M. Warsh."
+2008-12-16,sentence,discount_rate_requests,"In taking this action, the Board approved the requests submitted by the Boards of Directors of the Federal Reserve Banks of New York, Cleveland, Richmond, Atlanta, Minneapolis, and San Francisco."
+2009-01-28,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Donald L. Kohn; Dennis P. Lockhart; Kevin M. Warsh; and Janet L. Yellen."
+2009-01-28,sentence,voting_record,"Voting against was Jeffrey M. Lacker, who preferred to expand the monetary base at this time by purchasing U.S. Treasury securities rather than through targeted credit programs."
+2009-03-18,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Donald L. Kohn; Jeffrey M. Lacker; Dennis P. Lockhart; Daniel K. Tarullo; Kevin M. Warsh; and Janet L. Yellen."
+2009-04-29,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Donald L. Kohn; Jeffrey M. Lacker; Dennis P. Lockhart; Daniel K. Tarullo; Kevin M. Warsh; and Janet L. Yellen."
+2009-06-24,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Donald L. Kohn; Jeffrey M. Lacker; Dennis P. Lockhart; Daniel K. Tarullo; Kevin M. Warsh; and Janet L. Yellen."
+2009-08-12,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Donald L. Kohn; Jeffrey M. Lacker; Dennis P. Lockhart; Daniel K. Tarullo; Kevin M. Warsh; and Janet L. Yellen."
+2009-09-23,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Donald L. Kohn; Jeffrey M. Lacker; Dennis P. Lockhart; Daniel K. Tarullo; Kevin M. Warsh; and Janet L. Yellen."
+2009-11-04,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Donald L. Kohn; Jeffrey M. Lacker; Dennis P. Lockhart; Daniel K. Tarullo; Kevin M. Warsh; and Janet L. Yellen."
+2009-12-16,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Donald L. Kohn; Jeffrey M. Lacker; Dennis P. Lockhart; Daniel K. Tarullo; Kevin M. Warsh; and Janet L. Yellen."
+2010-01-27,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Donald L. Kohn; Sandra Pianalto; Eric S. Rosengren; Daniel K. Tarullo; and Kevin M. Warsh."
+2010-01-27,sentence,voting_record,"Voting against the policy action was Thomas M. Hoenig, who believed that economic and financial conditions had changed sufficiently that the expectation of exceptionally low levels of the federal funds rate for an extended period was no longer warranted."
+2010-03-16,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Donald L. Kohn; Sandra Pianalto; Eric S. Rosengren; Daniel K. Tarullo; and Kevin M. Warsh."
+2010-03-16,sentence,voting_record,"Voting against the policy action was Thomas M. Hoenig, who believed that continuing to express the expectation of exceptionally low levels of the federal funds rate for an extended period was no longer warranted because it could lead to the buildup of financial imbalances and increase risks to longer-run macroeconomic and financial stability."
+2010-04-28,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Donald L. Kohn; Sandra Pianalto; Eric S. Rosengren; Daniel K. Tarullo; and Kevin M. Warsh."
+2010-04-28,sentence,voting_record,"Voting against the policy action was Thomas M. Hoenig, who believed that continuing to express the expectation of exceptionally low levels of the federal funds rate for an extended period was no longer warranted because it could lead to a build-up of future imbalances and increase risks to longer run macroeconomic and financial stability, while limiting the Committee's flexibility to begin raising rates modestly."
+2010-05-09,line,trailing_headline,Information on Related Actions Being Taken by Other Central BanksInformation on the actions that will be taken by other central banks is available at the following websites:
+2010-05-09,prefix,actions_heading,Federal Reserve Actions
+2010-05-09,sentence,link_list,Bank of Canada Bank of England European Central Bank Bank of Japan (57 KB PDF) Swiss National Bank (60 KB PDF) U.S. Dollar Liquidity Swaps FAQs (51 KB PDF)
+2010-06-23,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Donald L. Kohn; Sandra Pianalto; Eric S. Rosengren; Daniel K. Tarullo; and Kevin M. Warsh."
+2010-06-23,sentence,voting_record,"Voting against the policy action was Thomas M. Hoenig, who believed that continuing to express the expectation of exceptionally low levels of the federal funds rate for an extended period was no longer warranted because it could lead to a build-up of future imbalances and increase risks to longer-run macroeconomic and financial stability, while limiting the Committee's flexibility to begin raising rates modestly."
+2010-08-10,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Donald L. Kohn; Sandra Pianalto; Eric S. Rosengren; Daniel K. Tarullo; and Kevin M. Warsh."
+2010-08-10,sentence,voting_record,"Voting against the policy was Thomas M. Hoenig, who judges that the economy is recovering modestly, as projected."
+2010-08-10,sentence,dissent_rationale,"Accordingly, he believed that continuing to express the expectation of exceptionally low levels of the federal funds rate for an extended period was no longer warranted and limits the Committee's ability to adjust policy when needed."
+2010-08-10,sentence,dissent_rationale,"In addition, given economic and financial conditions, Mr. Hoenig did not believe that keeping constant the size of the Federal Reserve's holdings of longer-term securities at their current level was required to support a return to the Committee's policy objectives."
+2010-08-10,sentence,link_list,1.
+2010-08-10,sentence,desk_technical_note,The Open Market Desk will issue a technical note shortly after the statement providing operational details on how it will carry out these transactions.
+2010-08-10,sentence,link_list,Return to text
+2010-09-21,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Sandra Pianalto; Eric S. Rosengren; Daniel K. Tarullo; and Kevin M. Warsh."
+2010-09-21,sentence,voting_record,"Voting against the policy was Thomas M. Hoenig, who judged that the economy continues to recover at a moderate pace."
+2010-09-21,sentence,dissent_rationale,"Accordingly, he believed that continuing to express the expectation of exceptionally low levels of the federal funds rate for an extended period was no longer warranted and will lead to future imbalances that undermine stable long-run growth."
+2010-09-21,sentence,dissent_rationale,"In addition, given economic and financial conditions, Mr. Hoenig did not believe that continuing to reinvest principal payments from its securities holdings was required to support the Committee's policy objectives."
+2010-11-03,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Sandra Pianalto; Sarah Bloom Raskin; Eric S. Rosengren; Daniel K. Tarullo; Kevin M. Warsh; and Janet L. Yellen."
+2010-11-03,sentence,voting_record,Voting against the policy was Thomas M. Hoenig.
+2010-11-03,sentence,dissent_rationale,Mr. Hoenig believed the risks of additional securities purchases outweighed the benefits.
+2010-11-03,sentence,dissent_rationale,"Mr. Hoenig also was concerned that this continued high level of monetary accommodation increased the risks of future financial imbalances and, over time, would cause an increase in long-term inflation expectations that could destabilize the economy."
+2010-11-03,sentence,non_sentence_fragment,Statement from Federal Reserve Bank of New York
+2010-12-14,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Sandra Pianalto; Sarah Bloom Raskin; Eric S. Rosengren; Daniel K. Tarullo; Kevin M. Warsh; and Janet L. Yellen."
+2010-12-14,sentence,voting_record,Voting against the policy was Thomas M. Hoenig.
+2010-12-14,sentence,dissent_rationale,"In light of the improving economy, Mr. Hoenig was concerned that a continued high level of monetary accommodation would increase the risks of future economic and financial imbalances and, over time, would cause an increase in long-term inflation expectations that could destabilize the economy."
+2011-01-26,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Richard W. Fisher; Narayana Kocherlakota; Charles I. Plosser; Sarah Bloom Raskin; Daniel K. Tarullo; Kevin M. Warsh; and Janet L. Yellen."
+2011-03-15,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Richard W. Fisher; Narayana Kocherlakota; Charles I. Plosser; Sarah Bloom Raskin; Daniel K. Tarullo; and Janet L. Yellen."
+2011-04-27,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Richard W. Fisher; Narayana Kocherlakota; Charles I. Plosser; Sarah Bloom Raskin; Daniel K. Tarullo; and Janet L. Yellen."
+2011-06-22,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Richard W. Fisher; Narayana Kocherlakota; Charles I. Plosser; Sarah Bloom Raskin; Daniel K. Tarullo; and Janet L. Yellen."
+2011-08-09,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Sarah Bloom Raskin; Daniel K. Tarullo; and Janet L. Yellen."
+2011-08-09,sentence,voting_record,"Voting against the action were: Richard W. Fisher, Narayana Kocherlakota, and Charles I. Plosser, who would have preferred to continue to describe economic conditions as likely to warrant exceptionally low levels for the federal funds rate for an extended period."
+2011-09-21,line,trailing_headline,Frequently Asked Questions: Maturity Extension Program and Reinvestment Policy
+2011-09-21,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Sarah Bloom Raskin; Daniel K. Tarullo; and Janet L. Yellen."
+2011-09-21,sentence,voting_record,"Voting against the action were Richard W. Fisher, Narayana Kocherlakota, and Charles I. Plosser, who did not support additional policy accommodation at this time."
+2011-09-21,sentence,non_sentence_fragment,Related Information
+2011-09-21,sentence,non_sentence_fragment,Maturity Extension Program and Reinvestment Policy
+2011-09-21,sentence,non_sentence_fragment,Current FAQs
+2011-09-21,sentence,non_sentence_fragment,"September 21, 2011"
+2011-11-02,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Richard W. Fisher; Narayana Kocherlakota; Charles I. Plosser; Sarah Bloom Raskin; Daniel K. Tarullo; and Janet L. Yellen."
+2011-11-02,sentence,voting_record,"Voting against the action was Charles L. Evans, who supported additional policy accommodation at this time."
+2011-12-13,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Richard W. Fisher; Narayana Kocherlakota; Charles I. Plosser; Sarah Bloom Raskin; Daniel K. Tarullo; and Janet L. Yellen."
+2011-12-13,sentence,voting_record,"Voting against the action was Charles L. Evans, who supported additional policy accommodation at this time."
+2012-01-25,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Dennis P. Lockhart; Sandra Pianalto; Sarah Bloom Raskin; Daniel K. Tarullo; John C. Williams; and Janet L. Yellen."
+2012-01-25,sentence,voting_record,"Voting against the action was Jeffrey M. Lacker, who preferred to omit the description of the time period over which economic conditions are likely to warrant exceptionally low levels of the federal funds rate."
+2012-03-13,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Dennis P. Lockhart; Sandra Pianalto; Sarah Bloom Raskin; Daniel K. Tarullo; John C. Williams; and Janet L. Yellen."
+2012-03-13,sentence,voting_record,"Voting against the action was Jeffrey M. Lacker, who does not anticipate that economic conditions are likely to warrant exceptionally low levels of the federal funds rate through late 2014."
+2012-04-25,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Dennis P. Lockhart; Sandra Pianalto; Sarah Bloom Raskin; Daniel K. Tarullo; John C. Williams; and Janet L. Yellen."
+2012-04-25,sentence,voting_record,"Voting against the action was Jeffrey M. Lacker, who does not anticipate that economic conditions are likely to warrant exceptionally low levels of the federal funds rate through late 2014."
+2012-06-20,line,trailing_headline,Statement Regarding Continuation of the Maturity Extension Program
+2012-06-20,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Dennis P. Lockhart; Sandra Pianalto; Jerome H. Powell; Sarah Bloom Raskin; Jeremy C. Stein; Daniel K. Tarullo; John C. Williams; and Janet L. Yellen."
+2012-06-20,sentence,voting_record,"Voting against the action was Jeffrey M. Lacker, who opposed continuation of the maturity extension program."
+2012-08-01,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Dennis P. Lockhart; Sandra Pianalto; Jerome H. Powell; Sarah Bloom Raskin; Jeremy C. Stein; Daniel K. Tarullo; John C. Williams; and Janet L. Yellen."
+2012-08-01,sentence,voting_record,"Voting against the action was Jeffrey M. Lacker, who preferred to omit the description of the time period over which economic conditions are likely to warrant an exceptionally low level of the federal funds rate."
+2012-09-13,line,trailing_headline,Statement Regarding Transactions in Agency Mortgage-Backed Securities and Treasury Securities
+2012-09-13,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Dennis P. Lockhart; Sandra Pianalto; Jerome H. Powell; Sarah Bloom Raskin; Jeremy C. Stein; Daniel K. Tarullo; John C. Williams; and Janet L. Yellen."
+2012-09-13,sentence,voting_record,"Voting against the action was Jeffrey M. Lacker, who opposed additional asset purchases and preferred to omit the description of the time period over which exceptionally low levels for the federal funds rate are likely to be warranted."
+2012-10-24,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Dennis P. Lockhart; Sandra Pianalto; Jerome H. Powell; Sarah Bloom Raskin; Jeremy C. Stein; Daniel K. Tarullo; John C. Williams; and Janet L. Yellen."
+2012-10-24,sentence,voting_record,"Voting against the action was Jeffrey M. Lacker, who opposed additional asset purchases and disagreed with the description of the time period over which a highly accommodative stance of monetary policy will remain appropriate and exceptionally low levels for the federal funds rate are likely to be warranted."
+2012-12-12,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2012-12-12,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Dennis P. Lockhart; Sandra Pianalto; Jerome H. Powell; Sarah Bloom Raskin; Jeremy C. Stein; Daniel K. Tarullo; John C. Williams; and Janet L. Yellen."
+2012-12-12,sentence,voting_record,"Voting against the action was Jeffrey M. Lacker, who opposed the asset purchase program and the characterization of the conditions under which an exceptionally low range for the federal funds rate will be appropriate."
+2013-01-30,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Charles L. Evans; Jerome H. Powell; Sarah Bloom Raskin; Eric S. Rosengren; Jeremy C. Stein; Daniel K. Tarullo; and Janet L. Yellen."
+2013-01-30,sentence,voting_record,"Voting against the action was Esther L. George, who was concerned that the continued high level of monetary accommodation increased the risks of future economic and financial imbalances and, over time, could cause an increase in long-term inflation expectations."
+2013-03-20,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Charles L. Evans; Jerome H. Powell; Sarah Bloom Raskin; Eric S. Rosengren; Jeremy C. Stein; Daniel K. Tarullo; and Janet L. Yellen."
+2013-03-20,sentence,voting_record,"Voting against the action was Esther L. George, who was concerned that the continued high level of monetary accommodation increased the risks of future economic and financial imbalances and, over time, could cause an increase in long-term inflation expectations."
+2013-05-01,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Charles L. Evans; Jerome H. Powell; Sarah Bloom Raskin; Eric S. Rosengren; Jeremy C. Stein; Daniel K. Tarullo; and Janet L. Yellen."
+2013-05-01,sentence,voting_record,"Voting against the action was Esther L. George, who was concerned that the continued high level of monetary accommodation increased the risks of future economic and financial imbalances and, over time, could cause an increase in long-term inflation expectations."
+2013-06-19,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Elizabeth A. Duke; Charles L. Evans; Jerome H. Powell; Sarah Bloom Raskin; Eric S. Rosengren; Jeremy C. Stein; Daniel K. Tarullo; and Janet L. Yellen."
+2013-06-19,sentence,voting_record,"Voting against the action was James Bullard, who believed that the Committee should signal more strongly its willingness to defend its inflation goal in light of recent low inflation readings, and Esther L. George, who was concerned that the continued high level of monetary accommodation increased the risks of future economic and financial imbalances and, over time, could cause an increase in long-term inflation expectations."
+2013-07-31,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Elizabeth A. Duke; Charles L. Evans; Jerome H. Powell; Sarah Bloom Raskin; Eric S. Rosengren; Jeremy C. Stein; Daniel K. Tarullo; and Janet L. Yellen."
+2013-07-31,sentence,voting_record,"Voting against the action was Esther L. George, who was concerned that the continued high level of monetary accommodation increased the risks of future economic and financial imbalances and, over time, could cause an increase in long-term inflation expectations."
+2013-09-18,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Charles L. Evans; Jerome H. Powell; Eric S. Rosengren; Jeremy C. Stein; Daniel K. Tarullo; and Janet L. Yellen."
+2013-09-18,sentence,voting_record,"Voting against the action was Esther L. George, who was concerned that the continued high level of monetary accommodation increased the risks of future economic and financial imbalances and, over time, could cause an increase in long-term inflation expectations."
+2013-10-30,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Charles L. Evans; Jerome H. Powell; Eric S. Rosengren; Jeremy C. Stein; Daniel K. Tarullo; and Janet L. Yellen."
+2013-10-30,sentence,voting_record,"Voting against the action was Esther L. George, who was concerned that the continued high level of monetary accommodation increased the risks of future economic and financial imbalances and, over time, could cause an increase in long-term inflation expectations."
+2013-12-18,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2013-12-18,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; James Bullard; Charles L. Evans; Esther L. George; Jerome H. Powell; Jeremy C. Stein; Daniel K. Tarullo; and Janet L. Yellen."
+2013-12-18,sentence,voting_record,"Voting against the action was Eric S. Rosengren, who believes that, with the unemployment rate still elevated and the inflation rate well below the target, changes in the purchase program are premature until incoming data more clearly indicate that economic growth is likely to be sustained above its potential rate."
+2014-01-29,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2014-01-29,sentence,voting_record,"Voting for the FOMC monetary policy action were: Ben S. Bernanke, Chairman; William C. Dudley, Vice Chairman; Richard W. Fisher; Narayana Kocherlakota; Sandra Pianalto; Charles I. Plosser; Jerome H. Powell; Jeremy C. Stein; Daniel K. Tarullo; and Janet L. Yellen."
+2014-03-19,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2014-03-19,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Richard W. Fisher; Sandra Pianalto; Charles I. Plosser; Jerome H. Powell; Jeremy C. Stein; and Daniel K. Tarullo."
+2014-03-19,sentence,voting_record,"Voting against the action was Narayana Kocherlakota, who supported the sixth paragraph, but believed the fifth paragraph weakens the credibility of the Committee's commitment to return inflation to the 2 percent target from below and fosters policy uncertainty that hinders economic activity."
+2014-04-30,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2014-04-30,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Richard W. Fisher; Narayana Kocherlakota; Sandra Pianalto; Charles I. Plosser; Jerome H. Powell; Jeremy C. Stein; and Daniel K. Tarullo."
+2014-06-18,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2014-06-18,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Stanley Fischer; Richard W. Fisher; Narayana Kocherlakota; Loretta J. Mester; Charles I. Plosser; Jerome H. Powell; and Daniel K. Tarullo."
+2014-07-30,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2014-07-30,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2014-07-30,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Stanley Fischer; Richard W. Fisher; Narayana Kocherlakota; Loretta J. Mester; Jerome H. Powell; and Daniel K. Tarullo."
+2014-07-30,sentence,voting_record,"Voting against was Charles I. Plosser who objected to the guidance indicating that it likely will be appropriate to maintain the current target range for the federal funds rate for ""a considerable time after the asset purchase program ends,"" because such language is time dependent and does not reflect the considerable economic progress that has been made toward the Committee's goals."
+2014-09-17,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2014-09-17,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Stanley Fischer; Narayana Kocherlakota; Loretta J. Mester; Jerome H. Powell; and Daniel K. Tarullo."
+2014-09-17,sentence,voting_record,Voting against the action were Richard W. Fisher and Charles I. Plosser.
+2014-09-17,sentence,dissent_rationale,"President Fisher believed that the continued strengthening of the real economy, improved outlook for labor utilization and for general price stability, and continued signs of financial market excess, will likely warrant an earlier reduction in monetary accommodation than is suggested by the Committee's stated forward guidance."
+2014-09-17,sentence,dissent_rationale,"President Plosser objected to the guidance indicating that it likely will be appropriate to maintain the current target range for the federal funds rate for ""a considerable time after the asset purchase program ends,"" because such language is time dependent and does not reflect the considerable economic progress that has been made toward the Committee's goals."
+2014-10-29,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2014-10-29,line,trailing_headline,Statement Regarding Purchases of Treasury Securities and Agency Mortgage-Backed Securities
+2014-10-29,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Stanley Fischer; Richard W. Fisher; Loretta J. Mester; Charles I. Plosser; Jerome H. Powell; and Daniel K. Tarullo."
+2014-10-29,sentence,voting_record,"Voting against the action was Narayana Kocherlakota, who believed that, in light of continued sluggishness in the inflation outlook and the recent slide in market-based measures of longer-term inflation expectations, the Committee should commit to keeping the current target range for the federal funds rate at least until the one-to-two-year ahead inflation outlook has returned to 2 percent and should continue the asset purchase program at its current level."
+2014-12-17,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Stanley Fischer; Loretta J. Mester; Jerome H. Powell; and Daniel K. Tarullo."
+2014-12-17,sentence,voting_record,"Voting against the action were Richard W. Fisher, who believed that, while the Committee should be patient in beginning to normalize monetary policy, improvement in the U.S. economic performance since October has moved forward, further than the majority of the Committee envisions, the date when it will likely be appropriate to increase the federal funds rate; Narayana Kocherlakota, who believed that the Committee's decision, in the context of ongoing low inflation and falling market-based measures of longer-term inflation expectations, created undue downside risk to the credibility of the 2 percent inflation target; and Charles I. Plosser, who believed that the statement should not stress the importance of the passage of time as a key element of its forward guidance and, given the improvement in economic conditions, should not emphasize the consistency of the current forward guidance with previous statements."
+2015-01-28,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Jeffrey M. Lacker; Dennis P. Lockhart; Jerome H. Powell; Daniel K. Tarullo; and John C. Williams."
+2015-03-18,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Jeffrey M. Lacker; Dennis P. Lockhart; Jerome H. Powell; Daniel K. Tarullo; and John C. Williams."
+2015-04-29,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Jeffrey M. Lacker; Dennis P. Lockhart; Jerome H. Powell; Daniel K. Tarullo; and John C. Williams."
+2015-06-17,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Jeffrey M. Lacker; Dennis P. Lockhart; Jerome H. Powell; Daniel K. Tarullo; and John C. Williams."
+2015-07-29,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Jeffrey M. Lacker; Dennis P. Lockhart; Jerome H. Powell; Daniel K. Tarullo; and John C. Williams."
+2015-09-17,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Dennis P. Lockhart; Jerome H. Powell; Daniel K. Tarullo; and John C. Williams."
+2015-09-17,sentence,voting_record,"Voting against the action was Jeffrey M. Lacker, who preferred to raise the target range for the federal funds rate by 25 basis points at this meeting."
+2015-10-28,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Dennis P. Lockhart; Jerome H. Powell; Daniel K. Tarullo; and John C. Williams."
+2015-10-28,sentence,voting_record,"Voting against the action was Jeffrey M. Lacker, who preferred to raise the target range for the federal funds rate by 25 basis points at this meeting."
+2015-12-16,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Jeffrey M. Lacker; Dennis P. Lockhart; Jerome H. Powell; Daniel K. Tarullo; and John C. Williams."
+2016-01-27,line,implementation_note_link,"Implementation Note issued January 27, 2016"
+2016-01-27,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; James Bullard; Stanley Fischer; Esther L. George; Loretta J. Mester; Jerome H. Powell; Eric Rosengren; and Daniel K. Tarullo."
+2016-03-16,line,implementation_note_link,"Implementation Note issued March 16, 2016"
+2016-03-16,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; James Bullard; Stanley Fischer; Loretta J. Mester; Jerome H. Powell; Eric Rosengren; and Daniel K. Tarullo."
+2016-03-16,sentence,voting_record,"Voting against the action was Esther L. George, who preferred at this meeting to raise the target range for the federal funds rate to 1/2 to 3/4 percent."
+2016-04-27,line,implementation_note_link,"Implementation Note issued April 27, 2016"
+2016-04-27,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; James Bullard; Stanley Fischer; Loretta J. Mester; Jerome H. Powell; Eric Rosengren; and Daniel K. Tarullo."
+2016-04-27,sentence,voting_record,"Voting against the action was Esther L. George, who preferred at this meeting to raise the target range for the federal funds rate to 1/2 to 3/4 percent."
+2016-06-15,line,implementation_note_link,"Implementation Note issued June 15, 2016"
+2016-06-15,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; James Bullard; Stanley Fischer; Esther L. George; Loretta J. Mester; Jerome H. Powell; Eric Rosengren; and Daniel K. Tarullo."
+2016-07-27,line,implementation_note_link,"Implementation Note issued July 27, 2016"
+2016-07-27,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; James Bullard; Stanley Fischer; Loretta J. Mester; Jerome H. Powell; Eric Rosengren; and Daniel K. Tarullo."
+2016-07-27,sentence,voting_record,"Voting against the action was Esther L. George, who preferred at this meeting to raise the target range for the federal funds rate to 1/2 to 3/4 percent."
+2016-09-21,line,implementation_note_link,"Implementation Note issued September 21, 2016"
+2016-09-21,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; James Bullard; Stanley Fischer; Jerome H. Powell; and Daniel K. Tarullo."
+2016-09-21,sentence,voting_record,"Voting against the action were: Esther L. George, Loretta J. Mester, and Eric Rosengren, each of whom preferred at this meeting to raise the target range for the federal funds rate to 1/2 to 3/4 percent."
+2016-11-02,line,implementation_note_link,"Implementation Note issued November 2, 2016"
+2016-11-02,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; James Bullard; Stanley Fischer; Jerome H. Powell; Eric Rosengren; and Daniel K. Tarullo."
+2016-11-02,sentence,voting_record,"Voting against the action were: Esther L. George and Loretta J. Mester, each of whom preferred at this meeting to raise the target range for the federal funds rate to 1/2 to 3/4 percent."
+2016-12-14,line,implementation_note_link,"Implementation Note issued December 14, 2016"
+2016-12-14,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; James Bullard; Stanley Fischer; Esther L. George; Loretta J. Mester; Jerome H. Powell; Eric Rosengren; and Daniel K. Tarullo."
+2017-02-01,line,implementation_note_link,"Implementation Note issued February 1, 2017"
+2017-02-01,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Patrick Harker; Robert S. Kaplan; Neel Kashkari; Jerome H. Powell; and Daniel K. Tarullo."
+2017-03-15,line,implementation_note_link,"Implementation Note issued March 15, 2017"
+2017-03-15,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Patrick Harker; Robert S. Kaplan; Jerome H. Powell; and Daniel K. Tarullo."
+2017-03-15,sentence,voting_record,"Voting against the action was Neel Kashkari, who preferred at this meeting to maintain the existing target range for the federal funds rate."
+2017-05-03,line,implementation_note_link,"Implementation Note issued May 3, 2017"
+2017-05-03,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Patrick Harker; Robert S. Kaplan; Neel Kashkari; and Jerome H. Powell."
+2017-06-14,line,implementation_note_link,"Implementation Note issued June 14, 2017"
+2017-06-14,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Patrick Harker; Robert S. Kaplan; and Jerome H. Powell."
+2017-06-14,sentence,voting_record,"Voting against the action was Neel Kashkari, who preferred at this meeting to maintain the existing target range for the federal funds rate."
+2017-07-26,line,implementation_note_link,"Implementation Note issued July 26, 2017"
+2017-07-26,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Patrick Harker; Robert S. Kaplan; Neel Kashkari; and Jerome H. Powell."
+2017-09-20,line,implementation_note_link,"Implementation Note issued September 20, 2017"
+2017-09-20,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Stanley Fischer; Patrick Harker; Robert S. Kaplan; Neel Kashkari; and Jerome H. Powell."
+2017-11-01,line,implementation_note_link,"Implementation Note issued November 1, 2017"
+2017-11-01,sentence,voting_record,"Voting for the FOMC monetary policy action were: Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Charles L. Evans; Patrick Harker; Robert S. Kaplan; Neel Kashkari; Jerome H. Powell; and Randal K. Quarles."
+2017-12-13,line,implementation_note_link,"Implementation Note issued December 13, 2017"
+2017-12-13,sentence,voting_record,"Voting for the FOMC monetary policy action were Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Lael Brainard; Patrick Harker; Robert S. Kaplan; Jerome H. Powell; and Randal K. Quarles."
+2017-12-13,sentence,voting_record,"Voting against the action were Charles L. Evans and Neel Kashkari, who preferred at this meeting to maintain the existing target range for the federal funds rate."
+2018-01-31,line,implementation_note_link,"Implementation Note issued January 31, 2018"
+2018-01-31,sentence,voting_record,"Voting for the FOMC monetary policy action were Janet L. Yellen, Chair; William C. Dudley, Vice Chairman; Thomas I. Barkin; Raphael W. Bostic; Lael Brainard; Loretta J. Mester; Jerome H. Powell; Randal K. Quarles; and John C. Williams."
+2018-03-21,line,implementation_note_link,"Implementation Note issued March 21, 2018"
+2018-03-21,sentence,voting_record,"Voting for the FOMC monetary policy action were Jerome H. Powell, Chairman; William C. Dudley, Vice Chairman; Thomas I. Barkin; Raphael W. Bostic; Lael Brainard; Loretta J. Mester; Randal K. Quarles; and John C. Williams."
+2018-05-02,line,implementation_note_link,"Implementation Note issued May 2, 2018"
+2018-05-02,sentence,voting_record,"Voting for the FOMC monetary policy action were Jerome H. Powell, Chairman; William C. Dudley, Vice Chairman; Thomas I. Barkin; Raphael W. Bostic; Lael Brainard; Loretta J. Mester; Randal K. Quarles; and John C. Williams."
+2018-06-13,line,implementation_note_link,"Implementation Note issued June 13, 2018"
+2018-06-13,sentence,voting_record,"Voting for the FOMC monetary policy action were Jerome H. Powell, Chairman; William C. Dudley, Vice Chairman; Thomas I. Barkin; Raphael W. Bostic; Lael Brainard; Loretta J. Mester; Randal K. Quarles; and John C. Williams."
+2018-08-01,line,implementation_note_link,"Implementation Note issued August 1, 2018"
+2018-08-01,sentence,voting_record,"Voting for the FOMC monetary policy action were: Jerome H. Powell, Chairman; John C. Williams, Vice Chairman; Thomas I. Barkin; Raphael W. Bostic; Lael Brainard; Esther L. George; Loretta J. Mester; and Randal K. Quarles."
+2018-09-26,line,implementation_note_link,"Implementation Note issued September 26, 2018"
+2018-09-26,sentence,voting_record,"Voting for the FOMC monetary policy action were: Jerome H. Powell, Chairman; John C. Williams, Vice Chairman; Thomas I. Barkin; Raphael W. Bostic; Lael Brainard; Richard H. Clarida; Esther L. George; Loretta J. Mester; and Randal K. Quarles."
+2018-11-08,line,implementation_note_link,"Implementation Note issued November 8, 2018"
+2018-11-08,sentence,voting_record,"Voting for the FOMC monetary policy action were: Jerome H. Powell, Chairman; John C. Williams, Vice Chairman; Thomas I. Barkin; Raphael W. Bostic; Lael Brainard; Richard H. Clarida; Mary C. Daly; Loretta J. Mester; and Randal K. Quarles."
+2018-12-19,line,implementation_note_link,"Implementation Note issued December 19, 2018"
+2018-12-19,sentence,voting_record,"Voting for the FOMC monetary policy action were: Jerome H. Powell, Chairman; John C. Williams, Vice Chairman; Thomas I. Barkin; Raphael W. Bostic; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Mary C. Daly; Loretta J. Mester; and Randal K. Quarles."
+2019-01-30,line,implementation_note_link,"Implementation Note issued January 30, 2019"
+2019-01-30,sentence,voting_record,"Voting for the FOMC monetary policy action were: Jerome H. Powell, Chairman; John C. Williams, Vice Chairman; Michelle W. Bowman; Lael Brainard; James Bullard; Richard H. Clarida; Charles L. Evans; Esther L. George; Randal K. Quarles; and Eric S. Rosengren."
+2019-03-20,line,implementation_note_link,"Implementation Note issued March 20, 2019"
+2019-03-20,sentence,voting_record,"Voting for the FOMC monetary policy action were: Jerome H. Powell, Chairman; John C. Williams, Vice Chairman; Michelle W. Bowman; Lael Brainard; James Bullard; Richard H. Clarida; Charles L. Evans; Esther L. George; Randal K. Quarles; and Eric S. Rosengren."
+2019-05-01,line,implementation_note_link,"Implementation Note issued May 1, 2019"
+2019-05-01,sentence,voting_record,"Voting for the FOMC monetary policy action were: Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; James Bullard; Richard H. Clarida; Charles L. Evans; Esther L. George; Randal K. Quarles; and Eric S. Rosengren."
+2019-06-19,line,implementation_note_link,"Implementation Note issued June 19, 2019"
+2019-06-19,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Charles L. Evans; Esther L. George; Randal K. Quarles; and Eric S. Rosengren."
+2019-06-19,sentence,voting_record,"Voting against the action was James Bullard, who preferred at this meeting to lower the target range for the federal funds rate by 25 basis points."
+2019-07-31,line,implementation_note_link,"Implementation Note issued July 31, 2019"
+2019-07-31,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; James Bullard; Richard H. Clarida; Charles L. Evans; and Randal K. Quarles."
+2019-07-31,sentence,voting_record,"Voting against the action were Esther L. George and Eric S. Rosengren, who preferred at this meeting to maintain the target range for the federal funds rate at 2-1/4 to 2-1/2 percent."
+2019-09-18,line,implementation_note_link,"Implementation Note issued September 18, 2019"
+2019-09-18,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair, John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Charles L. Evans; and Randal K. Quarles."
+2019-09-18,sentence,voting_record,"Voting against the action were James Bullard, who preferred at this meeting to lower the target range for the federal funds rate to 1-1/2 to 1-3/4 percent; and Esther L. George and Eric S. Rosengren, who preferred to maintain the target range at 2 percent to 2-1/4 percent."
+2019-10-11,line,trailing_headline,Frequently Asked Questions for the Federal Open Market Committee's Statement  Regarding Monetary Policy Implementation (PDF)
+2019-10-11,line,trailing_headline,Statement Regarding Treasury Bill Purchases and Repurchase Operations
+2019-10-11,line,trailing_headline,FAQs: Repurchase Agreement Operations
+2019-10-11,line,trailing_headline,FAQs: Treasury Reserve Management and Reinvestment Purchases
+2019-10-11,sentence,directive_preamble,"In connection with these plans, the Federal Open Market Committee voted unanimously to authorize and direct the Federal Reserve Bank of New York, until instructed otherwise, to execute transactions in the System Open Market Account in accordance with the following domestic policy directive:"
+2019-10-11,span,implementation_directive,"""Effective October 15, 2019, the Federal Open Market Committee directs the Desk to undertake open market operations as necessary to maintain the federal funds rate in a target range of 1-3/4 to 2 percent."
+2019-10-11,span,implementation_directive,"In light of recent and expected increases in the Federal Reserve's non-reserve liabilities, the Committee directs the Desk to purchase Treasury bills at least into the second quarter of next year to maintain over time ample reserve balances at or above the level that prevailed in early September 2019."
+2019-10-11,span,implementation_directive,"The Committee also directs the Desk to conduct term and overnight repurchase agreement operations at least through January of next year to ensure that the supply of reserves remains ample even during periods of sharp increases in non-reserve liabilities, and to mitigate the risk of money market pressures that could adversely affect policy implementation."
+2019-10-11,span,implementation_directive,"In addition, the Committee directs the Desk to conduct overnight reverse repurchase operations (and reverse repurchase operations with maturities of more than one day when necessary to accommodate weekend, holiday, or similar trading conventions) at an offering rate of 1.70 percent, in amounts limited only by the value of Treasury securities held outright in the System Open Market Account that are available for such operations and by a per-counterparty limit of $30 billion per day."
+2019-10-11,span,implementation_directive,The Committee directs the Desk to continue rolling over at auction all principal payments from the Federal Reserve's holdings of Treasury securities and to continue reinvesting all principal payments from the Federal Reserve's holdings of agency debt and agency mortgage-backed securities received during each calendar month.
+2019-10-11,span,implementation_directive,Principal payments from agency debt and agency mortgage-backed securities up to $20 billion per month will continue to be reinvested in Treasury securities to roughly match the maturity composition of Treasury securities outstanding; principal payments in excess of $20 billion per month will continue to be reinvested in agency mortgage-backed securities.
+2019-10-11,span,implementation_directive,Small deviations from these amounts for operational reasons are acceptable.
+2019-10-11,span,implementation_directive,"The Committee also directs the Desk to engage in dollar roll and coupon swap transactions as necessary to facilitate settlement of the Federal Reserve's agency mortgage-backed securities transactions."""
+2019-10-11,sentence,more_information,More information about these plans may be found on the Federal Reserve Bank of New York's website.
+2019-10-30,line,implementation_note_link,"Implementation Note issued October 30, 2019"
+2019-10-30,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; James Bullard; Richard H. Clarida; Charles L. Evans; and Randal K. Quarles."
+2019-10-30,sentence,voting_record,"Voting against this action were: Esther L. George and Eric S. Rosengren, who preferred at this meeting to maintain the target range at 1-3/4 percent to 2 percent."
+2019-12-11,line,implementation_note_link,"Implementation Note issued December 11, 2019"
+2019-12-11,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; James Bullard; Richard H. Clarida; Charles L. Evans; Esther L. George; Randal K. Quarles; and Eric S. Rosengren."
+2020-01-29,line,implementation_note_link,"Implementation Note issued January 29, 2020"
+2020-01-29,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Patrick Harker; Robert S. Kaplan; Neel Kashkari; Loretta J. Mester; and Randal K. Quarles."
+2020-03-03,line,implementation_note_link,"Implementation Note issued March 3, 2020"
+2020-03-03,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Patrick Harker; Robert S. Kaplan; Neel Kashkari; Loretta J. Mester; and Randal K. Quarles."
+2020-03-03,sentence,media_contact,"For media inquiries, call 202-452-2955."
+2020-03-15,line,implementation_note_link,"Implementation Note issued March 15, 2020"
+2020-03-15,line,trailing_headline,Federal Reserve actions to support the flow of credit to households and businesses
+2020-03-15,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Patrick Harker; Robert S. Kaplan; Neel Kashkari; and Randal K. Quarles."
+2020-03-15,sentence,voting_record,"Voting against this action was Loretta J. Mester, who was fully supportive of all of the actions taken to promote the smooth functioning of markets and the flow of credit to households and businesses but preferred to reduce the target range for the federal funds rate to 1/2 to 3/4 percent at this meeting."
+2020-03-15,sentence,more_information,More information can be found on the Federal Reserve Board's website.
+2020-03-15,sentence,media_contact,"For media inquiries, call 202-452-2955."
+2020-03-23,line,trailing_headline,Federal Reserve announces extensive new measures to support the economy
+2020-03-23,sentence,voting_record,"Voting (by notation) for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Patrick Harker; Robert S. Kaplan; Neel Kashkari; Loretta J. Mester; and Randal K. Quarles."
+2020-03-23,sentence,more_information,More information can be found on the Federal Reserve Board's website.
+2020-03-23,sentence,directive_preamble,"In connection with these plans, the Committee voted unanimously to authorize and direct the Federal Reserve Bank of New York, until instructed otherwise, to execute transactions in the System Open Market Account in accordance with the following domestic policy directive:"
+2020-03-23,span,implementation_directive,"""Effective March 23, 2020, the Federal Open Market Committee directs the Desk to undertake open market operations as necessary to maintain the federal funds rate in a target range of 0 to 1/4 percent."
+2020-03-23,span,implementation_directive,The Committee directs the Desk to increase the System Open Market Account holdings of Treasury securities and agency mortgage-backed securities (MBS) in the amounts needed to support the smooth functioning of markets for Treasury securities and agency MBS.
+2020-03-23,span,implementation_directive,The Committee also directs the Desk to include purchases of agency commercial mortgage-backed securities in its agency mortgage-backed security purchases.
+2020-03-23,span,implementation_directive,The Committee also directs the Desk to continue conducting term and overnight repurchase agreement operations to ensure that the supply of reserves remains ample and to support the smooth functioning of short-term U.S. dollar funding markets.
+2020-03-23,span,implementation_directive,"In addition, the Committee directs the Desk to conduct overnight reverse repurchase operations (and reverse repurchase operations with maturities of more than one day when necessary to accommodate weekend, holiday, or similar trading conventions) at an offering rate of 0.00 percent, in amounts limited only by the value of Treasury securities held outright in the System Open Market Account that are available for such operations and by a per-counterparty limit of $30 billion per day."
+2020-03-23,span,implementation_directive,The Committee directs the Desk to continue rolling over at auction all principal payments from the Federal Reserve's holdings of Treasury securities and to reinvest all principal payments from the Federal Reserve's holdings of agency debt and agency mortgage-backed securities received during each calendar month in agency mortgage-backed securities.
+2020-03-23,span,implementation_directive,Small deviations from these amounts for operational reasons are acceptable.
+2020-03-23,span,implementation_directive,"The Committee also directs the Desk to engage in dollar roll and coupon swap transactions as necessary to facilitate settlement of the Federal Reserve's agency mortgage-backed securities transactions."""
+2020-03-23,sentence,more_information,More information regarding open market operations and reinvestments may be found on the Federal Reserve Bank of New York's website.
+2020-03-23,sentence,media_contact,"For media inquiries, call 202-452-2955."
+2020-04-29,line,implementation_note_link,"Implementation Note issued April 29, 2020"
+2020-04-29,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Patrick Harker; Robert S. Kaplan; Neel Kashkari; Loretta J. Mester; and Randal K. Quarles."
+2020-06-10,line,implementation_note_link,"Implementation Note issued June 10, 2020"
+2020-06-10,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Patrick Harker; Robert S. Kaplan; Neel Kashkari; Loretta J. Mester; and Randal K. Quarles."
+2020-07-29,line,implementation_note_link,"Implementation Note issued July 29, 2020"
+2020-07-29,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Patrick Harker; Robert S. Kaplan; Neel Kashkari; Loretta J. Mester; and Randal K. Quarles."
+2020-09-16,line,implementation_note_link,"Implementation Note issued September 16, 2020"
+2020-09-16,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Patrick Harker; Loretta J. Mester; and Randal K. Quarles."
+2020-09-16,sentence,voting_record,"Voting against the action were Robert S. Kaplan, who expects that it will be appropriate to maintain the current target range until the Committee is confident that the economy has weathered recent events and is on track to achieve its maximum employment and price stability goals as articulated in its new policy strategy statement, but prefers that the Committee retain greater policy rate flexibility beyond that point; and Neel Kashkari, who prefers that the Committee indicate that it expects to maintain the current target range until core inflation has reached 2 percent on a sustained basis."
+2020-11-05,line,implementation_note_link,"Implementation Note issued November 5, 2020"
+2020-11-05,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Mary C. Daly; Patrick Harker; Robert S. Kaplan; Loretta J. Mester; and Randal K. Quarles."
+2020-11-05,sentence,voting_record,Ms. Daly voted as an alternate member at this meeting.
+2020-12-16,line,implementation_note_link,"Implementation Note issued December 16, 2020"
+2020-12-16,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Patrick Harker; Robert S. Kaplan; Neel Kashkari; Loretta J. Mester; and Randal K. Quarles."
+2021-01-27,line,implementation_note_link,"Implementation Note issued January 27, 2021"
+2021-01-27,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Raphael W. Bostic; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Mary C. Daly; Charles L. Evans; Randal K. Quarles; and Christopher J. Waller."
+2021-03-17,line,implementation_note_link,"Implementation Note issued March 17, 2021"
+2021-03-17,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Raphael W. Bostic; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Mary C. Daly; Charles L. Evans; Randal K. Quarles; and Christopher J. Waller."
+2021-04-28,line,implementation_note_link,"Implementation Note issued April 28, 2021"
+2021-04-28,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Raphael W. Bostic; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Mary C. Daly; Charles L. Evans; Randal K. Quarles; and Christopher J. Waller."
+2021-06-16,line,implementation_note_link,"Implementation Note issued June 16, 2021"
+2021-06-16,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Raphael W. Bostic; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Mary C. Daly; Charles L. Evans; Randal K. Quarles; and Christopher J. Waller."
+2021-07-28,line,implementation_note_link,"Implementation Note issued July 28, 2021"
+2021-07-28,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Raphael W. Bostic; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Mary C. Daly; Charles L. Evans; Randal K. Quarles; and Christopher J. Waller."
+2021-09-22,line,implementation_note_link,"Implementation Note issued September 22, 2021"
+2021-09-22,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Raphael W. Bostic; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Mary C. Daly; Charles L. Evans; Randal K. Quarles; and Christopher J. Waller."
+2021-11-03,line,implementation_note_link,"Implementation Note issued November 3, 2021"
+2021-11-03,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Raphael W. Bostic; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Mary C. Daly; Charles L. Evans; Randal K. Quarles; and Christopher J. Waller."
+2021-12-15,line,implementation_note_link,"Implementation Note issued December 15, 2021"
+2021-12-15,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Raphael W. Bostic; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Mary C. Daly; Charles L. Evans; Randal K. Quarles; and Christopher J. Waller."
+2022-01-26,line,implementation_note_link,"Implementation Note issued January 26, 2022"
+2022-01-26,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; James Bullard; Esther L. George; Patrick Harker; Loretta J. Mester; and Christopher J. Waller."
+2022-01-26,sentence,voting_record,Patrick Harker voted as an alternate member at this meeting.
+2022-03-16,line,implementation_note_link,"Implementation Note issued March 16, 2022"
+2022-03-16,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Esther L. George; Patrick Harker; Loretta J. Mester; and Christopher J. Waller."
+2022-03-16,sentence,voting_record,"Voting against this action was James Bullard, who preferred at this meeting to raise the target range for the federal funds rate by 0.5 percentage point to 1/2 to 3/4 percent."
+2022-03-16,sentence,voting_record,Patrick Harker voted as an alternate member at this meeting.
+2022-05-04,line,implementation_note_link,"Implementation Note issued May 4, 2022"
+2022-05-04,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; James Bullard; Esther L. George; Patrick Harker; Loretta J. Mester; and Christopher J. Waller."
+2022-05-04,sentence,voting_record,Patrick Harker voted as an alternate member at this meeting.
+2022-06-15,line,implementation_note_link,"Implementation Note issued June 15, 2022"
+2022-06-15,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; James Bullard; Lisa D. Cook; Patrick Harker; Philip N. Jefferson; Loretta J. Mester; and Christopher J. Waller."
+2022-06-15,sentence,voting_record,"Voting against this action was Esther L. George, who preferred at this meeting to raise the target range for the federal funds rate by 0.5 percentage point to 1-1/4 percent to 1-1/2 percent."
+2022-06-15,sentence,voting_record,Patrick Harker voted as an alternate member at this meeting.
+2022-07-27,line,implementation_note_link,"Implementation Note issued July 27, 2022"
+2022-07-27,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lael Brainard; James Bullard; Susan M. Collins; Lisa D. Cook; Esther L. George; Philip N. Jefferson; Loretta J. Mester; and Christopher J. Waller."
+2022-09-21,line,implementation_note_link,"Implementation Note issued September 21, 2022"
+2022-09-21,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lael Brainard; James Bullard; Susan M. Collins; Lisa D. Cook; Esther L. George; Philip N. Jefferson; Loretta J. Mester; and Christopher J. Waller."
+2022-11-02,line,implementation_note_link,"Implementation Note issued November 2, 2022"
+2022-11-02,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lael Brainard; James Bullard; Susan M. Collins; Lisa D. Cook; Esther L. George; Philip N. Jefferson; Loretta J. Mester; and Christopher J. Waller."
+2022-11-02,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2022-12-14,line,implementation_note_link,"Implementation Note issued December 14, 2022"
+2022-12-14,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lael Brainard; James Bullard; Susan M. Collins; Lisa D. Cook; Esther L. George; Philip N. Jefferson; Loretta J. Mester; and Christopher J. Waller."
+2022-12-14,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2023-02-01,line,implementation_note_link,"Implementation Note issued February 1, 2023"
+2023-02-01,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lael Brainard; Lisa D. Cook; Austan D. Goolsbee; Patrick Harker; Philip N. Jefferson; Neel Kashkari; Lorie K. Logan; and Christopher J. Waller."
+2023-02-01,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2023-03-22,line,implementation_note_link,"Implementation Note issued March 22, 2023"
+2023-03-22,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Austan D. Goolsbee; Patrick Harker; Philip N. Jefferson; Neel Kashkari; Lorie K. Logan; and Christopher J. Waller."
+2023-03-22,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2023-05-03,line,implementation_note_link,"Implementation Note issued May 3, 2023"
+2023-05-03,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Austan D. Goolsbee; Patrick Harker; Philip N. Jefferson; Neel Kashkari; Lorie K. Logan; and Christopher J. Waller."
+2023-05-03,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2023-06-14,line,implementation_note_link,"Implementation Note issued June 14, 2023"
+2023-06-14,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Austan D. Goolsbee; Patrick Harker; Philip N. Jefferson; Neel Kashkari; Lorie K. Logan; and Christopher J. Waller."
+2023-06-14,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2023-07-26,line,implementation_note_link,"Implementation Note issued July 26, 2023"
+2023-07-26,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Austan D. Goolsbee; Patrick Harker; Philip N. Jefferson; Neel Kashkari; Lorie K. Logan; and Christopher J. Waller."
+2023-07-26,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2023-09-20,line,implementation_note_link,"Implementation Note issued September 20, 2023"
+2023-09-20,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Austan D. Goolsbee; Patrick Harker; Philip N. Jefferson; Neel Kashkari; Adriana D. Kugler; Lorie K. Logan; and Christopher J. Waller."
+2023-09-20,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2023-11-01,line,implementation_note_link,"Implementation Note issued November 1, 2023"
+2023-11-01,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Austan D. Goolsbee; Patrick Harker; Philip N. Jefferson; Neel Kashkari; Adriana D. Kugler; Lorie K. Logan; and Christopher J. Waller."
+2023-11-01,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2023-12-13,line,implementation_note_link,"Implementation Note issued December 13, 2023"
+2023-12-13,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Austan D. Goolsbee; Patrick Harker; Philip N. Jefferson; Neel Kashkari; Adriana D. Kugler; Lorie K. Logan; and Christopher J. Waller."
+2023-12-13,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2024-01-31,line,implementation_note_link,"Implementation Note issued January 31, 2024"
+2024-01-31,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Michael S. Barr; Raphael W. Bostic; Michelle W. Bowman; Lisa D. Cook; Mary C. Daly; Philip N. Jefferson; Adriana D. Kugler; Loretta J. Mester; and Christopher J. Waller."
+2024-01-31,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2024-03-20,line,implementation_note_link,"Implementation Note issued March 20, 2024"
+2024-03-20,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Michael S. Barr; Raphael W. Bostic; Michelle W. Bowman; Lisa D. Cook; Mary C. Daly; Philip N. Jefferson; Adriana D. Kugler; Loretta J. Mester; and Christopher J. Waller."
+2024-03-20,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2024-05-01,line,implementation_note_link,"Implementation Note issued May 1, 2024"
+2024-05-01,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Michael S. Barr; Raphael W. Bostic; Michelle W. Bowman; Lisa D. Cook; Mary C. Daly; Philip N. Jefferson; Adriana D. Kugler; Loretta J. Mester; and Christopher J. Waller."
+2024-05-01,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2024-06-12,line,implementation_note_link,"Implementation Note issued June 12, 2024"
+2024-06-12,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Michael S. Barr; Raphael W. Bostic; Michelle W. Bowman; Lisa D. Cook; Mary C. Daly; Philip N. Jefferson; Adriana D. Kugler; Loretta J. Mester; and Christopher J. Waller."
+2024-06-12,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2024-07-31,line,implementation_note_link,"Implementation Note issued July 31, 2024"
+2024-07-31,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Michael S. Barr; Raphael W. Bostic; Michelle W. Bowman; Lisa D. Cook; Mary C. Daly; Austan D. Goolsbee; Philip N. Jefferson; Adriana D. Kugler; and Christopher J. Waller."
+2024-07-31,sentence,voting_record,Austan D. Goolsbee voted as an alternate member at this meeting.
+2024-07-31,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2024-09-18,line,implementation_note_link,"Implementation Note issued September 18, 2024"
+2024-09-18,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Michael S. Barr; Raphael W. Bostic; Lisa D. Cook; Mary C. Daly; Beth M. Hammack; Philip N. Jefferson; Adriana D. Kugler; and Christopher J. Waller."
+2024-09-18,sentence,voting_record,"Voting against this action was Michelle W. Bowman, who preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting."
+2024-09-18,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2024-11-07,line,implementation_note_link,"Implementation Note issued November 7, 2024"
+2024-11-07,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Michael S. Barr; Raphael W. Bostic; Michelle W. Bowman; Lisa D. Cook; Mary C. Daly; Beth M. Hammack; Philip N. Jefferson; Adriana D. Kugler; and Christopher J. Waller."
+2024-11-07,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2024-12-18,line,implementation_note_link,"Implementation Note issued December 18, 2024"
+2024-12-18,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Thomas I. Barkin; Michael S. Barr; Raphael W. Bostic; Michelle W. Bowman; Lisa D. Cook; Mary C. Daly; Philip N. Jefferson; Adriana D. Kugler; and Christopher J. Waller."
+2024-12-18,sentence,voting_record,"Voting against the action was Beth M. Hammack, who preferred to maintain the target range for the federal funds rate at 4-1/2 to 4-3/4 percent."
+2024-12-18,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2025-01-29,line,implementation_note_link,"Implementation Note issued January 29, 2025"
+2025-01-29,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Susan M. Collins; Lisa D. Cook; Austan D. Goolsbee; Philip N. Jefferson; Adriana D. Kugler; Alberto G. Musalem; Jeffrey R. Schmid; and Christopher J. Waller."
+2025-01-29,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2025-03-19,line,implementation_note_link,"Implementation Note issued March 19, 2025"
+2025-03-19,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Susan M. Collins; Lisa D. Cook; Austan D. Goolsbee; Philip N. Jefferson; Adriana D. Kugler; Alberto G. Musalem; and Jeffrey R. Schmid."
+2025-03-19,sentence,voting_record,"Voting against this action was Christopher J. Waller, who supported no change for the federal funds target range but preferred to continue the current pace of decline in securities holdings."
+2025-03-19,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2025-05-07,line,implementation_note_link,"Implementation Note issued May 7, 2025"
+2025-05-07,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Susan M. Collins; Lisa D. Cook; Austan D. Goolsbee; Philip N. Jefferson; Neel Kashkari; Adriana D. Kugler; Alberto G. Musalem; and Christopher J. Waller."
+2025-05-07,sentence,voting_record,Neel Kashkari voted as an alternate member at this meeting.
+2025-05-07,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2025-06-18,line,implementation_note_link,"Implementation Note issued June 18, 2025"
+2025-06-18,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Susan M. Collins; Lisa D. Cook; Austan D. Goolsbee; Philip N. Jefferson; Adriana D. Kugler; Alberto G. Musalem; Jeffrey R. Schmid; and Christopher J. Waller."
+2025-06-18,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2025-07-30,line,implementation_note_link,"Implementation Note issued July 30, 2025"
+2025-07-30,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Susan M. Collins; Lisa D. Cook; Austan D. Goolsbee; Philip N. Jefferson; Alberto G. Musalem; and Jeffrey R. Schmid."
+2025-07-30,sentence,voting_record,"Voting against this action were Michelle W. Bowman and Christopher J. Waller, who preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting."
+2025-07-30,sentence,voting_record,Absent and not voting was Adriana D. Kugler.
+2025-07-30,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2025-09-17,line,implementation_note_link,"Implementation Note issued September 17, 2025"
+2025-09-17,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Susan M. Collins; Lisa D. Cook; Austan D. Goolsbee; Philip N. Jefferson; Alberto G. Musalem; Jeffrey R. Schmid; and Christopher J. Waller."
+2025-09-17,sentence,voting_record,"Voting against this action was Stephen I. Miran, who preferred to lower the target range for the federal funds rate by 1/2 percentage point at this meeting."
+2025-09-17,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2025-10-29,line,implementation_note_link,"Implementation Note issued October 29, 2025"
+2025-10-29,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Susan M. Collins; Lisa D. Cook; Austan D. Goolsbee; Philip N. Jefferson; Alberto G. Musalem; and Christopher J. Waller."
+2025-10-29,sentence,voting_record,"Voting against this action were Stephen I. Miran, who preferred to lower the target range for the federal funds rate by 1/2 percentage point at this meeting, and Jeffrey R. Schmid, who preferred no change to the target range for the federal funds rate at this meeting."
+2025-10-29,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2025-12-10,line,implementation_note_link,"Implementation Note issued December 10, 2025"
+2025-12-10,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Susan M. Collins; Lisa D. Cook; Philip N. Jefferson; Alberto G. Musalem; and Christopher J. Waller."
+2025-12-10,sentence,voting_record,"Voting against this action were Stephen I. Miran, who preferred to lower the target range for the federal funds rate by 1/2 percentage point at this meeting; and Austan D. Goolsbee and Jeffrey R. Schmid, who preferred no change to the target range for the federal funds rate at this meeting."
+2025-12-10,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2026-01-28,line,implementation_note_link,"Implementation Note issued January 28, 2026"
+2026-01-28,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Beth M. Hammack; Philip N. Jefferson; Neel Kashkari; Lorie K. Logan; and Anna Paulson."
+2026-01-28,sentence,voting_record,"Voting against this action were Stephen I. Miran and Christopher J. Waller, who preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting."
+2026-01-28,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2026-03-18,line,implementation_note_link,"Implementation Note issued March 18, 2026"
+2026-03-18,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Beth M. Hammack; Philip N. Jefferson; Neel Kashkari; Lorie K. Logan; Anna Paulson; and Christopher J. Waller."
+2026-03-18,sentence,voting_record,"Voting against this action was Stephen I. Miran, who preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting."
+2026-03-18,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2026-04-29,line,implementation_note_link,"Implementation Note issued April 29, 2026"
+2026-04-29,sentence,voting_record,"Voting for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michael S. Barr; Michelle W. Bowman; Lisa D. Cook; Philip N. Jefferson; Anna Paulson; and Christopher J. Waller."
+2026-04-29,sentence,voting_record,"Voting against this action were Stephen I. Miran, who preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting; and Beth M. Hammack, Neel Kashkari, and Lorie K. Logan, who supported maintaining the target range for the federal funds rate but did not support inclusion of an easing bias in the statement at this time."
+2026-04-29,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2026-06-17,line,vote_preamble,The Federal Open Market Committee approved the following statement for release by a 12 - 0 vote:
+2026-06-17,line,implementation_note_link,"Implementation Note issued June 17, 2026"
+2026-06-17,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2026-07-29,line,vote_preamble,The Federal Open Market Committee approved the following statement for release by a 9 - 3 vote:
+2026-07-29,line,implementation_note_link,"Implementation Note issued July 29, 2026"
+2026-07-29,sentence,voting_record,"Voting against the monetary policy action were Beth M. Hammack, Neel Kashkari, and Lorie K. Logan, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting."
+2026-07-29,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2026-09-16,line,vote_preamble,The Federal Open Market Committee approved the following statement for release by a 12 - 0 vote:
+2026-09-16,line,implementation_note_link,"Implementation Note issued September 16, 2026"
+2026-09-16,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."
+2026-10-28,line,vote_preamble,The Federal Open Market Committee approved the following statement for release by a 10 - 2 vote:
+2026-10-28,line,implementation_note_link,"Implementation Note issued October 28, 2026"
+2026-10-28,sentence,voting_record,"Voting against the monetary policy action were Lisa D. Cook and Beth M. Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting."
+2026-10-28,sentence,media_contact,"For media inquiries, please email [email protected] or call 202-452-2955."

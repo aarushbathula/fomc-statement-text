@@ -1,0 +1,59 @@
+item_id,label,kind,end_date,statement_file
+23212,"Meeting, February 3-4, 1994",scheduled,1994-02-04,19940204statement
+23213,"Telephone Conference, February 28, 1994",unscheduled,1994-02-28,
+23214,"Meeting, March 22, 1994",scheduled,1994-03-22,19940322statement
+23215,"Telephone Conference, March 24, 1994",unscheduled,1994-03-24,
+23216,"Telephone Conference, April 18, 1994",unscheduled,1994-04-18,19940418statement
+23217,"Meeting, May 17, 1994",scheduled,1994-05-17,19940517statement
+23218,"Meeting, July 5-6, 1994",scheduled,1994-07-06,
+22559,"Telephone Conference, July 20, 1994",unscheduled,1994-07-20,
+23219,"Meeting, August 16, 1994",scheduled,1994-08-16,19940816statement
+23131,"Meeting, September 27, 1994",scheduled,1994-09-27,
+23330,"Meeting, November 15, 1994",scheduled,1994-11-15,19941115statement
+23220,"Meeting, December 20, 1994",scheduled,1994-12-20,
+23221,"Telephone Conference, December 30, 1994",unscheduled,1994-12-30,
+22557,"Telephone Conference, January 13, 1995",unscheduled,1995-01-13,
+23222,"Meeting, January 31-February 1, 1995",scheduled,1995-02-01,19950201statement
+23223,"Telephone Conference, March 10, 1995",unscheduled,1995-03-10,
+23224,"Meeting, March 28, 1995",scheduled,1995-03-28,
+22558,"Telephone Conference, April 28, 1995",unscheduled,1995-04-28,
+23225,"Meeting, May 23, 1995",scheduled,1995-05-23,
+23226,"Meeting, July 5-6, 1995",scheduled,1995-07-06,19950706statement
+23139,"Meeting, August 22, 1995",scheduled,1995-08-22,
+23140,"Meeting, September 26, 1995",scheduled,1995-09-26,
+23141,"Meeting, November 15, 1995",scheduled,1995-11-15,
+23327,"Meeting, December 19, 1995",scheduled,1995-12-19,19951219statement
+23142,"Meeting, January 30-31, 1996",scheduled,1996-01-31,19960131statement
+23149,"Meeting, March 26, 1996",scheduled,1996-03-26,
+23150,"Meeting, May 21, 1996",scheduled,1996-05-21,
+23151,"Meeting, July 2-3, 1996",scheduled,1996-07-03,
+23227,"Meeting, August 20, 1996",scheduled,1996-08-20,
+23152,"Meeting, September 24, 1996",scheduled,1996-09-24,
+23153,"Meeting, November 13, 1996",scheduled,1996-11-13,
+23154,"Meeting, December 17, 1996",scheduled,1996-12-17,
+22569,"Meeting, February 4-5, 1997",scheduled,1997-02-05,
+23161,"Meeting, March 25, 1997",scheduled,1997-03-25,19970325statement
+23162,"Meeting, May 20, 1997",scheduled,1997-05-20,
+23163,"Meeting, July 1-2, 1997",scheduled,1997-07-02,
+22539,"Meeting, August 19, 1997",scheduled,1997-08-19,
+23228,"Meeting, September 30, 1997",scheduled,1997-09-30,
+23170,"Meeting, November 12, 1997",scheduled,1997-11-12,
+23171,"Meeting, December 16, 1997",scheduled,1997-12-16,
+23172,"Meeting, February 3-4, 1998",scheduled,1998-02-04,
+22568,"Meeting, March 31, 1998",scheduled,1998-03-31,
+22567,"Meeting, May 19, 1998",scheduled,1998-05-19,
+23180,"Meeting, June 30-July 1, 1998",scheduled,1998-07-01,
+23181,"Meeting, August 18, 1998",scheduled,1998-08-18,
+23229,"Telephone Conference, September 21, 1998",unscheduled,1998-09-21,
+23233,"Meeting, September 29, 1998",scheduled,1998-09-29,19980929statement
+23234,"Telephone Conference, October 15, 1998",unscheduled,1998-10-15,19981015statement
+22555,"Meeting, November 17, 1998",scheduled,1998-11-17,19981117statement
+23235,"Meeting, December 22, 1998",scheduled,1998-12-22,
+23236,"Meeting, February 2-3, 1999",scheduled,1999-02-03,
+23237,"Meeting, March 30, 1999",scheduled,1999-03-30,
+22554,"Meeting, May 18, 1999",scheduled,1999-05-18,19990518statement
+23182,"Meeting, June 29-30, 1999",scheduled,1999-06-30,19990630statement
+23239,"Meeting, August 24, 1999",scheduled,1999-08-24,19990824statement
+23185,"Meeting, October 5, 1999",scheduled,1999-10-05,19991005statement
+23190,"Meeting, November 16, 1999",scheduled,1999-11-16,19991116statement
+23191,"Meeting, December 21, 1999",scheduled,1999-12-21,19991221statement

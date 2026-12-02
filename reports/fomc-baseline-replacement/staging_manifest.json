@@ -1,0 +1,838 @@
+{
+  "cleaning_audit": {
+    "character_total_mismatch_rows": [
+      {
+        "chars_kept_rebuilt": 1187,
+        "chars_kept_saved": 1183,
+        "chars_stripped_rebuilt": 464,
+        "chars_stripped_saved": 464,
+        "date": "2007-09-18",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 8,
+        "n_sentences_kept_saved": 8
+      },
+      {
+        "chars_kept_rebuilt": 1381,
+        "chars_kept_saved": 1379,
+        "chars_stripped_rebuilt": 535,
+        "chars_stripped_saved": 535,
+        "date": "2007-10-31",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 9,
+        "n_sentences_kept_saved": 9
+      },
+      {
+        "chars_kept_rebuilt": 1269,
+        "chars_kept_saved": 1267,
+        "chars_stripped_rebuilt": 575,
+        "chars_stripped_saved": 575,
+        "date": "2007-12-11",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 9,
+        "n_sentences_kept_saved": 9
+      },
+      {
+        "chars_kept_rebuilt": 1009,
+        "chars_kept_saved": 1007,
+        "chars_stripped_rebuilt": 587,
+        "chars_stripped_saved": 587,
+        "date": "2008-01-30",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 8,
+        "n_sentences_kept_saved": 8
+      },
+      {
+        "chars_kept_rebuilt": 1387,
+        "chars_kept_saved": 1385,
+        "chars_stripped_rebuilt": 496,
+        "chars_stripped_saved": 496,
+        "date": "2008-03-18",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 12,
+        "n_sentences_kept_saved": 12
+      },
+      {
+        "chars_kept_rebuilt": 1471,
+        "chars_kept_saved": 1469,
+        "chars_stripped_rebuilt": 429,
+        "chars_stripped_saved": 429,
+        "date": "2008-10-29",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 9,
+        "n_sentences_kept_saved": 9
+      },
+      {
+        "chars_kept_rebuilt": 2450,
+        "chars_kept_saved": 2448,
+        "chars_stripped_rebuilt": 257,
+        "chars_stripped_saved": 257,
+        "date": "2009-03-18",
+        "n_pieces_stripped_rebuilt": 1,
+        "n_pieces_stripped_saved": 1,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 2465,
+        "chars_kept_saved": 2463,
+        "chars_stripped_rebuilt": 257,
+        "chars_stripped_saved": 257,
+        "date": "2009-09-23",
+        "n_pieces_stripped_rebuilt": 1,
+        "n_pieces_stripped_saved": 1,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 3448,
+        "chars_kept_saved": 3444,
+        "chars_stripped_rebuilt": 257,
+        "chars_stripped_saved": 257,
+        "date": "2009-12-16",
+        "n_pieces_stripped_rebuilt": 1,
+        "n_pieces_stripped_saved": 1,
+        "n_sentences_kept_rebuilt": 17,
+        "n_sentences_kept_saved": 17
+      },
+      {
+        "chars_kept_rebuilt": 2021,
+        "chars_kept_saved": 2021,
+        "chars_stripped_rebuilt": 652,
+        "chars_stripped_saved": 650,
+        "date": "2010-04-28",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 11,
+        "n_sentences_kept_saved": 11
+      },
+      {
+        "chars_kept_rebuilt": 1743,
+        "chars_kept_saved": 1743,
+        "chars_stripped_rebuilt": 652,
+        "chars_stripped_saved": 650,
+        "date": "2010-06-23",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 11,
+        "n_sentences_kept_saved": 11
+      },
+      {
+        "chars_kept_rebuilt": 2014,
+        "chars_kept_saved": 2014,
+        "chars_stripped_rebuilt": 793,
+        "chars_stripped_saved": 791,
+        "date": "2010-09-21",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 12,
+        "n_sentences_kept_saved": 12
+      },
+      {
+        "chars_kept_rebuilt": 2531,
+        "chars_kept_saved": 2529,
+        "chars_stripped_rebuilt": 357,
+        "chars_stripped_saved": 357,
+        "date": "2011-12-13",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 14,
+        "n_sentences_kept_saved": 14
+      },
+      {
+        "chars_kept_rebuilt": 3152,
+        "chars_kept_saved": 3150,
+        "chars_stripped_rebuilt": 606,
+        "chars_stripped_saved": 606,
+        "date": "2012-09-13",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 18,
+        "n_sentences_kept_saved": 18
+      },
+      {
+        "chars_kept_rebuilt": 3086,
+        "chars_kept_saved": 3084,
+        "chars_stripped_rebuilt": 587,
+        "chars_stripped_saved": 587,
+        "date": "2012-10-24",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 18,
+        "n_sentences_kept_saved": 18
+      },
+      {
+        "chars_kept_rebuilt": 4096,
+        "chars_kept_saved": 4092,
+        "chars_stripped_rebuilt": 585,
+        "chars_stripped_saved": 585,
+        "date": "2012-12-12",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 21,
+        "n_sentences_kept_saved": 21
+      },
+      {
+        "chars_kept_rebuilt": 3851,
+        "chars_kept_saved": 3847,
+        "chars_stripped_rebuilt": 537,
+        "chars_stripped_saved": 537,
+        "date": "2013-01-30",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 19,
+        "n_sentences_kept_saved": 19
+      },
+      {
+        "chars_kept_rebuilt": 3686,
+        "chars_kept_saved": 3680,
+        "chars_stripped_rebuilt": 254,
+        "chars_stripped_saved": 254,
+        "date": "2015-01-28",
+        "n_pieces_stripped_rebuilt": 1,
+        "n_pieces_stripped_saved": 1,
+        "n_sentences_kept_rebuilt": 22,
+        "n_sentences_kept_saved": 22
+      },
+      {
+        "chars_kept_rebuilt": 2855,
+        "chars_kept_saved": 2851,
+        "chars_stripped_rebuilt": 401,
+        "chars_stripped_saved": 401,
+        "date": "2017-12-13",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 17,
+        "n_sentences_kept_saved": 17
+      },
+      {
+        "chars_kept_rebuilt": 2523,
+        "chars_kept_saved": 2519,
+        "chars_stripped_rebuilt": 278,
+        "chars_stripped_saved": 278,
+        "date": "2018-01-31",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 15,
+        "n_sentences_kept_saved": 15
+      },
+      {
+        "chars_kept_rebuilt": 1918,
+        "chars_kept_saved": 1916,
+        "chars_stripped_rebuilt": 301,
+        "chars_stripped_saved": 301,
+        "date": "2018-12-19",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 11,
+        "n_sentences_kept_saved": 11
+      },
+      {
+        "chars_kept_rebuilt": 1849,
+        "chars_kept_saved": 1845,
+        "chars_stripped_rebuilt": 289,
+        "chars_stripped_saved": 289,
+        "date": "2019-12-11",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 11,
+        "n_sentences_kept_saved": 11
+      },
+      {
+        "chars_kept_rebuilt": 1860,
+        "chars_kept_saved": 1856,
+        "chars_stripped_rebuilt": 286,
+        "chars_stripped_saved": 286,
+        "date": "2020-01-29",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 11,
+        "n_sentences_kept_saved": 11
+      },
+      {
+        "chars_kept_rebuilt": 536,
+        "chars_kept_saved": 534,
+        "chars_stripped_rebuilt": 322,
+        "chars_stripped_saved": 322,
+        "date": "2020-03-03",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 4,
+        "n_sentences_kept_saved": 4
+      },
+      {
+        "chars_kept_rebuilt": 3855,
+        "chars_kept_saved": 3853,
+        "chars_stripped_rebuilt": 761,
+        "chars_stripped_saved": 761,
+        "date": "2020-03-15",
+        "n_pieces_stripped_rebuilt": 6,
+        "n_pieces_stripped_saved": 6,
+        "n_sentences_kept_rebuilt": 24,
+        "n_sentences_kept_saved": 24
+      },
+      {
+        "chars_kept_rebuilt": 2921,
+        "chars_kept_saved": 2917,
+        "chars_stripped_rebuilt": 310,
+        "chars_stripped_saved": 310,
+        "date": "2021-01-27",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 16,
+        "n_sentences_kept_saved": 16
+      },
+      {
+        "chars_kept_rebuilt": 2889,
+        "chars_kept_saved": 2885,
+        "chars_stripped_rebuilt": 308,
+        "chars_stripped_saved": 308,
+        "date": "2021-03-17",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 16,
+        "n_sentences_kept_saved": 16
+      },
+      {
+        "chars_kept_rebuilt": 2876,
+        "chars_kept_saved": 2872,
+        "chars_stripped_rebuilt": 308,
+        "chars_stripped_saved": 308,
+        "date": "2021-04-28",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 17,
+        "n_sentences_kept_saved": 17
+      },
+      {
+        "chars_kept_rebuilt": 2839,
+        "chars_kept_saved": 2835,
+        "chars_stripped_rebuilt": 307,
+        "chars_stripped_saved": 307,
+        "date": "2021-06-16",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 17,
+        "n_sentences_kept_saved": 17
+      },
+      {
+        "chars_kept_rebuilt": 2922,
+        "chars_kept_saved": 2918,
+        "chars_stripped_rebuilt": 307,
+        "chars_stripped_saved": 307,
+        "date": "2021-07-28",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 17,
+        "n_sentences_kept_saved": 17
+      },
+      {
+        "chars_kept_rebuilt": 3025,
+        "chars_kept_saved": 3021,
+        "chars_stripped_rebuilt": 312,
+        "chars_stripped_saved": 312,
+        "date": "2021-09-22",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 18,
+        "n_sentences_kept_saved": 18
+      },
+      {
+        "chars_kept_rebuilt": 3705,
+        "chars_kept_saved": 3701,
+        "chars_stripped_rebuilt": 310,
+        "chars_stripped_saved": 310,
+        "date": "2021-11-03",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 21,
+        "n_sentences_kept_saved": 21
+      },
+      {
+        "chars_kept_rebuilt": 3102,
+        "chars_kept_saved": 3100,
+        "chars_stripped_rebuilt": 311,
+        "chars_stripped_saved": 311,
+        "date": "2021-12-15",
+        "n_pieces_stripped_rebuilt": 2,
+        "n_pieces_stripped_saved": 2,
+        "n_sentences_kept_rebuilt": 19,
+        "n_sentences_kept_saved": 19
+      },
+      {
+        "chars_kept_rebuilt": 2461,
+        "chars_kept_saved": 2459,
+        "chars_stripped_rebuilt": 330,
+        "chars_stripped_saved": 330,
+        "date": "2022-01-26",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 17,
+        "n_sentences_kept_saved": 17
+      },
+      {
+        "chars_kept_rebuilt": 2124,
+        "chars_kept_saved": 2122,
+        "chars_stripped_rebuilt": 325,
+        "chars_stripped_saved": 325,
+        "date": "2022-05-04",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 15,
+        "n_sentences_kept_saved": 15
+      },
+      {
+        "chars_kept_rebuilt": 1898,
+        "chars_kept_saved": 1896,
+        "chars_stripped_rebuilt": 534,
+        "chars_stripped_saved": 534,
+        "date": "2022-06-15",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 14,
+        "n_sentences_kept_saved": 14
+      },
+      {
+        "chars_kept_rebuilt": 2325,
+        "chars_kept_saved": 2321,
+        "chars_stripped_rebuilt": 396,
+        "chars_stripped_saved": 396,
+        "date": "2024-05-01",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 17,
+        "n_sentences_kept_saved": 17
+      },
+      {
+        "chars_kept_rebuilt": 1925,
+        "chars_kept_saved": 1923,
+        "chars_stripped_rebuilt": 398,
+        "chars_stripped_saved": 398,
+        "date": "2024-06-12",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 15,
+        "n_sentences_kept_saved": 15
+      },
+      {
+        "chars_kept_rebuilt": 1939,
+        "chars_kept_saved": 1937,
+        "chars_stripped_rebuilt": 463,
+        "chars_stripped_saved": 463,
+        "date": "2024-07-31",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 15,
+        "n_sentences_kept_saved": 15
+      },
+      {
+        "chars_kept_rebuilt": 1854,
+        "chars_kept_saved": 1852,
+        "chars_stripped_rebuilt": 539,
+        "chars_stripped_saved": 539,
+        "date": "2024-09-18",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 1772,
+        "chars_kept_saved": 1770,
+        "chars_stripped_rebuilt": 399,
+        "chars_stripped_saved": 399,
+        "date": "2024-11-07",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 1797,
+        "chars_kept_saved": 1795,
+        "chars_stripped_rebuilt": 526,
+        "chars_stripped_saved": 526,
+        "date": "2024-12-18",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 1694,
+        "chars_kept_saved": 1692,
+        "chars_stripped_rebuilt": 408,
+        "chars_stripped_saved": 408,
+        "date": "2025-01-29",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 1909,
+        "chars_kept_saved": 1907,
+        "chars_stripped_rebuilt": 573,
+        "chars_stripped_saved": 573,
+        "date": "2025-03-19",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 15,
+        "n_sentences_kept_saved": 15
+      },
+      {
+        "chars_kept_rebuilt": 1745,
+        "chars_kept_saved": 1743,
+        "chars_stripped_rebuilt": 458,
+        "chars_stripped_saved": 458,
+        "date": "2025-05-07",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 1643,
+        "chars_kept_saved": 1641,
+        "chars_stripped_rebuilt": 405,
+        "chars_stripped_saved": 405,
+        "date": "2025-06-18",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 1639,
+        "chars_kept_saved": 1637,
+        "chars_stripped_rebuilt": 572,
+        "chars_stripped_saved": 572,
+        "date": "2025-07-30",
+        "n_pieces_stripped_rebuilt": 5,
+        "n_pieces_stripped_saved": 5,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 1698,
+        "chars_kept_saved": 1694,
+        "chars_stripped_rebuilt": 547,
+        "chars_stripped_saved": 547,
+        "date": "2025-09-17",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 1907,
+        "chars_kept_saved": 1905,
+        "chars_stripped_rebuilt": 642,
+        "chars_stripped_saved": 642,
+        "date": "2025-12-10",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 14,
+        "n_sentences_kept_saved": 14
+      },
+      {
+        "chars_kept_rebuilt": 1459,
+        "chars_kept_saved": 1455,
+        "chars_stripped_rebuilt": 534,
+        "chars_stripped_saved": 534,
+        "date": "2026-01-28",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 12,
+        "n_sentences_kept_saved": 12
+      },
+      {
+        "chars_kept_rebuilt": 1549,
+        "chars_kept_saved": 1545,
+        "chars_stripped_rebuilt": 528,
+        "chars_stripped_saved": 528,
+        "date": "2026-03-18",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 13,
+        "n_sentences_kept_saved": 13
+      },
+      {
+        "chars_kept_rebuilt": 1572,
+        "chars_kept_saved": 1568,
+        "chars_stripped_rebuilt": 686,
+        "chars_stripped_saved": 686,
+        "date": "2026-04-29",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 12,
+        "n_sentences_kept_saved": 12
+      },
+      {
+        "chars_kept_rebuilt": 734,
+        "chars_kept_saved": 734,
+        "chars_stripped_rebuilt": 211,
+        "chars_stripped_saved": 209,
+        "date": "2026-06-17",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 7,
+        "n_sentences_kept_saved": 7
+      },
+      {
+        "chars_kept_rebuilt": 737,
+        "chars_kept_saved": 737,
+        "chars_stripped_rebuilt": 416,
+        "chars_stripped_saved": 414,
+        "date": "2026-07-29",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 7,
+        "n_sentences_kept_saved": 7
+      },
+      {
+        "chars_kept_rebuilt": 738,
+        "chars_kept_saved": 738,
+        "chars_stripped_rebuilt": 216,
+        "chars_stripped_saved": 214,
+        "date": "2026-09-16",
+        "n_pieces_stripped_rebuilt": 3,
+        "n_pieces_stripped_saved": 3,
+        "n_sentences_kept_rebuilt": 9,
+        "n_sentences_kept_saved": 9
+      },
+      {
+        "chars_kept_rebuilt": 805,
+        "chars_kept_saved": 805,
+        "chars_stripped_rebuilt": 402,
+        "chars_stripped_saved": 400,
+        "date": "2026-10-28",
+        "n_pieces_stripped_rebuilt": 4,
+        "n_pieces_stripped_saved": 4,
+        "n_sentences_kept_rebuilt": 9,
+        "n_sentences_kept_saved": 9
+      }
+    ],
+    "summary": "Sentence and removal counts match the saved audit; character totals may differ and matching summaries do not prove byte-identical text."
+  },
+  "counts": {
+    "cleaning_pieces_dropped": 868,
+    "excluded_snapshot_rows": 13,
+    "history_rows": 247,
+    "selected": 214
+  },
+  "excluded_snapshot_rows": [
+    {
+      "date": "2001-01-03",
+      "meeting_type": "unscheduled",
+      "source_date": "2001-01-03",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2001-04-18",
+      "meeting_type": "unscheduled",
+      "source_date": "2001-04-18",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2001-09-17",
+      "meeting_type": "unscheduled",
+      "source_date": "2001-09-17",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2007-08-10",
+      "meeting_type": "unscheduled",
+      "source_date": "2007-08-10",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2007-08-17",
+      "meeting_type": "unscheduled",
+      "source_date": "2007-08-16",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2008-01-22",
+      "meeting_type": "unscheduled",
+      "source_date": "2008-01-21",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2008-03-11",
+      "meeting_type": "unscheduled",
+      "source_date": "2008-03-10",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2008-10-08",
+      "meeting_type": "unscheduled",
+      "source_date": "2008-10-07",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2010-05-09",
+      "meeting_type": "unscheduled",
+      "source_date": "2010-05-09",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2019-10-11",
+      "meeting_type": "unscheduled",
+      "source_date": "2019-10-04",
+      "surprise_status": "no_event_on_release_date"
+    },
+    {
+      "date": "2020-03-03",
+      "meeting_type": "unscheduled",
+      "source_date": "2020-03-03",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2020-03-15",
+      "meeting_type": "unscheduled",
+      "source_date": "2020-03-15",
+      "surprise_status": "matched"
+    },
+    {
+      "date": "2020-03-23",
+      "meeting_type": "unscheduled",
+      "source_date": "2020-03-23",
+      "surprise_status": "matched"
+    }
+  ],
+  "historical_sources": [
+    {
+      "date": "1994-02-04",
+      "sha256": "21ea1b79353b3e28afc3483433cc7a80a40046bd7c5e3ec8cd55027c5aa0d73d",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19940204statement.txt"
+    },
+    {
+      "date": "1994-03-22",
+      "sha256": "3fa3218c7c1569014d8c3194977db64c9164cdce184d95eb3a7c5933edb46251",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19940322statement.txt"
+    },
+    {
+      "date": "1994-04-18",
+      "sha256": "f88360f173269659e837e14877c1c0249635196f99f0fc3bedf5695933447383",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19940418statement.txt"
+    },
+    {
+      "date": "1994-05-17",
+      "sha256": "249d3f3ac0b74fa68bafe4d433787f60d56323d2823b6059fcd0dd191b1ce55a",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19940517statement.txt"
+    },
+    {
+      "date": "1994-08-16",
+      "sha256": "413c9d3e8063bf302d8bbf1dbc43402d6eb50e5c61ad433b91d84f5ba153acfe",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19940816statement.txt"
+    },
+    {
+      "date": "1994-11-15",
+      "sha256": "26030c644f8e0533d296dfc7ec89d9d1a7b5061df1955a8dd4d95154182e0559",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19941115statement.txt"
+    },
+    {
+      "date": "1995-02-01",
+      "sha256": "c1189a87a2e9a586108f601e2039615c7f86aa37a3a3a60a5a6d8011d5ab0897",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19950201statement.txt"
+    },
+    {
+      "date": "1995-07-06",
+      "sha256": "f1416b34fa3e7a8db7159279422d2836b53db9cebccfa97e7f849b4bd4a31e47",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19950706statement.txt"
+    },
+    {
+      "date": "1995-12-19",
+      "sha256": "ad911a4cce1dfa151938c9779be8a25e8697b5ebee612343b08d56b082797f13",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19951219statement.txt"
+    },
+    {
+      "date": "1996-01-31",
+      "sha256": "2928b35d3b5064a6570f77e71ead044aa8e4f7ef3e3e13b9aec5199888d90e07",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19960131statement.txt"
+    },
+    {
+      "date": "1997-03-25",
+      "sha256": "f7e71435e9115940c96ae14f7a6818ba03dc89a4f7a23582fc83e58eb3366076",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19970325statement.txt"
+    },
+    {
+      "date": "1998-09-29",
+      "sha256": "0ee70980825bababe1a06ff19d7088de9aa3219232c193a5218c002c087b90a3",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19980929statement.txt"
+    },
+    {
+      "date": "1998-10-15",
+      "sha256": "c81ee5bd1595b7c114677b2785ab6ef72fb23c8c4fd6d54b57ab114dad351131",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19981015statement.txt"
+    },
+    {
+      "date": "1998-11-17",
+      "sha256": "c27896713c114cdfe6a8504bd9c3715c2a016bbbe2fb68f225816028e98a4e56",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19981117statement.txt"
+    },
+    {
+      "date": "1999-05-18",
+      "sha256": "e9fd28182447b0b777fa05fee15bceb3aaee7871e30554d628b701f87e5ff7dc",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19990518statement.txt"
+    },
+    {
+      "date": "1999-06-30",
+      "sha256": "9fc286d5aa3935936d648cc2a8c21dec8d239c926b7f0ecde376304a6babf3a0",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19990630statement.txt"
+    },
+    {
+      "date": "1999-08-24",
+      "sha256": "c7a6f167c596a99bfc626f1979f6ecde76ad3b5bed150ad0ff1d04ef3ed67580",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19990824statement.txt"
+    },
+    {
+      "date": "1999-10-05",
+      "sha256": "f7c16a953637d7f40303f6f28795020befd7713a7804353899b513aa6bb180d0",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19991005statement.txt"
+    },
+    {
+      "date": "1999-11-16",
+      "sha256": "da09e8f0c3f2e3083237defe770f5a2c00cb791a3bf1cffb473613075fe6f75e",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19991116statement.txt"
+    },
+    {
+      "date": "1999-12-21",
+      "sha256": "543172d14fa9eaf9458fe3fc73c4d8a90e50f3aebc3525fa1110d009fe8fe1fb",
+      "url": "https://fraser.stlouisfed.org/files/text/historical/FOMC/meetingdocuments/19991221statement.txt"
+    }
+  ],
+  "limitations": [
+    "Phrase measures and surprise factors are the saved merged snapshot, not recomputed from upstream raw data.",
+    "Availability timestamps are missing where the saved snapshot contains no USMPD event time; do not use those rows as intraday point-in-time documents.",
+    "The exact original raw statement snapshot was not preserved; reconstructed text differs from saved character totals on dates listed in the cleaning audit and may differ on other dates."
+  ],
+  "local_input_sha256": {
+    "fomc_phrases/config.yaml": "5cd715ca1e2ac11ecd7922fe4f825d4c5cd36128fa658c2b322ae5dc065b3a29",
+    "fomc_phrases/data/external/fraser/download_log.csv": "105e17a0e7c88a275376b92c9ef563ad219b6c3525a7f8e35d095860d6048a6a",
+    "fomc_phrases/data/external/fraser/meetings_1994_1999.csv": "4585b9378b48c6e4bfe7ff7d57b316708a50dd3544c97dad1e877b708df4d8da",
+    "fomc_phrases/outputs/merged_fomc.csv": "98a9dee91fb8505bfe42b57e4af4cc5bafc62f8de01a7f6b30856dfe5894f87f",
+    "fomc_phrases/outputs/stripped_summary.csv": "c08783c167fbc9ab236ba1638bae48cf934bdf30a201c4bd89678457dad845f7",
+    "fomc_phrases/src/fomc_phrases/clean.py": "4cf581e3fa2521699975cabe9f35f6117ae8b7ebbf7383a9f5d4a8dc5af6218d",
+    "scripts/stage_fomc_inputs.py": "96bccdc29fb64c97f76233bf621b4f7bc6c3a6007fdc2259cdadf69e5234f60a",
+    "src/pit_rbi/ingest/fomc.py": "d9d9e74dd37da3a1f8f575e4a10ea95795d5cf1ce7102d7c6c42d9065072fe5e"
+  },
+  "output_sha256": {
+    "cleaning_drops.csv": "4ce1cd38166185b4b344bd87f0030789b4e630252f69bfd38325ada6789d1ba4",
+    "history.parquet": "59d67d560261bfe72f55976224a442b93efd72a50df5bb6e32ddc8d0fe4d06b2",
+    "phrases.csv": "24f09ea4992ac2ea40357f141a3ee79ea92d9747abbe73baac3f0627dd897d88",
+    "processed/documents.parquet": "57f53c02c781d2957dd1376a84e6d6e77539a3b8ebc69667eef9af27ebead568",
+    "surprises.csv": "62aa8bb115d5d8c464881054bb87f1a8ab2a9d0530b8af88a5ef9949de4549c4"
+  },
+  "statement_source": {
+    "revision": "6ee8af5dde6e87d5e17256b7cf89b016cc6c7e54",
+    "sha256": "86cd92d9cba06fd0625890a823325d8cefe35820b648291b8f4c2916d40014bf",
+    "url": "https://raw.githubusercontent.com/vtasca/fed-statement-scraping/6ee8af5dde6e87d5e17256b7cf89b016cc6c7e54/communications.csv"
+  }
+}

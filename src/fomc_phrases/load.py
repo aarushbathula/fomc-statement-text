@@ -76,6 +76,21 @@ def scheduled_from_minutes(minutes: pd.DataFrame, tol_days: int) -> tuple[set[da
     return scheduled, notes
 
 
+def apply_date_corrections(df: pd.DataFrame, corrections: dict[date, date]) -> pd.DataFrame:
+    """Move statements to the day they were made public, keeping `source_date`."""
+    missing = sorted(set(corrections) - set(df["date"]))
+    if missing:
+        raise ValueError(f"date_corrections name dates with no statement: {missing}")
+    df = df.copy()
+    df["source_date"] = df["date"]
+    moved = df["date"].isin(list(corrections))
+    df["date"] = [corrections.get(d, d) for d in df["date"]]
+    df.loc[moved, "release_date"] = df.loc[moved, "date"]
+    if df["date"].duplicated().any():
+        raise ValueError("date_corrections produce duplicate statement dates")
+    return df
+
+
 def load_statements(cfg: dict) -> tuple[pd.DataFrame, dict]:
     p = cfg["paths"]
     files = sorted(p["raw_text_dir"].glob("*.txt"))
@@ -130,13 +145,18 @@ def load_statements(cfg: dict) -> tuple[pd.DataFrame, dict]:
                           "source_file": str(f.relative_to(man.parent.parent)), "release_date": dt,
                           "meeting_type": overrides.get(dt, r.kind)})
     audit["extra_history"] = sorted(e["date"] for e in extra)
-    audit["scheduled_calendar"] = sorted(sched_calendar)
     if extra:
         df = pd.concat([df, pd.DataFrame(extra)], ignore_index=True)
+    corrections = {date.fromisoformat(a): date.fromisoformat(b)
+                   for a, b in (cfg["calendar"].get("date_corrections") or {}).items()}
+    df = apply_date_corrections(df, corrections)
+    audit["date_corrections"] = corrections
+    audit["scheduled_calendar"] = sorted({corrections.get(d, d) for d in sched_calendar})
+    audit["has_minutes_row"] = {corrections.get(d, d) for d in audit["has_minutes_row"]}
     outcome_start = date.fromisoformat(cfg["sequence"]["outcome_start"])
     df["history_only"] = df["date"] < outcome_start
     df = df.sort_values("date").reset_index(drop=True)
-    return df[["date", "meeting_type", "history_only", "raw_text", "release_date", "source_file"]], audit
+    return df[["date", "meeting_type", "history_only", "raw_text", "release_date", "source_file", "source_date"]], audit
 
 
 def coverage_report(df: pd.DataFrame, audit: dict, cfg: dict) -> str:
@@ -214,12 +234,13 @@ def coverage_report(df: pd.DataFrame, audit: dict, cfg: dict) -> str:
     for n in audit["minutes_notes"]:
         if n["issue"] == "date mismatch":
             L.append(f"- Source dates the meeting {n['source_date']}, but its minutes header says "
-                     f"{n['minutes_header_date']} (kept the source date)")
+                     f"{n['minutes_header_date']}"
+                     f"{'' if n['source_date'] in audit['date_corrections'] else ' (NOT corrected)'}")
         else:
             L.append(f"- Minutes released {n['release_date']}: {n['issue']} "
                      f"({ {k: v for k, v in n.items() if k not in ('release_date', 'issue')} })")
-    L += ["", "Dates are as the source gives them. For some unscheduled actions that is the day of "
-          "the call, not the public announcement (e.g. 2008-01-21 was announced on 2008-01-22).", ""]
+    L += ["", "Dates corrected to the day of public release (`calendar.date_corrections`; raw files untouched):"]
+    L += [f"- {a} -> {b}" for a, b in sorted(audit["date_corrections"].items())] + [""]
     return "\n".join(str(x) for x in L)
 
 

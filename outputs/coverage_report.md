@@ -51,12 +51,12 @@
 - 2001-04-18: conference call folded into another meeting's minutes
 - 2001-09-17: conference call folded into another meeting's minutes
 - 2007-08-10: conference call folded into another meeting's minutes
-- 2007-08-16: conference call folded into another meeting's minutes
-- 2008-01-21: conference call folded into another meeting's minutes
-- 2008-03-10: conference call folded into another meeting's minutes
-- 2008-10-07: conference call folded into another meeting's minutes
+- 2007-08-17: conference call folded into another meeting's minutes
+- 2008-01-22: conference call folded into another meeting's minutes
+- 2008-03-11: conference call folded into another meeting's minutes
+- 2008-10-08: conference call folded into another meeting's minutes
 - 2010-05-09: conference call folded into another meeting's minutes
-- 2019-10-04: conference call folded into another meeting's minutes
+- 2019-10-11: conference call folded into another meeting's minutes
 - 2020-03-03: conference call folded into another meeting's minutes
 - 2020-03-15: config override
 - 2020-03-23: no minutes of its own
@@ -82,11 +82,20 @@ Upcoming scheduled meetings listed in the source (not gaps): 2026-12-09, 2027-01
 - Identical texts (after whitespace normalisation): none
 - Statements 3 days apart or less: 2007-08-07 & 2007-08-10
 - .txt vs statements.csv: 0 txt-only, 0 csv-only, 0 with different text after whitespace normalisation
-- Release date differs from meeting date: 2019-10-04 released 2019-10-11
-- Source dates the meeting 2008-08-08, but its minutes header says 2008-08-05 (kept the source date)
-- Source dates the meeting 2009-03-17, but its minutes header says 2009-03-18 (kept the source date)
-- Source dates the meeting 2009-08-11, but its minutes header says 2009-08-12 (kept the source date)
-- Source dates the meeting 2009-09-22, but its minutes header says 2009-09-23 (kept the source date)
-- Source dates the meeting 2009-12-15, but its minutes header says 2009-12-16 (kept the source date)
+- Source dates the meeting 2008-08-08, but its minutes header says 2008-08-05
+- Source dates the meeting 2009-03-17, but its minutes header says 2009-03-18
+- Source dates the meeting 2009-08-11, but its minutes header says 2009-08-12
+- Source dates the meeting 2009-09-22, but its minutes header says 2009-09-23
+- Source dates the meeting 2009-12-15, but its minutes header says 2009-12-16
 
-Dates are as the source gives them. For some unscheduled actions that is the day of the call, not the public announcement (e.g. 2008-01-21 was announced on 2008-01-22).
+Dates corrected to the day of public release (`calendar.date_corrections`; raw files untouched):
+- 2007-08-16 -> 2007-08-17
+- 2008-01-21 -> 2008-01-22
+- 2008-03-10 -> 2008-03-11
+- 2008-08-08 -> 2008-08-05
+- 2008-10-07 -> 2008-10-08
+- 2009-03-17 -> 2009-03-18
+- 2009-08-11 -> 2009-08-12
+- 2009-09-22 -> 2009-09-23
+- 2009-12-15 -> 2009-12-16
+- 2019-10-04 -> 2019-10-11

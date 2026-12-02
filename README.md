@@ -7,7 +7,7 @@ downloads the 1994-1999 statements from FRASER once, it runs offline.
 
 ```bash
 make fetch      # once: download the 20 FRASER 1994-1999 statements (only networked step)
-make all        # load -> clean -> phrase history -> measures -> plots, then tests
+make all        # load -> clean -> phrase history -> measures -> plots -> merge, then tests
 make test       # tests only
 make distclean  # delete generated files (inside this directory only)
 ```
@@ -47,6 +47,7 @@ FRASER (St. Louis Fed). They are used as **history only**; see
 | 2. phrase history | `phrases.py`, `text.py` | `data/processed/tokens.parquet`, `data/processed/ngram_history.parquet` |
 | 3. measures | `measures.py` | `outputs/measures.csv`, `outputs/revived_phrases.csv` |
 | 4. plots | `plots.py` | `outputs/figures/*.svg` |
+| 5. merge | `merge.py` | `outputs/merged_fomc.csv`, `outputs/merge_report.md` |
 
 ### 0. Meeting type and coverage
 
@@ -68,12 +69,12 @@ Results (details in `outputs/coverage_report.md`):
   a statement mainly when it changed policy (and, from May 1999, its bias). 1999 has 6
   statements; the February and March 1999 meetings issued none.
 - No duplicate dates and no duplicate texts.
-- Dating quirks, kept as the source has them and listed in the report:
-  - 2008-08-08 is the 2008-08-05 meeting.
-  - Four 2009 meetings are dated on their first day rather than their second.
-  - Some unscheduled actions are dated on the day of the call rather than the
-    announcement (2008-01-21 was announced on 2008-01-22).
-  - 2019-10-04 was released on 2019-10-11.
+- Ten statements are re-dated to the day they became public (`calendar.date_corrections`).
+  The raw files are untouched and the original date is kept as `source_date`:
+  - 2008-08-08 is a source typo for the 2008-08-05 meeting.
+  - Four 2009 meetings were dated on their first day rather than their second.
+  - Five unscheduled actions were dated on the call rather than the announcement
+    (2007-08-16, 2008-01-21, 2008-03-10, 2008-10-07, and 2019-10-04, released 2019-10-11).
 
 ### 1. Cleaning
 
@@ -97,12 +98,12 @@ Results (details in `outputs/coverage_report.md`):
      sentence;
    - PDF link lists and fragments with no sentence-final punctuation.
 6. **Span rules** (`cleaning.span_rules`) remove the Desk directive that
-   2019-10-04 and 2020-03-23 quote in full. Its lead-in sentence ("…the following
+   2019-10-11 and 2020-03-23 quote in full. Its lead-in sentence ("…the following
    domestic policy directive:") is removed by a sentence rule.
 
 Each removed piece is written to `outputs/stripped_log.csv` as (date, stage, rule,
 text). `outputs/stripped_summary.csv` gives counts per statement. Result across all 247
-statements: 3,004 sentences kept, 865 pieces removed. "In a related action, the Board of Governors
+statements: 3,004 sentences kept, 868 pieces removed. "In a related action, the Board of Governors
 approved a … discount rate" is **kept**, because it is policy content.
 
 ### 2. Phrase history
@@ -135,7 +136,7 @@ approved a … discount rate" is **kept**, because it is policy content.
   against the scheduled history before it as a separate event, but its phrases never
   enter the history. So the scheduled meeting after it is compared with the previous
   *scheduled* statement, and a return to the usual template is not counted as revival.
-  Before this change, 30 Oct 2019 (after the 4 Oct repo announcement) scored 0.94
+  Before this change, 30 Oct 2019 (after the 11 Oct repo announcement) scored 0.94
   revived after 1–4 meetings; it now scores 0.96 reused from the previous meeting and 0
   revived. Other options: `exclude` (drop unscheduled statements) and `history` (the
   old behaviour).
@@ -223,6 +224,35 @@ the viewer's light or dark mode.
 2026-04-29). The `Warsh` entry in `chairs` was supplied by hand and starts 2026-05-16,
 the day after Powell's term ended; no 2026 meeting falls between those dates.
 
+### 4a. Policy-decision controls (`outputs/controls.csv`)
+
+Read from the cleaned statement text by `controls.py`:
+
+| column | definition |
+|---|---|
+| `target_lower`, `target_upper` | announced target (equal before the 2008-12-16 range) |
+| `rate_change_bps` | change in `target_upper` from the previous statement of either type; 2008-12-16 is -75 by this convention |
+| `guidance_regime` | first matching pattern in `controls.guidance_regimes` |
+| `guidance_change` | 1 if the regime differs from the last statement that had one |
+| `stance_change` | `none` / `tighter` / `looser` / `ambiguous` direction of that change |
+
+Rate changes are checked against the stated move and verb wherever the text gives them.
+Directions are hand-coded, with a note each, in `data/manual/guidance_transitions.csv`;
+the build fails unless that table lists exactly the changes the patterns find. The codes
+are one reader's judgment and the patterns were written with the whole sample in view.
+Balance-sheet decisions (QE, taper, runoff) are not controlled for.
+
+### 5. Merge with surprises (`outputs/merged_fomc.csv`)
+
+`make merge` left-joins `measures.csv` to the parent repo's point-in-time GSS factors
+(`../data/surprises/fomc_gss_pit.csv`, written by `pit-rbi fomc-gss`) on the day of public
+release, one row per statement. `in_sample` marks scheduled statements with a surprise
+(214 of 214). `outputs/merge_report.md` lists everything unmatched.
+
+The 2019-10-11 statement has no surprise: USMPD's event is timed 2019-10-04 11:00, a week
+before the release date in our source, so its window misses the release. USMPD's
+2020-03-19, 2020-03-31 and 2020-08-27 events have no statement text here.
+
 ## Tests
 
 - `tests/test_clean.py`: the sentence splitter (initials, abbreviations, quotes);
@@ -243,7 +273,7 @@ the day after Powell's term ended; no 2026 meeting falls between those dates.
 - Lemmatisation is heuristic. Check the `tokens` vs `lemmas` columns in
   `data/processed/tokens.parquet` and extend `lemma_keep` / `lemma_irregular` as
   needed.
-- Unscheduled statements (2007-08, 2008-03, 2010-05 swap lines, 2019-10-04) are
+- Unscheduled statements (2007-08, 2008-03, 2010-05 swap lines, 2019-10-11) are
   different documents and still score high on `share_new` and `tfidf_dissim_prev`.
   They no longer affect any other statement's scores. Filter on `meeting_type` before
   you pool them.

@@ -84,33 +84,33 @@ date,meeting_type,n_sentences_kept,n_pieces_stripped,chars_kept,chars_stripped,r
 2007-06-28,scheduled,8,1,867,259,voting_record=1
 2007-08-07,scheduled,9,1,1078,257,voting_record=1
 2007-08-10,unscheduled,4,0,524,0,
-2007-08-16,unscheduled,3,1,552,261,voting_record=1
+2007-08-17,unscheduled,3,1,552,261,voting_record=1
 2007-09-18,scheduled,8,2,1183,464,discount_rate_requests=1; voting_record=1
 2007-10-31,scheduled,9,3,1379,535,discount_rate_requests=1; voting_record=2
 2007-12-11,scheduled,9,3,1267,575,discount_rate_requests=1; voting_record=2
-2008-01-21,unscheduled,8,4,1041,568,discount_rate_requests=1; voting_record=3
+2008-01-22,unscheduled,8,4,1041,568,discount_rate_requests=1; voting_record=3
 2008-01-30,scheduled,8,3,1007,587,discount_rate_requests=1; voting_record=2
-2008-03-10,unscheduled,14,3,2218,400,link_list=1; non_sentence_fragment=1; trailing_headline=1
+2008-03-11,unscheduled,14,4,2195,423,actions_heading=1; link_list=1; non_sentence_fragment=1; trailing_headline=1
 2008-03-18,scheduled,12,3,1385,496,discount_rate_requests=1; voting_record=2
 2008-04-30,scheduled,11,3,1459,536,discount_rate_requests=1; voting_record=2
 2008-06-25,scheduled,9,2,1262,362,voting_record=2
-2008-08-08,scheduled,9,2,1206,381,voting_record=2
+2008-08-05,scheduled,9,2,1206,381,voting_record=2
 2008-09-16,scheduled,9,2,1127,303,voting_record=2
-2008-10-07,unscheduled,14,3,2054,724,discount_rate_requests=1; link_list=1; voting_record=1
+2008-10-08,unscheduled,14,4,2031,747,actions_heading=1; discount_rate_requests=1; link_list=1; voting_record=1
 2008-10-29,scheduled,9,2,1469,429,discount_rate_requests=1; voting_record=1
 2008-12-16,scheduled,15,2,2215,439,discount_rate_requests=1; voting_record=1
 2009-01-28,scheduled,15,2,2746,396,voting_record=2
-2009-03-17,scheduled,13,1,2448,257,voting_record=1
+2009-03-18,scheduled,13,1,2448,257,voting_record=1
 2009-04-29,scheduled,14,1,2490,257,voting_record=1
 2009-06-24,scheduled,13,1,2153,257,voting_record=1
-2009-08-11,scheduled,14,1,2418,257,voting_record=1
-2009-09-22,scheduled,13,1,2463,257,voting_record=1
+2009-08-12,scheduled,14,1,2418,257,voting_record=1
+2009-09-23,scheduled,13,1,2463,257,voting_record=1
 2009-11-04,scheduled,14,1,2753,257,voting_record=1
-2009-12-15,scheduled,17,1,3444,257,voting_record=1
+2009-12-16,scheduled,17,1,3444,257,voting_record=1
 2010-01-27,scheduled,16,2,3061,488,voting_record=2
 2010-03-16,scheduled,12,2,2352,578,voting_record=2
 2010-04-28,scheduled,11,2,2021,650,voting_record=2
-2010-05-09,unscheduled,9,2,1394,328,link_list=1; trailing_headline=1
+2010-05-09,unscheduled,9,3,1371,351,actions_heading=1; link_list=1; trailing_headline=1
 2010-06-23,scheduled,11,2,1743,650,voting_record=2
 2010-08-10,scheduled,10,7,1989,1012,desk_technical_note=1; dissent_rationale=2; link_list=2; voting_record=2
 2010-09-21,scheduled,12,4,2014,791,dissent_rationale=2; voting_record=2
@@ -186,7 +186,7 @@ date,meeting_type,n_sentences_kept,n_pieces_stripped,chars_kept,chars_stripped,r
 2019-06-19,scheduled,11,3,1969,417,implementation_note_link=1; voting_record=2
 2019-07-31,scheduled,12,3,2238,431,implementation_note_link=1; voting_record=2
 2019-09-18,scheduled,11,3,2055,511,implementation_note_link=1; voting_record=2
-2019-10-04,unscheduled,7,14,1784,2984,directive_preamble=1; implementation_directive=8; more_information=1; trailing_headline=4
+2019-10-11,unscheduled,7,14,1784,2984,directive_preamble=1; implementation_directive=8; more_information=1; trailing_headline=4
 2019-10-30,scheduled,11,3,1928,413,implementation_note_link=1; voting_record=2
 2019-12-11,scheduled,11,2,1845,289,implementation_note_link=1; voting_record=1
 2020-01-29,scheduled,11,2,1856,286,implementation_note_link=1; voting_record=1

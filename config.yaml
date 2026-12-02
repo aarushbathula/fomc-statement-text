@@ -13,6 +13,10 @@ paths:
   # Fetch the texts with `make fetch` (the only networked step).
   extra_history_manifests:
     - data/external/fraser/meetings_1994_1999.csv
+  # Point-in-time GSS factors from the parent repo (`pit-rbi fomc-gss`).
+  gss_csv: ../data/surprises/fomc_gss_pit.csv
+  # Hand-coded direction of each guidance change (see controls.py).
+  guidance_transitions: data/manual/guidance_transitions.csv
   processed_dir: data/processed
   output_dir: outputs
   figures_dir: outputs/figures
@@ -27,6 +31,20 @@ calendar:
   # Where the source dates a scheduled meeting on a different day than its
   # minutes header, accept a match within this many days (and report it).
   header_match_tolerance_days: 4
+  # source date -> day the statement was made public. Applied at load, after
+  # meeting types are assigned; the raw files are untouched and the original is
+  # kept as `source_date`.
+  date_corrections:
+    "2007-08-16": "2007-08-17"   # dated on the call; announced next morning
+    "2008-01-21": "2008-01-22"   # dated on the call; announced next morning
+    "2008-03-10": "2008-03-11"   # dated on the call; announced next morning
+    "2008-08-08": "2008-08-05"   # source typo; minutes header says Aug 5
+    "2008-10-07": "2008-10-08"   # dated on the call; announced next morning
+    "2009-03-17": "2009-03-18"   # first day of a two-day meeting
+    "2009-08-11": "2009-08-12"   # first day of a two-day meeting
+    "2009-09-22": "2009-09-23"   # first day of a two-day meeting
+    "2009-12-15": "2009-12-16"   # first day of a two-day meeting
+    "2019-10-04": "2019-10-11"   # dated on the call; source release date is Oct 11
   coverage_start: "1994-01-01"
 
 chairs:
@@ -89,6 +107,7 @@ cleaning:
   # is cut off and logged; the rest of the sentence is kept.
   prefix_rules:
     release_preamble: '^\s*The Federal Reserve released the following statement after today.s Federal Open Market Committee meeting:\s*'
+    actions_heading: '^\s*Federal Reserve Actions(?=The )'   # web heading glued to the next sentence
     actions_preamble: '^\s*The Federal Reserve (today )?announced (today )?the following (set of )?(monetary )?policy actions:\s*'
 
   # Stage 2b: contiguous spans of sentences (the Desk directive that two
@@ -180,3 +199,70 @@ tfidf:
   # full: one IDF on the whole sample (the usual in-sample variant).
   idf: expanding
   min_df: 1
+
+controls:
+  # Earliest statement used to seed the previous target level and guidance.
+  seed_from: "1999-06-30"
+  # First matching pattern wins, so narrower wording comes before broader.
+  guidance_regimes:
+    - {name: symmetric_1999, pattern: 'symmetric directive|directive that is (symmetric|symmetrical)'}
+    - {name: risks_inflation, pattern: 'weighted mainly toward conditions that may generate heightened inflation'}
+    - {name: risks_weakness, pattern: 'weighted mainly toward conditions that may generate economic weakness|risks to achieving its goals is weighted toward weakness|latter concern is likely to predominate'}
+    - {name: risks_balanced, pattern: 'risks are balanced with respect to'}
+    - {name: risks_not_characterised, pattern: 'does not believe it can usefully characterize'}
+    - {name: considerable_period, pattern: 'accommodation can be maintained for a considerable period'}
+    - {name: patient_2004, pattern: 'patient in removing its policy accommodation'}
+    - {name: measured_pace, pattern: 'at a pace that is likely to be measured'}
+    - {name: further_measured_firming, pattern: 'some further measured policy firming is likely'}
+    - {name: further_firming_may, pattern: 'some further policy firming may be needed'}
+    - {name: firming_may_yet, pattern: 'some further policy firming may yet be needed'}
+    - {name: extent_of_firming, pattern: 'extent and timing of any additional firming'}
+    - {name: future_adjustments_2007, pattern: 'Future policy adjustments will depend'}
+    - {name: downside_aug2007, pattern: 'downside risks to growth have increased appreciably'}
+    - {name: risks_balance_oct2007, pattern: 'upside risks to inflation roughly balance the downside'}
+    - {name: timely_2008, pattern: 'act in a timely manner as needed'}
+    - {name: inflation_concern_2008, pattern: 'upside risks to inflation and inflation expectations have increased|upside risks to inflation are also of significant concern'}
+    - {name: both_risks_2008, pattern: 'upside risks to inflation are both of significant concern'}
+    - {name: reduced_inflation_oct2008, pattern: 'reduced the upside risks to inflation'}
+    - {name: downside_oct2008, pattern: 'Nevertheless, downside risks to growth remain'}
+    - {name: assess_act_sep2007, pattern: 'effects of these and other developments on economic prospects and will act as needed'}
+    - {name: assess_act_dec2007, pattern: 'increased the uncertainty surrounding the outlook for economic growth and inflation.*act as needed'}
+    - {name: act_as_needed_2008, pattern: 'act as needed to promote sustainable economic growth and price stability'}
+    - {name: zlb_some_time, pattern: 'exceptionally low levels of the federal funds rate for some time'}
+    - {name: zlb_extended, pattern: 'exceptionally low levels (of|for) the federal funds rate for an extended period'}
+    - {name: zlb_mid2013, pattern: 'at least through mid-2013'}
+    - {name: zlb_late2014, pattern: 'at least through late 2014'}
+    - {name: zlb_mid2015, pattern: 'at least through mid-2015'}
+    - {name: well_past_threshold, pattern: 'well past the time that the unemployment rate'}
+    - {name: thresholds, pattern: 'at least as long as the unemployment rate remains above'}
+    - {name: patient_2014, pattern: 'patient in beginning to normalize'}
+    - {name: considerable_time_2014, pattern: 'target range for the federal funds rate for a considerable time (after|following)'}
+    - {name: unlikely_april2015, pattern: 'remains unlikely at the April FOMC meeting'}
+    - {name: next_meeting_2015, pattern: 'raise the target range at its next meeting'}
+    - {name: some_further_2015, pattern: 'when it has seen some further improvement in the labor market'}
+    - {name: reasonably_confident, pattern: 'when it has seen further improvement in the labor market'}
+    - {name: case_strengthened_2016, pattern: 'case for an increase in the federal funds rate has'}
+    - {name: only_gradual, pattern: 'will warrant only gradual increases'}
+    - {name: gradual, pattern: 'will warrant gradual increases'}
+    - {name: further_gradual_below, pattern: 'will warrant further gradual increases'}
+    - {name: some_further_gradual, pattern: 'some further gradual increases in the target range'}
+    - {name: further_gradual, pattern: 'further gradual increases in the target range'}
+    - {name: patient_2019, pattern: 'will be patient as it determines'}
+    - {name: act_to_sustain_2019, pattern: 'act as appropriate to sustain the expansion'}
+    - {name: assess_path_2019, pattern: 'assesses the appropriate path of the target range'}
+    - {name: weathered_2020, pattern: 'confident that the economy has weathered recent events'}
+    - {name: act_as_appropriate_2020, pattern: 'act as appropriate to support the economy'}
+    - {name: outcome_based_taper, pattern: 'inflation having exceeded 2 percent for some time, the Committee expects it will be appropriate to maintain'}
+    - {name: outcome_based, pattern: 'maintain this target range until labor market conditions have reached'}
+    - {name: soon_raise, pattern: 'soon be appropriate to raise the target range'}
+    - {name: additional_firming_may, pattern: 'some additional policy firming may be appropriate'}
+    - {name: ongoing_extent, pattern: 'determining the extent of future increases'}
+    - {name: ongoing_pace, pattern: 'determining the pace of future increases'}
+    - {name: ongoing, pattern: 'ongoing increases in the target range will be appropriate'}
+    - {name: any_firming, pattern: 'extent of any additional policy firming'}
+    - {name: extent_firming_2023, pattern: 'extent (to which|of) additional policy firming'}
+    - {name: no_cut_until_confident, pattern: 'does not expect it will be appropriate to reduce the target range'}
+    - {name: extent_timing_adjust, pattern: 'considering the extent and timing of additional adjustments'}
+    - {name: additional_adjust, pattern: 'considering additional adjustments'}
+    - {name: accumulate_info_2026, pattern: 'accumulation of more information will help the Committee determine'}
+    - {name: deliver_price_stability, pattern: 'The Committee will deliver price stability'}

@@ -1,0 +1,67 @@
+date,from,to,direction,note
+2000-02-02,symmetric_1999,risks_inflation,tighter,From a symmetric directive to risks weighted toward inflation
+2000-12-19,risks_inflation,risks_weakness,looser,Risks move from inflation to weakness
+2002-03-19,risks_weakness,risks_balanced,tighter,Weakness tilt dropped
+2002-08-13,risks_balanced,risks_weakness,looser,Back to a weakness tilt
+2002-11-06,risks_weakness,risks_balanced,tighter,Balanced after a 50 bp cut
+2003-03-18,risks_balanced,risks_not_characterised,ambiguous,Declines to state a balance
+2003-05-06,risks_not_characterised,risks_weakness,looser,Weighted toward weakness
+2003-08-12,risks_weakness,considerable_period,looser,Accommodation for a considerable period
+2004-01-28,considerable_period,patient_2004,tighter,Considerable period dropped for patient
+2004-05-04,patient_2004,measured_pace,tighter,Removal at a measured pace
+2005-12-13,measured_pace,further_measured_firming,looser,Measured pace narrowed to some further firming
+2006-01-31,further_measured_firming,further_firming_may,looser,Likely becomes may be needed
+2006-05-10,further_firming_may,firming_may_yet,looser,May yet; stresses data dependence
+2006-06-29,firming_may_yet,extent_of_firming,looser,Any additional firming depends on outlook
+2007-03-21,extent_of_firming,future_adjustments_2007,looser,Firming bias replaced by future adjustments
+2007-08-17,future_adjustments_2007,downside_aug2007,looser,Downside risks up appreciably
+2007-09-18,downside_aug2007,assess_act_sep2007,ambiguous,Two-sided act as needed after a 50 bp cut
+2007-10-31,assess_act_sep2007,risks_balance_oct2007,tighter,Risks roughly balance
+2007-12-11,risks_balance_oct2007,assess_act_dec2007,looser,Balance language dropped; uncertainty up
+2008-01-22,assess_act_dec2007,timely_2008,looser,Appreciable downside risks; timely action
+2008-04-30,timely_2008,act_as_needed_2008,tighter,Downside risk and timely dropped
+2008-06-25,act_as_needed_2008,inflation_concern_2008,tighter,Upside inflation risks have increased
+2008-09-16,inflation_concern_2008,both_risks_2008,looser,Growth and inflation risks on an equal footing
+2008-10-08,both_risks_2008,reduced_inflation_oct2008,looser,Upside inflation risks reduced
+2008-10-29,reduced_inflation_oct2008,downside_oct2008,looser,Downside risks to growth remain
+2008-12-16,downside_oct2008,zlb_some_time,looser,Exceptionally low for some time
+2009-03-18,zlb_some_time,zlb_extended,looser,Some time becomes extended period
+2011-08-09,zlb_extended,zlb_mid2013,looser,At least through mid-2013
+2012-01-25,zlb_mid2013,zlb_late2014,looser,At least through late 2014
+2012-09-13,zlb_late2014,zlb_mid2015,looser,At least through mid-2015
+2012-12-12,zlb_mid2015,thresholds,ambiguous,Form changes from date to thresholds
+2013-12-18,thresholds,well_past_threshold,looser,Well past 6-1/2 percent unemployment
+2014-03-19,well_past_threshold,considerable_time_2014,ambiguous,Threshold replaced by qualitative guidance
+2014-12-17,considerable_time_2014,patient_2014,ambiguous,Statement calls it consistent with prior guidance
+2015-03-18,patient_2014,unlikely_april2015,tighter,Patient dropped; June opened
+2015-04-29,unlikely_april2015,reasonably_confident,tighter,Unlikely at next meeting dropped
+2015-07-29,reasonably_confident,some_further_2015,tighter,Only some further improvement required
+2015-10-28,some_further_2015,next_meeting_2015,tighter,Refers to a raise at the next meeting
+2015-12-16,next_meeting_2015,only_gradual,ambiguous,Liftoff with only gradual increases
+2016-09-21,only_gradual,case_strengthened_2016,tighter,Case for an increase has strengthened
+2016-12-14,case_strengthened_2016,only_gradual,ambiguous,Case language retired after the hike
+2017-03-15,only_gradual,gradual,tighter,Only dropped
+2018-01-31,gradual,further_gradual_below,tighter,Further added
+2018-06-13,further_gradual_below,further_gradual,tighter,Below longer-run levels dropped
+2018-12-19,further_gradual,some_further_gradual,looser,Some added; judges replaces expects
+2019-01-30,some_further_gradual,patient_2019,looser,Hiking bias replaced by patience
+2019-06-19,patient_2019,act_to_sustain_2019,looser,Act as appropriate to sustain the expansion
+2019-10-30,act_to_sustain_2019,assess_path_2019,tighter,Act as appropriate dropped
+2020-03-03,assess_path_2019,act_as_appropriate_2020,looser,Act as appropriate to support the economy
+2020-03-15,act_as_appropriate_2020,weathered_2020,looser,Range held until economy has weathered events
+2020-09-16,weathered_2020,outcome_based,looser,Outcome-based guidance with inflation overshoot
+2021-12-15,outcome_based,outcome_based_taper,tighter,Inflation condition met; only employment remains
+2022-01-26,outcome_based_taper,soon_raise,tighter,Soon be appropriate to raise
+2022-03-16,soon_raise,ongoing,tighter,Ongoing increases
+2022-11-02,ongoing,ongoing_pace,looser,Pace to reflect cumulative tightening and lags
+2023-02-01,ongoing_pace,ongoing_extent,looser,Pace becomes extent
+2023-03-22,ongoing_extent,additional_firming_may,looser,Ongoing increases becomes some firming may
+2023-05-03,additional_firming_may,extent_firming_2023,looser,Some additional firming no longer anticipated
+2023-12-13,extent_firming_2023,any_firming,looser,Any added
+2024-01-31,any_firming,no_cut_until_confident,looser,"Firming bias dropped, though cuts await confidence"
+2024-09-18,no_cut_until_confident,additional_adjust,looser,Easing begins; additional adjustments
+2024-12-18,additional_adjust,extent_timing_adjust,tighter,Extent and timing added
+2025-09-17,extent_timing_adjust,additional_adjust,looser,Extent and timing dropped
+2025-12-10,additional_adjust,extent_timing_adjust,tighter,Extent and timing added
+2026-06-17,extent_timing_adjust,deliver_price_stability,tighter,Adjustment guidance dropped; price stability only
+2026-10-28,deliver_price_stability,accumulate_info_2026,looser,Waiting for more information

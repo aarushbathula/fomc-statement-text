@@ -1,15 +1,156 @@
-# pit-rbi
+# pit-llms-cb-comms
+
+Point-in-time text measures of central bank communication, tested against
+high-frequency monetary policy surprises. The code lives in the `pit_rbi` package
+(`src/pit_rbi/`) and the `fomc_phrases/` subproject.
+
+The one finished result is for the Federal Reserve. The RBI pipeline the package
+was built for has no real data in it yet (see [the package section](#the-pit_rbi-package)).
+
+## The FOMC question
+
+**Does the text of a scheduled FOMC statement help predict the market's reaction
+to it, out of sample, beyond what the rate decision already tells you?**
+
+The reaction is the Gürkaynak–Sack–Swanson (GSS) `path` surprise: the part of the
+announcement-window move in rates not explained by the change in the current
+target. Each text measure is compared against a ridge regression on decision
+controls alone, in an expanding window, on the same events.
+
+**Answer on this sample: no evidence that it does.** This is an exploratory null
+result, not a demonstration that statement text carries no information.
+
+### Headline: signed path surprise (primary outcome)
+
+166 out-of-sample scheduled meetings, 2006-01-31 to 2026-10-28, after a 48-meeting
+warm-up. R² is relative to the expanding historical-mean forecast. ΔR² is
+decision + text minus decision-only on the same events. Intervals are 95% circular
+moving-block bootstrap (5,000 resamples, block length 8 meetings) on the fixed
+paired prediction errors.
+
+| Design | Text measure | Decision-only R² | Decision + text R² | ΔR² | 95% interval |
+|---|---|---:|---:|---:|---:|
+| Original | TF-IDF | 0.111 | 0.127 | 0.016 | [−0.041, 0.084] |
+| Original | Revival | 0.111 | 0.089 | −0.022 | [−0.074, 0.019] |
+| Original | Novelty | 0.111 | 0.115 | 0.005 | [−0.027, 0.036] |
+| Mechanical sensitivity | TF-IDF | 0.068 | 0.042 | −0.026 | [−0.101, 0.046] |
+| Mechanical sensitivity | Revival | 0.068 | 0.016 | −0.052 | [−0.141, 0.020] |
+| Mechanical sensitivity | Novelty | 0.068 | 0.046 | −0.022 | [−0.077, 0.020] |
+
+All six intervals include zero.
+
+- **Original** uses the design fixed in `config_fomc.yaml` before any result was
+  seen: rate change plus a hand-coded stance-change category, and the saved phrase
+  measures.
+- **Mechanical sensitivity** drops the hand-coded controls (rate change only) and
+  rebuilds the phrase measures from current and earlier statement text only. It
+  changes controls and phrase construction together, so it does not isolate either.
+- **Revival** is the share of a statement's n-grams that come back after being
+  absent from at least one earlier scheduled statement (three dormancy bins,
+  each centred on its trailing mean); **novelty** is the new-phrase share plus TF-IDF dissimilarity to the
+  previous scheduled statement. Both come from `fomc_phrases/`.
+
+On the secondary outcome, absolute path, no measure has an interval above zero. In
+the original design revival (ΔR² −0.032, [−0.073, −0.001]) and novelty (−0.023,
+[−0.051, −0.003]) make forecasts slightly worse. TF-IDF's Clark–West p-value is
+below 0.05 on both outcomes in the original design, but that test uses an
+approximate iid standard error and is not the interval reported above.
+
+Full report: [`reports/fomc-baseline-replacement/fomc-baseline-report.md`](reports/fomc-baseline-replacement/fomc-baseline-report.md).
+Full-precision numbers: [`summary.csv`](reports/fomc-baseline-replacement/summary.csv);
+per-event forecasts: [`event_predictions.csv`](reports/fomc-baseline-replacement/event_predictions.csv).
+
+### Limits
+
+- **Replacement text.** The original raw and cleaned statement snapshots were not
+  kept. Text is rebuilt from a pinned public source; 56 dates differ in character
+  totals in the cleaning audit. The saved phrase measures, controls and surprises
+  are unchanged, so the saved phrase values need not exactly describe the rebuilt
+  text. This is not a byte-identical reproduction.
+- **No language model in this result.** It is the no-weights baseline (TF-IDF and
+  phrase measures). The ChronoBERT measure the package is built around has not
+  been run on the FOMC sample in any committed result.
+- **Not fully point-in-time.** Guidance codes and cleaning rules were written with
+  the whole sample in view. In the original design the phrase lemmatiser checks
+  words against the full-corpus vocabulary. Inner cross-validation refits the
+  scaler per fold but fits TF-IDF/SVD on the full outer training window.
+- **Timing.** USMPD timestamps are taken as statement release times; the release
+  minute is not independently verified.
+- **Small sample, several tests.** 166 events, two outcomes, three measures, two
+  designs. The intervals are conditional on the saved prediction sequence and the
+  block length.
+
+### Reproduce
+
+Python 3.12, from the repository root:
+
+```bash
+python -m pip install -r requirements-fomc-baseline.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_fomc_baseline.py
+```
+
+Runs on CPU and downloads no model weights. The first run needs network access to
+fetch the pinned public statement and FRASER text; downloads are checksum-verified,
+and an unavailable source or a mismatched checksum stops the run.
+`python scripts/stage_fomc_inputs.py` stages inputs alone.
+
+Outputs go to `reports/fomc-baseline-replacement/`: event-level predictions,
+summary, dropped events, `staging_manifest.json` (sources, versions, checksums,
+date-level discrepancies, exclusions) and `run_manifest.json` (runtime versions
+and checksums). Input provenance: [`scripts/FOMC_STAGING.md`](scripts/FOMC_STAGING.md).
+
+Sample: 227 post-2000 statements in the saved snapshot; 13 unscheduled statements
+excluded; 214 scheduled matched events; the first 48 are warm-up. Details in the
+report.
+
+Tests for this path:
+
+```bash
+PYTHONPATH=src:fomc_phrases/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_fomc_staging.py tests/test_fomc_baseline.py fomc_phrases/tests/test_pit_sensitivity.py
+```
+
+### Original FOMC harness command
+
+```bash
+pit-rbi fomc-ingest
+```
+
+```bash
+pit-rbi first-test --config config_fomc.yaml
+```
+
+`fomc-ingest` reads the `fomc_phrases/` subproject's outputs (scheduled statements,
+point-in-time GSS factors, decision controls, phrase measures) and writes the harness
+inputs under `data/fomc/`. `config_fomc.yaml` holds the design, fixed before any result
+was seen: `path` is the primary outcome, `abs_path` secondary, 48 training meetings
+before the first prediction. Two extra measures, `revival` and `novelty`, are the
+era-normalised phrase measures. Each gain comes with a block-bootstrap 95% interval
+(`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`).
+
+Known non-point-in-time pieces: the guidance codes and cleaning rules were written with
+the whole sample in view, and the phrase lemmatiser checks words against the full
+corpus vocabulary. The first two reach every row of the table, including decision-only.
+
+## Thesis
+
+This repository is the working base for a thesis. Scope, questions and timeline
+are not yet written down here.
+
+<!-- Add the thesis question, how it builds on the FOMC result above, and what
+     still has to run (e.g. the ChronoBERT measure, RBI data) once decided. -->
+
+## The pit_rbi package
 
 Point-in-time text measurement of RBI monetary policy communication, using
 chronologically consistent language models (ChronoBERT; He, Lv, Manela & Wu 2025).
 Text measures are built to be linked to high-frequency monetary policy surprises
 for India (OIS target/path shocks).
 
-This is a **skeleton**: interfaces, the lookahead guard, tests, and a smoke test on
-synthetic data. There is no real data in the repo and no result here means anything
-yet.
+For RBI this is still a **skeleton**: interfaces, the lookahead guard, tests, and a
+smoke test on synthetic data. There is no RBI data in the repo and no RBI result
+here means anything yet. The same harness runs the FOMC result above.
 
-## The lookahead invariant
+### The lookahead invariant
 
 > For an event at datetime `t`, nothing that shapes the output at `t` may depend on
 > information with `available_at >= t`.
@@ -28,7 +169,7 @@ bases, scalers, ridge penalties and coefficients. It is enforced in code:
 | Labels become available `label_lag_hours` after the event | `ingest/surprises.py` | Training on a surprise before its window closed |
 | Hypothesis property tests: rewrite all data dated ≥ t, outputs before t are bit-identical | `tests/` | Regressions in any of the above |
 
-### The one exception, and two things for you to check
+#### The one exception, and two things for you to check
 
 1. **The event's own inputs.** The statement released at `t` and the decision
    regressors (by default the `target` surprise) are dated `t`, not before it. They
@@ -49,7 +190,7 @@ bases, scalers, ridge penalties and coefficients. It is enforced in code:
    `events.input_tolerance_minutes`. Check this matches how your surprise
    timestamps and release times line up.
 
-## Setup
+### Setup
 
 ```bash
 make setup
@@ -72,7 +213,7 @@ PYTHON=python3.13` builds a clean environment there (and downloads torch etc.).
 
 `make lint` runs ruff through `uvx` (not a project dependency).
 
-## Commands
+### Commands
 
 Run from the repo root.
 
@@ -86,7 +227,7 @@ Run from the repo root.
 
 (`.venv/bin/pit-rbi`, or activate the venv first.)
 
-## Dropping in real data
+### Dropping in real data
 
 **RBI documents** go in `data/raw/`, named
 
@@ -134,49 +275,7 @@ first use (~600 MB each); embeddings are cached in
 `data/processed/embeddings/` keyed by `(doc_id, vintage, pooling, chunk config)`
 and never recomputed.
 
-## FOMC no-weights baseline
-
-For a fresh clone, use Python 3.12 and install the lightweight dependencies once:
-
-```bash
-python -m pip install -r requirements-fomc-baseline.txt
-```
-
-Then stage the real inputs and run both outcomes, the original specification and the separate sensitivity with one command:
-
-```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_fomc_baseline.py
-```
-
-This works on CPU machines and GPU machines without GPU-specific software: the computation runs on the CPU and does not download or use model weights. Network access is needed for the pinned public statement and FRASER text files on the first run. Downloads are checksum-verified; an unavailable source or mismatching checksum stops the run. `python scripts/stage_fomc_inputs.py` stages inputs alone. See [input provenance](scripts/FOMC_STAGING.md).
-
-The original raw and cleaned text snapshots were not retained. The command reconstructs text from a pinned public source and combines it with the repository's saved phrase, control and surprise snapshot. Character-count discrepancies in the cleaning audit mean this is **replacement-text data**, not a byte-identical reproduction. See the output `staging_manifest.json` for source URLs, versions, checksums, date-level discrepancies and exclusions, and `run_manifest.json` for runtime versions and checksums. Outputs are written to `reports/fomc-baseline-replacement/`: event-level predictions, summary, dropped events and provenance. The saved report explains the sample, paired block-bootstrap intervals and limitations.
-
-The reproduction design in `config_fomc.yaml` remains unchanged: signed `path` is primary; `abs_path` is secondary; the first prediction needs 48 previously labeled meetings. Decision-only, TF-IDF, novelty and revival use identical events. The original specification retains its hand-coded stance or guidance control and saved phrase measures. The separate sensitivity uses only the mechanical signed or absolute rate-change control and rebuilds phrase features using the current and earlier statement vocabulary. It still uses fixed cleaning and rate-parsing rules developed retrospectively, and USMPD timestamps are assumed to match statement release times rather than independently verified. Inner cross-validation refits the scaler but uses a text representation fit on the full outer training window.
-
-## Original FOMC command
-
-```bash
-pit-rbi fomc-ingest
-```
-
-```bash
-pit-rbi first-test --config config_fomc.yaml
-```
-
-`fomc-ingest` reads the `fomc_phrases/` subproject's outputs (scheduled statements,
-point-in-time GSS factors, decision controls, phrase measures) and writes the harness
-inputs under `data/fomc/`. `config_fomc.yaml` holds the design, fixed before any result
-was seen: `path` is the primary outcome, `abs_path` secondary, 48 training meetings
-before the first prediction. Two extra measures, `revival` and `novelty`, are the
-era-normalised phrase measures. Each gain comes with a block-bootstrap 95% interval
-(`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`).
-
-Known non-point-in-time pieces: the guidance codes and cleaning rules were written with
-the whole sample in view, and the phrase lemmatiser checks words against the full
-corpus vocabulary. The first two reach every row of the table, including decision-only.
-
-## What the first test reports
+### What the first test reports
 
 For each text measure, out-of-sample R² (vs the expanding historical mean) of the
 path surprise on (a) decision regressors only and (b) decision + text, and the gain.
@@ -192,7 +291,7 @@ path surprise on (a) decision regressors only and (b) decision + text, and the g
 regression is ridge with the penalty chosen per window; change it in
 `analysis/first_test.py` (`RegressionSpec.make_model`).
 
-## Things found while building this
+### Things found while building this
 
 - **Checkpoint names** match the expected pattern: 26 yearly repos,
   `manelalab/chrono-bert-v1-19991231` … `-20241231`. `chrono-gpt-*` repos in the
@@ -213,7 +312,7 @@ regression is ridge with the penalty chosen per window; change it in
   `answerdotai/ModernBERT-base` on the synthetic data: it runs end to end and its
   row is labelled `unconstrained[CONTAMINATED]`, `point_in_time=False`.
 
-## Leakage probes: method and what the 26-vintage run showed
+### Leakage probes: method and what the 26-vintage run showed
 
 `pit-rbi probes --all` scores every probe in `probes.yaml` (fields: `id`,
 `template` with one `{}`, `candidates`, `answer`, `fact_date`) against every
@@ -267,7 +366,7 @@ this test has too little power to confirm it. Before relying on it: several
 paraphrased templates per fact averaged together, more and better-matched
 candidates, and controls that a 1999 model demonstrably knows.
 
-## Layout
+### Layout
 
 ```
 config.yaml  probes.yaml  Makefile  pyproject.toml

@@ -96,8 +96,7 @@ precision), [`event_predictions.csv`](reports/fomc-baseline-replacement/event_pr
   original design, the stance and guidance controls are hand-coded *from the
   statements*, so ΔR² there measures text beyond that coding. Dropping the codes
   lowers decision-only R² from 0.111 to 0.068 (signed) and 0.140 to 0.080
-  (absolute). That gap was not tested, and the codes were written with the full
-  sample in view.
+  (absolute). The codes were written with the full sample in view.
 - **Other targets, horizons or model classes.** Only the GSS path factor was
   tested, at the announcement window, with linear ridge.
 
@@ -137,14 +136,6 @@ Tests:
 ```bash
 PYTHONPATH=src:fomc_phrases/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_fomc_staging.py tests/test_fomc_baseline.py fomc_phrases/tests/test_pit_sensitivity.py
 ```
-
-## Thesis
-
-This repository is the working base for a thesis. Scope, questions and timeline
-are not yet written down here.
-
-<!-- Add the thesis question, how it builds on the FOMC result above, and what
-     still has to run (e.g. the ChronoBERT measure, RBI data) once decided. -->
 
 ## Repository
 

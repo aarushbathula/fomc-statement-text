@@ -232,6 +232,11 @@ make setup PYTHON=python3.12
 make test
 ```
 
+Two tests in `fomc_phrases/tests/` (`test_controls.py::test_every_pattern_is_used_and_known_decisions_hold`,
+`test_merge.py::test_real_statements_are_dated_on_release`) need the original local
+statement files, which were not retained. They fail on a clean checkout and are not
+part of `make test`.
+
 FOMC-specific tests only, with the light requirements:
 
 ```bash

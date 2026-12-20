@@ -63,12 +63,8 @@ make test
 make smoke
 ```
 
-`make setup` creates `.venv` on the system Python 3.9 with access to the packages
-already installed there (torch, transformers, pandas, scikit-learn) and installs
-only what was missing (pyarrow, gensim, pydantic, typer, pytest, hypothesis).
-**The spec target is Python 3.11+**; 3.9 is used so nothing already on this machine
-is downloaded again. The code runs unchanged on 3.11+: `make setup
-PYTHON=python3.13` builds a clean environment there (and downloads torch etc.).
+`make setup` creates `.venv` with uv on Python 3.12 and installs the project and its
+dev tools. Requires Python 3.11+; override with `make setup PYTHON=3.13`.
 
 `make lint` runs ruff through `uvx` (not a project dependency).
 

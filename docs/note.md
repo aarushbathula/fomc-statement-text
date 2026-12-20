@@ -79,6 +79,5 @@ Reserve Bank of St. Louis (non-commercial use with attribution; only URLs, hashe
 fragments are committed). Surprises: USMPD, Federal Reserve Bank of San Francisco
 (Acosta, Ajello, Bauer, Loria & Miranda-Agrippino 2025, FRBSF WP 2025-30); only derived
 factors are committed, credited, for non-commercial use. Code and documents were
-written with AI coding assistants
-throughout. No language model is used in the measurement or
+written with AI coding assistants. No language model is used in the measurement or
 the forecasts.

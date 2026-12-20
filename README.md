@@ -267,10 +267,11 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 ## AI use
 
 Code, configuration and documents in this repository were written with AI coding
-assistants: AI coding assistants (
-and the agent Qualia (commits authored by
-`Qualia <noreply@quadrillion.io>`, which produced the baseline runner and the first
-results). The research question, design choices and the final text are the author's
+assistants throughout, so any commit may
+be partly AI-written, whoever it names. Qualia (commits authored by
+`Qualia <noreply@quadrillion.io>`) produced the baseline runner and the first results.
+The stance codes were drafted by the author and an LLM in two passes (see Controls).
+The research question, design choices and the final text are the author's
 responsibility. No language model is used in the measurement or the forecasts.
 
 ## Repository

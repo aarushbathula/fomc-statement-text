@@ -237,9 +237,9 @@ Read from the cleaned statement text by `controls.py`:
 | `stance_change` | `none` / `tighter` / `looser` / `ambiguous` direction of that change |
 
 Rate changes are checked against the stated move and verb wherever the text gives them.
-Directions are hand-coded, with a note each, in `data/manual/guidance_transitions.csv`;
+Directions are coded with a note each (drafted by the author and an LLM in two passes), in `data/manual/guidance_transitions.csv`;
 the build fails unless that table lists exactly the changes the patterns find. The codes
-are one reader's judgment and the patterns were written with the whole sample in view.
+are a judgment call and the patterns were written with the whole sample in view.
 Balance-sheet decisions (QE, taper, runoff) are not controlled for.
 
 ### 5. Merge with surprises (`outputs/merged_fomc.csv`)

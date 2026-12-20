@@ -1,55 +1,227 @@
-# pit-rbi
+# fomc-statement-text
 
-Point-in-time text measurement of RBI monetary policy communication, using
-chronologically consistent language models (ChronoBERT; He, Lv, Manela & Wu 2025).
-Text measures are built to be linked to high-frequency monetary policy surprises
-for India (OIS target/path shocks).
+**Result.** At 166 scheduled FOMC meetings (2006–2026), adding a representation of the
+statement text to a ridge forecast built on the policy decision did not lower
+out-of-sample error for the GSS path surprise. None of the six primary intervals lies
+above zero, and the primary design rules out, at 95%, an R² gain above 8.4 points for
+TF-IDF, 3.6 for phrase novelty and 1.9 for phrase revival. **Scope:** the text
+measures tested are TF-IDF, phrase revival and phrase novelty. **No language model
+(ChronoBERT or other) is in this result**, although the harness (`pit_rbi`) is built
+around point-in-time language models. The surprise is the
+Gürkaynak–Sack–Swanson path factor built from **fed funds and Eurodollar/SOFR futures**
+in the San Francisco Fed's USMPD, not from OIS.
 
-This is a **skeleton**: interfaces, the lookahead guard, tests, and a smoke test on
-synthetic data. There is no real data in the repo and no result here means anything
-yet.
+One-page note: [docs/note.md](docs/note.md). Harness manual: [docs/pit_rbi.md](docs/pit_rbi.md).
 
-## The lookahead invariant
+## Question
 
-> For an event at datetime `t`, nothing that shapes the output at `t` may depend on
-> information with `available_at >= t`.
+At scheduled FOMC meetings, does adding the statement text to a ridge forecast built
+on the policy decision reduce out-of-sample squared error for the GSS path surprise?
 
-That covers the model checkpoint, labels, vocabularies, idf weights, topics, PCA
-bases, scalers, ridge penalties and coefficients. It is enforced in code:
+Estimand, on the same events and against the same benchmark:
 
-| Mechanism | Where | What it stops |
+ΔR² = (SSE<sub>decision</sub> − SSE<sub>decision+text</sub>) / SSE<sub>mean</sub>
+
+where SSE<sub>mean</sub> is the squared error of the expanding historical mean.
+ΔR² > 0 means the text lowers forecast error. "Points" below means ΔR² × 100.
+
+## Design
+
+| Item | Setting |
+|---|---|
+| Events | 214 scheduled FOMC meetings with a matched surprise, 2000-02-02 to 2026-10-28; the first 48 are training only. **166 forecast events, 2006-01-31 to 2026-10-28**, identical for every model |
+| Primary target | signed GSS `path` surprise |
+| Secondary target | `abs_path` |
+| Estimator | `StandardScaler` → ridge, α ∈ {0.01, 0.1, 1, 10, 100}, 3-fold time-series CV inside each training window |
+| Window | expanding; event *t* trains only on events whose label was available (event + 24 h) before *t* |
+| Controls (primary) | signed: rate change (bp) + stance change (none / tighter / looser / ambiguous). Absolute: \|rate change\| + guidance-change indicator. How these were made: [Controls](#controls-how-the-codes-were-made) |
+| TF-IDF | ≤ 5,000 terms, min_df 2, 8 SVD components, refit each window |
+| Revival | shares of n-grams returning after 1–4, 5–12, 13+ statements of absence, each minus its trailing mean |
+| Novelty | new n-gram share and TF-IDF dissimilarity to the previous scheduled statement, each minus its trailing mean |
+| Interval | 95%, circular moving-block bootstrap of the paired forecast errors, 5,000 draws, block 8, seed 0; models not refit |
+
+### Surprise series
+
+`path` is the Gürkaynak, Sack & Swanson (2005) path factor computed from the five
+futures surprises in the San Francisco Fed's U.S. Monetary Policy Event-Study
+Database (USMPD; Acosta, Ajello, Bauer, Loria & Miranda-Agrippino 2025, FRBSF WP
+2025-30), `Statements` sheet: MP1 and MP2 (fed funds futures, current and next
+meeting) and ED2–ED4 (second to fourth quarterly Eurodollar futures, SOFR futures in
+later years per USMPD). It is not OIS-based. The rotation is
+re-estimated **point in time**: each event's factor uses loadings fitted only on
+earlier events ([`src/pit_rbi/ingest/gss.py`](src/pit_rbi/ingest/gss.py)), so it
+differs from the published full-sample factor. The 2000–2026 values used here are
+the `target`/`path` columns of
+[`fomc_phrases/outputs/merged_fomc.csv`](fomc_phrases/outputs/merged_fomc.csv). The
+USMPD workbook they were computed from was not retained, so they cannot be rebuilt
+from this repository alone.
+
+### Was the design fixed before the results?
+
+What git shows:
+
+| Event | Commit | Date (UTC) |
 |---|---|---|
-| Every record has `available_at`, separate from `period` | `schemas.py` | Using minutes as of the meeting date (they are released ~14 days later) |
-| Records are private to `Store`; the read path is `store.asof(t)` | `asof.py` | Reading the full sample by accident |
-| `AsOf(t)` filters to `available_at < t`, raises `LookaheadError` on direct access to anything later | `asof.py` | Future documents, labels |
-| Fitted objects are wrapped in `Fitted`; `fitted.at(t_use)` raises if `t_use < fit_asof` | `asof.py` | A vocabulary/model fit in 2020 applied to a 2018 event |
-| `select_vintage(t)`: cutoff **strictly before** the UTC date of `t` | `vintages.py` | A checkpoint that may contain same-day text |
-| Hyperparameters chosen by time-series CV inside each window | `models/expanding.py` | Full-sample tuning |
-| Labels become available `label_lag_hours` after the event | `ingest/surprises.py` | Training on a surprise before its window closed |
-| Hypothesis property tests: rewrite all data dated ≥ t, outputs before t are bit-identical | `tests/` | Regressions in any of the above |
+| `config_fomc.yaml` first committed | `c4018af4732adf5b1b2b91272a165dd52bfc198d` | 2026-12-02 02:06:57 |
+| First commit with results (`reports/`, `summary.csv`, `event_predictions.csv`) | `29be4537e0a9df9dd61d8ab103954a5e6cb8c5ba` | 2026-12-02 02:20:39 |
 
-### The one exception, and two things for you to check
+- `c4018af` is an ancestor of `29be453`. No later commit changes `config_fomc.yaml`.
+  SHA-256 of the file: `f2a6a94294b66c9f041e741b2a63371d3e376fab145074a10e80ba8f4b85d262`.
+- GitHub's server-side record: the repository was created at 02:07:11 and `main`
+  (with the config) was pushed at 02:07:17. Results first reached GitHub in pull
+  request 1, opened at 09:31:22.
 
-1. **The event's own inputs.** The statement released at `t` and the decision
-   regressors (by default the `target` surprise) are dated `t`, not before it. They
-   are what is being measured, so `Store.event_inputs(event)` hands them to a
-   pipeline whose every parameter was fit before `t`. They are never used for
-   fitting at `t`, and the `Example` type has no label field. The path surprise at
-   `t` is only read after the run, by `Store.realised_for_evaluation()`, for scoring.
-2. **"The rate decision" = actual policy-rate change + stance change** by default
-   (`first_test.decision_columns: [rate_change_bps]`, `decision_categoricals:
-   stance_change`), read from the surprise CSV. The `target` surprise is not used:
-   the path factor is orthogonal to it by construction, so it would be an empty
-   control. A warning is logged when any decision column has |corr| < 0.05 with
-   the dependent variable on a training window (or is constant there); the
-   per-window flags are in the `params` column of the predictions file. Rare
-   stance changes will trip this in early windows; that is expected.
-3. **Which documents belong to an event:** type in `events.input_doc_types`, same
-   IST meeting date, and public no later than event time +
-   `events.input_tolerance_minutes`. Check this matches how your surprise
-   timestamps and release times line up.
+What git does not show: that no result was seen before 02:06:57. Commit dates are set
+on the author's machine. The config commit and the controls commit have the same
+timestamp to the second, which fits a batch of local work committed together. The
+harness had existed since 16 November, and an earlier local run on now-lost text
+snapshots is referred to under Limits. So the defensible claim is narrower: **the
+config was committed before any result was committed and has not changed since.**
 
-## Setup
+## Results
+
+### Primary design (as committed in `config_fomc.yaml`)
+
+| Target | Text | R² decision | R² decision+text | ΔR² | 95% CI |
+|---|---|---:|---:|---:|---:|
+| path (primary) | TF-IDF | 0.111 | 0.127 | +0.016 | [−0.041, 0.084] |
+| path (primary) | Revival | 0.111 | 0.089 | −0.022 | [−0.074, 0.019] |
+| path (primary) | Novelty | 0.111 | 0.115 | +0.005 | [−0.027, 0.036] |
+| abs_path | TF-IDF | 0.140 | 0.155 | +0.015 | [−0.046, 0.089] |
+| abs_path | Revival | 0.140 | 0.108 | **−0.032** | **[−0.073, −0.001]** |
+| abs_path | Novelty | 0.140 | 0.117 | **−0.023** | **[−0.051, −0.003]** |
+
+### Post hoc: added after the primary results were seen
+
+Each design changes exactly one thing relative to the primary design.
+
+- **(a) Controls only:** rate change only (signed or absolute); text features as in the
+  primary design.
+- **(b) Text construction only:** primary controls; revival and novelty rebuilt from
+  each statement and earlier statements only. TF-IDF is built the same way in both, so
+  its rows equal the primary rows by construction and are omitted.
+
+| Design | Target | Text | R² decision | R² decision+text | ΔR² | 95% CI |
+|---|---|---|---:|---:|---:|---:|
+| (a) controls only | path | TF-IDF | 0.068 | 0.042 | −0.026 | [−0.101, 0.046] |
+| (a) controls only | path | Revival | 0.068 | 0.014 | −0.054 | [−0.138, 0.014] |
+| (a) controls only | path | Novelty | 0.068 | 0.046 | −0.022 | [−0.080, 0.022] |
+| (a) controls only | abs_path | TF-IDF | 0.080 | 0.096 | +0.016 | [−0.044, 0.090] |
+| (a) controls only | abs_path | Revival | 0.080 | 0.060 | −0.020 | [−0.076, 0.023] |
+| (a) controls only | abs_path | Novelty | 0.080 | 0.076 | −0.004 | [−0.036, 0.026] |
+| (b) text point-in-time | path | Revival | 0.111 | 0.097 | −0.014 | [−0.067, 0.031] |
+| (b) text point-in-time | path | Novelty | 0.111 | 0.116 | +0.005 | [−0.025, 0.036] |
+| (b) text point-in-time | abs_path | Revival | 0.140 | 0.100 | **−0.040** | **[−0.085, −0.007]** |
+| (b) text point-in-time | abs_path | Novelty | 0.140 | 0.118 | **−0.022** | **[−0.050, −0.002]** |
+
+An earlier version of this repository reported one sensitivity that changed both
+things at once (commit `a78da72`). It is replaced by (a) and (b). Its numbers equal
+(a) for TF-IDF and are within 0.002 of (a) for the phrase point estimates, so
+nearly all of the difference between it and the primary design came from dropping
+the controls, not from the point-in-time rebuild.
+
+Sources: [`summary.csv`](reports/fomc-baseline-replacement/summary.csv) (full
+precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-replacement/event_predictions.csv)
+(per event), [report](reports/fomc-baseline-replacement/fomc-baseline-report.md).
+
+## What this shows
+
+- **No interval lies above zero**, in any design or target. No cell shows text
+  lowering forecast error.
+- **The primary design bounds the gain.** At 95%, ΔR² above 0.084 (TF-IDF), 0.036
+  (novelty) or 0.019 (revival) is excluded for the signed path surprise. Against a
+  decision-only R² of 0.111, the TF-IDF bound is not small: it does not exclude a gain
+  of three-quarters of what the decision explains.
+- **Two phrase measures make the absolute-path forecast worse.** In the primary
+  design, revival (−3.2 points) and novelty (−2.3 points) have 95% intervals entirely
+  below zero. The same holds when the phrase measures are rebuilt point in time (b).
+  It does not hold without the hand-coded controls (a). These intervals end close
+  to zero (−0.001, −0.003), and with a Bonferroni adjustment over the six primary
+  cells (99.2% intervals: [−0.093, 0.008] and [−0.063, 0.002]) they include zero.
+- **Multiplicity.** 3 text measures × 2 targets × 3 designs = 18 cells (16 distinct;
+  TF-IDF repeats in (b)). No interval is adjusted for multiple comparisons except
+  where stated above.
+
+## What it does not show
+
+- **That the text carries no information.** Gains below the bounds above are not
+  excluded. The TF-IDF interval spans −4 to +8 points.
+- **Anything about language models.** None was used.
+- **Text value beyond what the stance codes capture, in a clean point-in-time sense.**
+  See the next section.
+- **Other targets, horizons or model classes.** Only the GSS path factor, at the
+  USMPD announcement window, with linear ridge.
+
+## Controls: how the codes were made
+
+Built by [`fomc_phrases/src/fomc_phrases/controls.py`](fomc_phrases/src/fomc_phrases/controls.py),
+added in commit `6baa394` (dated 2026-12-02 02:06:57, same second as the config).
+
+| Control | How it is made | Information used |
+|---|---|---|
+| `rate_change_bps` | regex on the statement's announced target, differenced from the previous statement and checked against the stated move | that statement and earlier statements |
+| `guidance_regime` → `guidance_change` | the statement is matched to one of 61 hand-written regex patterns, which define guidance "regimes"; `guidance_change` = 1 when the regime differs from the previous statement's | that statement and earlier ones; **but the patterns were written with all statements through 2026 in view** |
+| `stance_change` | for each of the 66 regime changes, a hand-assigned direction (tighter / looser / ambiguous) with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | the notes cite only the wording of that statement against the previous one and the same-day rate decision |
+
+What this means for the primary design:
+
+1. **Hindsight in the regime boundaries is certain.** The pattern set, and so the
+   dates when `guidance_change` = 1, was chosen knowing every later statement.
+2. **Exposure to outcomes cannot be ruled out from the repository.** The commit that
+   adds the codes also adds `merged_fomc.csv`, which joins the codes to the surprise
+   series. Git cannot show that the directions were assigned before the surprises were
+   in view.
+3. **The codes were drafted by both the author and an LLM, in two passes.** The
+   commit that adds them carries no AI co-author trailer, so the repository alone
+   does not show this; it is the author's account. Whether the surprises were in
+   view during either pass was not recorded.
+
+So the primary design is **not certified free of lookahead in its controls**. The
+controls are also built from the same statement text whose added value is being
+measured, so the primary ΔR² is text value beyond this coding. Design (a) removes the
+codes entirely. It lowers decision-only R² from 0.111 to 0.068 (signed) and from
+0.140 to 0.080 (absolute), and it does not change the headline: no interval above
+zero.
+
+## Limits
+
+1. **Replacement text.** The original statement snapshots were lost. Text is
+   rebuilt from a pinned public source, and 56 dates differ in character count from
+   the original cleaning audit. The saved phrase measures, controls and surprises were
+   not rebuilt, so in the primary design they may not exactly describe the text that
+   TF-IDF sees.
+2. **Not fully point in time.** Cleaning rules and guidance patterns are
+   retrospective. The primary-design lemmatiser uses the full-corpus vocabulary
+   (removed in (b)). TF-IDF/SVD is fit on the full outer window before the inner CV
+   split.
+3. **Timing.** USMPD timestamps are assumed to be statement release times. This was
+   not verified.
+4. **Bootstrap scope.** Intervals are conditional on the fitted forecasts and a block
+   length of 8. The Clark–West p-values in `summary.csv` use an iid standard error
+   and are not the reported inference.
+
+## Reproduce
+
+Python 3.12, from a clean checkout, CPU only, no model weights. Needs network access
+to `raw.githubusercontent.com` and `fraser.stlouisfed.org` on the first run.
+
+```bash
+python -m pip install -r requirements-fomc-baseline.txt
+```
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_fomc_baseline.py
+```
+
+Runtime about 2.5 minutes on one CPU thread. The first run downloads the pinned
+statement and FRASER text and verifies checksums. Outputs go to
+`reports/fomc-baseline-replacement/`, including `staging_manifest.json` (sources,
+hashes, exclusions) and `run_manifest.json` (package versions, hashes). Re-running
+from a clean checkout reproduces every reported digit. Full-precision values can
+differ in the last bits (≤ 2e-15) across Python patch versions. Provenance:
+[`scripts/FOMC_STAGING.md`](scripts/FOMC_STAGING.md).
+
+Tests (full suite, needs `make setup`, which installs torch):
 
 ```bash
 make setup
@@ -59,237 +231,52 @@ make setup
 make test
 ```
 
-```bash
-make smoke
-```
+Two tests in `fomc_phrases/tests/` (`test_controls.py::test_every_pattern_is_used_and_known_decisions_hold`,
+`test_merge.py::test_real_statements_are_dated_on_release`) need the original local
+statement files, which were not retained. They fail on a clean checkout and are not
+part of `make test`.
 
 `make setup` creates `.venv` with uv on Python 3.12 and installs the project and its
 dev tools. Requires Python 3.11+; override with `make setup PYTHON=3.13`.
 
-`make lint` runs ruff through `uvx` (not a project dependency).
-
-## Commands
-
-Run from the repo root.
-
-| Command | What it does |
-|---|---|
-| `pit-rbi refresh-vintages` | Query the Hub for `manelalab` ChronoBERT checkpoints, cache to `data/interim/vintage_registry.json` |
-| `pit-rbi ingest` | `data/raw/*` → `data/processed/documents.parquet` |
-| `pit-rbi first-test` | Expanding-window test; writes `data/processed/first_test.csv` |
-| `pit-rbi probes [--vintage REPO ...] [--all] [--mode l2r\|single]` | Contrastive leakage probes; default is the 1999 checkpoint only |
-| `pit-rbi smoke [--with-unconstrained]` | End-to-end on synthetic data with the 1999 checkpoint |
-
-(`.venv/bin/pit-rbi`, or activate the venv first.)
-
-## Dropping in real data
-
-**RBI documents** go in `data/raw/`, named
-
-```
-YYYY-MM-DD_<doc_type>[_anything].<txt|html|pdf>
-```
-
-with the meeting/announcement date in IST and `doc_type` one of `statement`,
-`minutes`, `governor_statement`, `other`. `available_at` defaults to the date plus
-`ingest.release_defaults` in `config.yaml` (statement 10:00 IST same day; minutes
-+14 days 17:00 IST). **These defaults are placeholders**: RBI announcement times
-changed over the years. Set exact release times per file in
-`data/raw/manifest.csv`:
-
-```
-filename,available_at
-2019-02-07_statement.pdf,2019-02-07T11:45:00+05:30
-```
-
-(times without an offset are read as IST). If unsure, err late: a too-late
-`available_at` loses data, a too-early one is lookahead. No scraping is implemented;
-`ingest/rbi.py` has unverified URL patterns as comments only. Text extraction is
-basic (no removal of page chrome or tables).
-
-**Surprises** go in `data/surprises/surprises.csv`:
-
-```
-event_datetime,target,path,rate_change_bps,stance_change
-2019-02-07T11:45:00+05:30,-3.1,1.7,-25,looser
-```
-
-`event_datetime`, `target`, `path` are always required; `rate_change_bps` and
-`stance_change` are required by the default config. `stance_change` must be one
-of the levels listed in `first_test.decision_categoricals` (default `none`,
-`tighter`, `looser`; the first is the reference level). The levels are fixed in
-config rather than read from the data, so the dummy columns do not depend on the
-sample; an unlisted value is an error. You have to code `stance_change` yourself
-from the stated stance; nothing here derives it. Timestamps without an offset are
-read as IST. Any extra numeric column can be added to `decision_columns`. The reaction-function / information /
-pure-shock decomposition is not wired in yet; add those columns and point
-`first_test.target` at the one you want.
-
-Then: `pit-rbi ingest`, `pit-rbi first-test`. Each vintage needed is downloaded on
-first use (~600 MB each); embeddings are cached in
-`data/processed/embeddings/` keyed by `(doc_id, vintage, pooling, chunk config)`
-and never recomputed.
-
-## FOMC no-weights baseline
-
-For a fresh clone, use Python 3.12 and install the lightweight dependencies once:
+FOMC-specific tests only, with the light requirements:
 
 ```bash
-python -m pip install -r requirements-fomc-baseline.txt
+PYTHONPATH=src:fomc_phrases/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_fomc_staging.py tests/test_fomc_baseline.py fomc_phrases/tests/test_pit_sensitivity.py
 ```
 
-Then stage the real inputs and run both outcomes, the original specification and the separate sensitivity with one command:
+## Data, licences and attribution
 
-```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_fomc_baseline.py
-```
+No raw source file is committed. The repository holds derived values and short
+text fragments only.
 
-This works on CPU machines and GPU machines without GPU-specific software: the computation runs on the CPU and does not download or use model weights. Network access is needed for the pinned public statement and FRASER text files on the first run. Downloads are checksum-verified; an unavailable source or mismatching checksum stops the run. `python scripts/stage_fomc_inputs.py` stages inputs alone. See [input provenance](scripts/FOMC_STAGING.md).
-
-The original raw and cleaned text snapshots were not retained. The command reconstructs text from a pinned public source and combines it with the repository's saved phrase, control and surprise snapshot. Character-count discrepancies in the cleaning audit mean this is **replacement-text data**, not a byte-identical reproduction. See the output `staging_manifest.json` for source URLs, versions, checksums, date-level discrepancies and exclusions, and `run_manifest.json` for runtime versions and checksums. Outputs are written to `reports/fomc-baseline-replacement/`: event-level predictions, summary, dropped events and provenance. The saved report explains the sample, paired block-bootstrap intervals and limitations.
-
-The reproduction design in `config_fomc.yaml` remains unchanged: signed `path` is primary; `abs_path` is secondary; the first prediction needs 48 previously labeled meetings. Decision-only, TF-IDF, novelty and revival use identical events. The original specification retains its hand-coded stance or guidance control and saved phrase measures. The separate sensitivity uses only the mechanical signed or absolute rate-change control and rebuilds phrase features using the current and earlier statement vocabulary. It still uses fixed cleaning and rate-parsing rules developed retrospectively, and USMPD timestamps are assumed to match statement release times rather than independently verified. Inner cross-validation refits the scaler but uses a text representation fit on the full outer training window.
-
-## Original FOMC command
-
-```bash
-pit-rbi fomc-ingest
-```
-
-```bash
-pit-rbi first-test --config config_fomc.yaml
-```
-
-`fomc-ingest` reads the `fomc_phrases/` subproject's outputs (scheduled statements,
-point-in-time GSS factors, decision controls, phrase measures) and writes the harness
-inputs under `data/fomc/`. `config_fomc.yaml` holds the design, fixed before any result
-was seen: `path` is the primary outcome, `abs_path` secondary, 48 training meetings
-before the first prediction. Two extra measures, `revival` and `novelty`, are the
-era-normalised phrase measures. Each gain comes with a block-bootstrap 95% interval
-(`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`).
-
-Known non-point-in-time pieces: the guidance codes and cleaning rules were written with
-the whole sample in view, and the phrase lemmatiser checks words against the full
-corpus vocabulary. The first two reach every row of the table, including decision-only.
-
-## What the first test reports
-
-For each text measure, out-of-sample R² (vs the expanding historical mean) of the
-path surprise on (a) decision regressors only and (b) decision + text, and the gain.
-
-| measure | text features | point-in-time? |
+| Source | What is in this repo | Terms |
 |---|---|---|
-| `chrono` | ChronoBERT (vintage selected per event) → PCA fit on past docs | yes |
-| `tfidf` | vocab + idf + SVD fit on past docs | yes |
-| `lda` | dictionary + topics fit on past docs | yes |
-| `unconstrained[CONTAMINATED]` | same as `chrono` with a modern encoder (`unconstrained.model`) | **no**, benchmark only |
+| FOMC statements, Federal Reserve Board | phrase n-grams, removed boilerplate lines, per-statement measures | Board website: "information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source." |
+| `vtasca/fed-statement-scraping` (post-2000 statement text, pinned commit) | nothing; downloaded at run time to the git-ignored `data/` | the repository states no licence; the text it holds is Board public-domain text |
+| FRASER, Federal Reserve Bank of St. Louis (1994–1999 statements) | URLs, sizes and SHA-256 in `download_log.csv`; fragments as above | free for non-commercial use with attribution. Source: FRASER, Federal Reserve Bank of St. Louis |
+| USMPD, Federal Reserve Bank of San Francisco | point-in-time GSS `target`/`path` factors per event (derived; no raw futures quotes) | reproduction allowed if not for private gain and credited to the FRBSF. Source: Acosta, Ajello, Bauer, Loria & Miranda-Agrippino (2025), FRBSF Working Paper 2025-30 |
 
-`chrono` minus `unconstrained[CONTAMINATED]` is the contamination estimate. The
-regression is ridge with the penalty chosen per window; change it in
-`analysis/first_test.py` (`RegressionSpec.make_model`).
+The code is under the [MIT licence](LICENSE). Data and text keep their sources' terms, above.
 
-## Things found while building this
+## AI use
 
-- **Checkpoint names** match the expected pattern: 26 yearly repos,
-  `manelalab/chrono-bert-v1-19991231` … `-20241231`. `chrono-gpt-*` repos in the
-  same org are ignored by the regex.
-- **Max length:** the checkpoints declare 8,192 tokens, not 1,024. That figure is
-  inherited from the ModernBERT architecture config and is likely architectural,
-  not the sequence length ChronoBERT was pretrained with (check the paper before
-  going above 1,024). The default window stays 1,024 (`chunking.window`).
-- **The tokenizer is not point-in-time.** All vintages ship the same tokenizer
-  file, and its vocabulary was fit on modern text: " Obama", " Biden", " COVID" and
-  " Brexit" are single tokens in the 1999 checkpoint. Only word-piece boundaries
-  are affected (the token embeddings were trained on pre-cutoff text), but it is a
-  channel the checkpoint cutoff does not close.
-- **Leakage probes: no sign of leakage, but the test cannot yet certify its
-  absence.** See the next section.
-- **Unconstrained benchmark:** off in `make smoke`; `pit-rbi smoke
-  --with-unconstrained` runs it. Done once with the real
-  `answerdotai/ModernBERT-base` on the synthetic data: it runs end to end and its
-  row is labelled `unconstrained[CONTAMINATED]`, `point_in_time=False`.
+Code, configuration and documents in this repository were written with AI coding
+assistants: AI coding assistants (
+and the agent Qualia (commits authored by
+`Qualia <noreply@quadrillion.io>`, which produced the baseline runner and the first
+results). The research question, design choices and the final text are the author's
+responsibility. No language model is used in the measurement or the forecasts.
 
-## Leakage probes: method and what the 26-vintage run showed
+## Repository
 
-`pit-rbi probes --all` scores every probe in `probes.yaml` (fields: `id`,
-`template` with one `{}`, `candidates`, `answer`, `fact_date`) against every
-vintage and writes, under `data/processed/`:
-
-| File | Content |
+| Path | Contents |
 |---|---|
-| `leakage_probes.csv` | long: one row per vintage × probe, raw and prior-adjusted P(true), ranks, token counts, flag |
-| `leakage_probes_matrix.csv` | vintage × probe, prior-adjusted P(true \| candidates) |
-| `leakage_probes_matrix_raw.csv` | vintage × probe, raw P(true \| candidates) |
-| `leakage_probes_signature.csv` | per probe: mean P(true) in vintages before vs after the fact |
+| `src/pit_rbi/` | point-in-time harness: as-of store, expanding-window ridge, TF-IDF/LDA/ChronoBERT featurisers, leakage probes. Manual: [docs/pit_rbi.md](docs/pit_rbi.md) |
+| `fomc_phrases/` | phrase novelty and revival measures and decision controls for FOMC statements ([README](fomc_phrases/README.md)) |
+| `scripts/` | FOMC staging and baseline runner |
+| `reports/fomc-baseline-replacement/` | the result above |
+| `docs/note.md` | one-page research note |
+| `config_fomc.yaml`, `config.yaml` | FOMC and RBI designs |
 
-Scoring: each candidate is filled into the template and its tokens are scored by
-masked log-likelihood; scores are soft-maxed over the candidate set. Two choices
-beyond the plain "mask each answer token in turn":
-
-- **`--mode l2r` (default)** masks answer token *i and those to its right* when
-  scoring token *i* (chain rule). Plain pseudo-log-likelihood (`--mode single`)
-  rewards multi-token names, because the last word-piece is near-certain once the
-  first is visible.
-- **Prior adjustment** (`p_true_adj`): subtracts each candidate's score in a
-  content-free carrier sentence. Raw scores mostly rank candidates by how common
-  and short the name is. Both versions are in the output.
-
-**Tokenisation check.** Of the old top-1 probe answers, Clinton, Das, Obama, Trump,
-Powell and Biden are one token; Greenspan, Rajan, Patel and Lehman two; Bernanke
-and Malhotra three. Multi-token answers explain the old Greenspan failure (top-1
-filling cannot produce it) but not Clinton, which is a single token and still
-failed.
-
-**Results (all 26 vintages, 12 controls + 13 dated facts, chance = 0.2):**
-
-- **Controls do not pass.** The 1999 checkpoint ranks the true answer first on 3
-  of 12 pre-1999 controls (Greenspan 0.89, Blair 0.83, Mandela 0.51) and is above
-  chance on 4 of 12 with prior adjustment; 3 and 5 of 12 raw. No vintage ranks
-  more than 4 of 12 first (adjusted) or 6 of 12 (raw). Control scores are also
-  unstable across vintages (Greenspan is ≥ 0.4 through 2013 and ≈ 0 afterwards).
-- **Where there is signal, it has the leakage-free shape.** Powell, Yellen, Rajan,
-  Das and coronavirus sit at or below chance in vintages before the fact and rise
-  only afterwards, typically with a lag of several years (Rajan, appointed 2013,
-  first exceeds chance in the 2022 vintage).
-- **The 34 flags are not credible evidence of leakage.** They are four probes:
-  Biden (20 flags: high in every vintage from 2000 and *lower* after 2020, so a
-  candidate-set artefact), Malhotra (9) and Patel (4) (erratic across adjacent
-  vintages, rare multi-token names where the prior adjustment amplifies noise),
-  and Obama once (0.501 in the 2007 vintage, when he was already a declared
-  candidate).
-
-So: nothing here contradicts the authors' cutoff claim, but with controls failing
-this test has too little power to confirm it. Before relying on it: several
-paraphrased templates per fact averaged together, more and better-matched
-candidates, and controls that a 1999 model demonstrably knows.
-
-## Layout
-
-```
-config.yaml  probes.yaml  Makefile  pyproject.toml
-src/pit_rbi/
-  asof.py            Store, AsOf, Fitted, LookaheadError  (start here)
-  schemas.py         Document, Event, Surprise, Vintage, Example
-  config.py          pydantic models for config.yaml
-  vintages.py        Hub registry + strict selection
-  chunking.py        token windows with overlap, chunk→doc mapping
-  embed.py           encoder, parquet cache, EmbeddingFeaturizer (PIT PCA)
-  baselines/         tfidf.py  lda.py  unconstrained.py
-  models/expanding.py   harness, in-window CV, RidgeWindowModel, OOS R²
-  leakage/probes.py
-  analysis/first_test.py
-  ingest/            rbi.py (stub)  surprises.py
-  synthetic.py       smoke-test data generator
-  cli.py
-tests/
-```
-
-Additions to the planned layout: `config.py` (the pydantic config models),
-`synthetic.py` (kept apart from ingest so fake data has one obvious home), and
-`probes.yaml` at the root next to `config.yaml`.
-
-**Synthetic data** lives only under `data/smoke/`, in files prefixed `SYNTHETIC_`,
-with a marker on the first line of every text and `synthetic=True` on every record.
-A `Store` refuses to mix synthetic and real records, and outputs inherit the prefix.
-
-`data/` contents, the venv and caches are gitignored.
+The RBI pipeline has no RBI data yet, so it has no result.

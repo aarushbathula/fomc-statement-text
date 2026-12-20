@@ -51,4 +51,24 @@ def test_all_measures_and_designs_use_identical_events(tmp_path):
     assert len(dropped) == 8
     assert set(table.target) == {"path", "abs_path"}
     assert set(table.measure) == {"tfidf", "novelty", "revival"}
+    assert set(table.design) == {"original_spec", "posthoc_controls_only", "posthoc_text_pit_only"}
+    assert set(table.loc[table.post_hoc, "design"]) == {"posthoc_controls_only", "posthoc_text_pit_only"}
     assert (tmp_path / "result" / "event_predictions.csv").exists()
+
+
+def test_each_posthoc_design_changes_one_thing(tmp_path):
+    cfg, docs, surprises, phrases, cols = inputs(tmp_path)
+    rebuilt = phrases.copy()
+    rebuilt[cols] = rebuilt[cols] * -1.0 + 0.5
+    table, preds, _ = run_baseline(cfg, docs, surprises, phrases, rebuilt, tmp_path / "result")
+    t = table.set_index(["design", "target", "measure"])
+    for target in ("path", "abs_path"):
+        orig, ctrl, text = (t.loc[(d, target)] for d in
+                            ("original_spec", "posthoc_controls_only", "posthoc_text_pit_only"))
+        # Text construction only: same controls, so the decision-only fit and TF-IDF are unchanged.
+        assert (text["decision"] == orig["decision"]).all()
+        assert np.allclose(text["r2_decision_only"], orig["r2_decision_only"])
+        assert np.isclose(text.loc["tfidf", "r2_gain"], orig.loc["tfidf", "r2_gain"])
+        # Controls only: fewer decision columns, same text features.
+        assert (ctrl["decision"] != orig["decision"]).all()
+        assert ctrl["decision"].str.count(r"\+").eq(0).all()

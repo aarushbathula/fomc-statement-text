@@ -130,7 +130,27 @@ first use (~600 MB each); embeddings are cached in
 `data/processed/embeddings/` keyed by `(doc_id, vintage, pooling, chunk config)`
 and never recomputed.
 
-## FOMC run
+## FOMC no-weights baseline
+
+For a fresh clone, use Python 3.12 and install the lightweight dependencies once:
+
+```bash
+python -m pip install -r requirements-fomc-baseline.txt
+```
+
+Then stage the real inputs and run both outcomes, the original specification and the separate sensitivity with one command:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_fomc_baseline.py
+```
+
+This works on CPU machines and GPU machines without GPU-specific software: the computation runs on the CPU and does not download or use model weights. Network access is needed for the pinned public statement and FRASER text files on the first run. Downloads are checksum-verified; an unavailable source or mismatching checksum stops the run. `python scripts/stage_fomc_inputs.py` stages inputs alone. See [input provenance](scripts/FOMC_STAGING.md).
+
+The original raw and cleaned text snapshots were not retained. The command reconstructs text from a pinned public source and combines it with the repository's saved phrase, control and surprise snapshot. Character-count discrepancies in the cleaning audit mean this is **replacement-text data**, not a byte-identical reproduction. See the output `staging_manifest.json` for source URLs, versions, checksums, date-level discrepancies and exclusions, and `run_manifest.json` for runtime versions and checksums. Outputs are written to `reports/fomc-baseline-replacement/`: event-level predictions, summary, dropped events and provenance. The saved report explains the sample, paired block-bootstrap intervals and limitations.
+
+The reproduction design in `config_fomc.yaml` remains unchanged: signed `path` is primary; `abs_path` is secondary; the first prediction needs 48 previously labeled meetings. Decision-only, TF-IDF, novelty and revival use identical events. The original specification retains its hand-coded stance or guidance control and saved phrase measures. The separate sensitivity uses only the mechanical signed or absolute rate-change control and rebuilds phrase features using the current and earlier statement vocabulary. It still uses fixed cleaning and rate-parsing rules developed retrospectively, and USMPD timestamps are assumed to match statement release times rather than independently verified. Inner cross-validation refits the scaler but uses a text representation fit on the full outer training window.
+
+## Original FOMC command
 
 ```bash
 pit-rbi fomc-ingest

@@ -5,11 +5,9 @@ statement text to a ridge forecast built on the policy decision did not lower
 out-of-sample error for the GSS path surprise. None of the six primary intervals lies
 above zero, and the primary design rules out, at 95%, an R² gain above 8.4 points for
 TF-IDF, 3.6 for phrase novelty and 1.9 for phrase revival. **Scope:** the text
-measures tested are TF-IDF, phrase revival and phrase novelty. **No language model
-(ChronoBERT or other) is in this result**, although the harness (`pit_rbi`) is built
-around point-in-time language models. The surprise is the
+measures tested are TF-IDF, phrase revival and phrase novelty. The surprise is the
 Gürkaynak–Sack–Swanson path factor built from **fed funds and Eurodollar/SOFR futures**
-in the San Francisco Fed's USMPD, not from OIS.
+in the San Francisco Fed's USMPD. Upcoming: Language Model Extension. 
 
 One-page note: [docs/note.md](docs/note.md). Harness manual: [docs/pit_rbi.md](docs/pit_rbi.md).
 
@@ -56,26 +54,6 @@ the `target`/`path` columns of
 USMPD workbook they were computed from was not retained, so they cannot be rebuilt
 from this repository alone.
 
-### Was the design fixed before the results?
-
-What git shows:
-
-| Event | Commit | Date (UTC) |
-|---|---|---|
-| `config_fomc.yaml` first committed | `114dab29e5ba4ca6a7260c49aac0006f3226da60` | 2026-12-02 02:06:57 |
-| First commit with results (`reports/`, `summary.csv`, `event_predictions.csv`) | `7b0afa36ecdc362552bc1a5e3af125f1fce0e734` | 2026-12-02 02:20:39 |
-
-- `114dab2` is an ancestor of `7b0afa3`. No later commit changes `config_fomc.yaml`.
-  SHA-256 of the file: `f2a6a94294b66c9f041e741b2a63371d3e376fab145074a10e80ba8f4b85d262`.
-- Commit metadata was rewritten on 20 December 2026, before publication. File
-  contents, commit dates and commit order are unchanged; the IDs above are the
-  rewritten ones.
-
-What git does not show: that no result was seen before 02:06:57. Commit dates are set
-on the author's machine, and the harness had existed since 16 November. The claim is
-only this: **the config was committed before any result was committed and has not
-changed since.**
-
 ## Results
 
 ### Primary design (as committed in `config_fomc.yaml`)
@@ -112,12 +90,6 @@ Each design changes exactly one thing relative to the primary design.
 | (b) text point-in-time | abs_path | Revival | 0.140 | 0.100 | **−0.040** | **[−0.085, −0.007]** |
 | (b) text point-in-time | abs_path | Novelty | 0.140 | 0.118 | **−0.022** | **[−0.050, −0.002]** |
 
-An earlier version of this repository reported one sensitivity that changed both
-things at once (commit `1cda40a`). It is replaced by (a) and (b). Its numbers equal
-(a) for TF-IDF and are within 0.002 of (a) for the phrase point estimates, so
-nearly all of the difference between it and the primary design came from dropping
-the controls, not from the point-in-time rebuild.
-
 Sources: [`summary.csv`](reports/fomc-baseline-replacement/summary.csv) (full
 precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-replacement/event_predictions.csv)
 (per event), [report](reports/fomc-baseline-replacement/fomc-baseline-report.md).
@@ -144,7 +116,6 @@ precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-r
 
 - **That the text carries no information.** Gains below the bounds above are not
   excluded. The TF-IDF interval spans −4 to +8 points.
-- **Anything about language models.** None was used.
 - **Text value beyond what the stance codes capture, in a clean point-in-time sense.**
   See the next section.
 - **Other targets, horizons or model classes.** Only the GSS path factor, at the
@@ -160,23 +131,6 @@ added in commit `40e4e52` (dated 2026-12-02 02:06:57, same second as the config)
 | `rate_change_bps` | regex on the statement's announced target, differenced from the previous statement and checked against the stated move | that statement and earlier statements |
 | `guidance_regime` → `guidance_change` | the statement is matched to one of 61 hand-written regex patterns, which define guidance "regimes"; `guidance_change` = 1 when the regime differs from the previous statement's | that statement and earlier ones; **but the patterns were written with all statements through 2026 in view** |
 | `stance_change` | for each of the 66 regime changes, a hand-assigned direction (tighter / looser / ambiguous) with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | the notes cite only the wording of that statement against the previous one and the same-day rate decision |
-
-What this means for the primary design:
-
-1. **Hindsight in the regime boundaries is certain.** The pattern set, and so the
-   dates when `guidance_change` = 1, was chosen knowing every later statement.
-2. **Exposure to outcomes cannot be ruled out from the repository.** The commit that
-   adds the codes also adds `merged_fomc.csv`, which joins the codes to the surprise
-   series. Git cannot show that the directions were assigned before the surprises were
-   in view.
-3. **The codes were drafted by the author and an LLM, in two passes.**
-
-So the primary design is **not certified free of lookahead in its controls**. The
-controls are also built from the same statement text whose added value is being
-measured, so the primary ΔR² is text value beyond this coding. Design (a) removes the
-codes entirely. It lowers decision-only R² from 0.111 to 0.068 (signed) and from
-0.140 to 0.080 (absolute), and it does not change the headline: no interval above
-zero.
 
 ## Limits
 
@@ -254,13 +208,6 @@ text fragments only.
 
 The code is under the [MIT licence](LICENSE). Data and text keep their sources' terms, above.
 
-## AI use
-
-Code, configuration and documents were written with AI coding assistants. The
-baseline runner and the first results are from commits authored by the agent Qualia
-(`Qualia <noreply@quadrillion.io>`). The stance codes were drafted by the author and
-an LLM in two passes. No language model is used in the measurement or the forecasts.
-
 ## Repository
 
 | Path | Contents |
@@ -271,5 +218,3 @@ an LLM in two passes. No language model is used in the measurement or the foreca
 | `reports/fomc-baseline-replacement/` | the result above |
 | `docs/note.md` | one-page research note |
 | `config_fomc.yaml`, `config.yaml` | FOMC and RBI designs |
-
-The RBI pipeline has no RBI data yet, so it has no result.

@@ -65,3 +65,13 @@ def test_rewriting_the_future_leaves_the_past_bit_identical(cut, seed):
     a = pit_gss(ev, min_train=30)
     b = pit_gss(rewritten, min_train=30)
     pd.testing.assert_frame_equal(a[a["event_datetime"] < t], b[b["event_datetime"] < t], check_exact=True)
+
+
+def test_fomc_gss_creates_a_missing_output_folder(tmp_path, monkeypatch):
+    from pit_rbi import cli
+
+    monkeypatch.setattr(cli, "load_usmpd_statements", lambda _: _events())
+    out = tmp_path / "not" / "yet"
+    cli.fomc_gss(usmpd=tmp_path / "unused.xlsx", out_dir=out, min_train=40)
+    assert (out / "fomc_gss_pit.csv").exists()
+    assert (out / "fomc_gss_fullsample_CONTAMINATED.csv").exists()

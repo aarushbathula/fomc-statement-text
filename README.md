@@ -62,14 +62,19 @@ What git shows:
 
 | Event | Commit | Date (UTC) |
 |---|---|---|
-| `config_fomc.yaml` first committed | `c4018af4732adf5b1b2b91272a165dd52bfc198d` | 2026-12-02 02:06:57 |
-| First commit with results (`reports/`, `summary.csv`, `event_predictions.csv`) | `29be4537e0a9df9dd61d8ab103954a5e6cb8c5ba` | 2026-12-02 02:20:39 |
+| `config_fomc.yaml` first committed | `114dab29e5ba4ca6a7260c49aac0006f3226da60` | 2026-12-02 02:06:57 |
+| First commit with results (`reports/`, `summary.csv`, `event_predictions.csv`) | `7b0afa36ecdc362552bc1a5e3af125f1fce0e734` | 2026-12-02 02:20:39 |
 
-- `c4018af` is an ancestor of `29be453`. No later commit changes `config_fomc.yaml`.
+- `114dab2` is an ancestor of `7b0afa3`. No later commit changes `config_fomc.yaml`.
   SHA-256 of the file: `f2a6a94294b66c9f041e741b2a63371d3e376fab145074a10e80ba8f4b85d262`.
-- GitHub's server-side record: the repository was created at 02:07:11 and `main`
-  (with the config) was pushed at 02:07:17. Results first reached GitHub in pull
-  request 1, opened at 09:31:22.
+- GitHub's server-side record, for the original private repository this one was
+  copied from: it was created at 02:07:11 and `main` (with the config) was pushed at
+  02:07:17. Results first reached GitHub in its pull request 1, opened at 09:31:22.
+  That record is not visible from this repository.
+- This repository's history was rewritten on 20 December 2026 to replace a personal
+  email address in commit metadata and drop private session links and
+  co-author trailers from commit messages. Contents, commit dates and order are unchanged; commit IDs are new, and
+  the ones above are the rewritten IDs.
 
 What git does not show: that no result was seen before 02:06:57. Commit dates are set
 on the author's machine. The config commit and the controls commit have the same

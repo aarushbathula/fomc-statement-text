@@ -113,7 +113,7 @@ Each design changes exactly one thing relative to the primary design.
 | (b) text point-in-time | abs_path | Novelty | 0.140 | 0.118 | **−0.022** | **[−0.050, −0.002]** |
 
 An earlier version of this repository reported one sensitivity that changed both
-things at once (commit `OLD_SENS`). It is replaced by (a) and (b). Its numbers equal
+things at once (commit `1cda40a`). It is replaced by (a) and (b). Its numbers equal
 (a) for TF-IDF and are within 0.002 of (a) for the phrase point estimates, so
 nearly all of the difference between it and the primary design came from dropping
 the controls, not from the point-in-time rebuild.
@@ -153,7 +153,7 @@ precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-r
 ## Controls: how the codes were made
 
 Built by [`fomc_phrases/src/fomc_phrases/controls.py`](fomc_phrases/src/fomc_phrases/controls.py),
-added in commit `CTRL_ID` (dated 2026-12-02 02:06:57, same second as the config).
+added in commit `40e4e52` (dated 2026-12-02 02:06:57, same second as the config).
 
 | Control | How it is made | Information used |
 |---|---|---|

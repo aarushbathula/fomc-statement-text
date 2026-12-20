@@ -1,7 +1,8 @@
 """STUB of the first real test.
 
-Question: do text measures of the announcement explain the OIS *path* surprise
-beyond the rate decision itself?
+Question: do text measures of the announcement explain the *path* surprise
+beyond the rate decision itself? (RBI design: OIS-based surprises. FOMC run:
+GSS path factor from USMPD fed funds and Eurodollar/SOFR futures, not OIS.)
 
 For each text measure, two expanding-window regressions of the path surprise:
 

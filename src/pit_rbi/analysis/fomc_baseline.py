@@ -1,7 +1,18 @@
 """No-model-weights FOMC baseline using the existing expanding-window harness.
 
-The original specification and the mechanical-controls sensitivity share the
-same eligible meetings and differ only as documented in the output manifest.
+Three designs, all scored on the same eligible meetings:
+
+- ``original_spec`` (primary, as fixed in config_fomc.yaml): the configured
+  decision controls (rate change plus hand-coded stance / guidance change) and
+  the saved phrase measures.
+- ``posthoc_controls_only``: rate change only (signed or absolute); text
+  features exactly as in the original design. Changes one thing: the controls.
+- ``posthoc_text_pit_only``: the configured controls; revival and novelty
+  rebuilt from current and earlier text only. Changes one thing: phrase
+  construction. TF-IDF is built from the text in every design, so its row here
+  is identical to the original by construction.
+
+Both post-hoc designs were added after the primary results had been seen.
 """
 from __future__ import annotations
 
@@ -70,11 +81,14 @@ def run_baseline(cfg, docs, surprises, original, sensitivity, output_dir):
     if len(selected) <= cfg.expanding.min_train:
         raise ValueError("not enough common events for the configured warm-up")
     summary, predictions, event_sets = [], [], []
-    for design, features in (("original_spec", original), ("mechanical_pit_sensitivity", sensitivity)):
+    designs = (("original_spec", original, True, "full_corpus_vocabulary", False),
+               ("posthoc_controls_only", original, False, "full_corpus_vocabulary", True),
+               ("posthoc_text_pit_only", sensitivity, True, "current_and_past_vocabulary", True))
+    for design, features, configured_controls, normalization, post_hoc in designs:
         indexed = features.set_index("doc_id")
         for ft in (cfg.first_test, *cfg.secondary_tests):
             print(f"Evaluating {design}: {ft.target}", flush=True)
-            if design == "original_spec":
+            if configured_controls:
                 decision = decision_feature_names(ft.decision_columns, ft.decision_categoricals)
             else:
                 decision = ["rate_change_bps" if ft.target == "path" else "abs_rate_change_bps"]
@@ -108,9 +122,8 @@ def run_baseline(cfg, docs, surprises, original, sensitivity, output_dir):
             event_sets.append(expected)
             # The harness's name-based flag cannot certify upstream provenance.
             # Both designs inherit retrospectively authored text-cleaning rules.
-            summary.append(table.assign(design=design, point_in_time=False,
-                                        phrase_normalization=("full_corpus_vocabulary" if design == "original_spec"
-                                                              else "current_and_past_vocabulary")))
+            summary.append(table.assign(design=design, post_hoc=post_hoc, point_in_time=False,
+                                        phrase_normalization=normalization))
             predictions.append(preds.assign(design=design, target=ft.target))
     if any(ids != event_sets[0] for ids in event_sets):
         raise ValueError("outcomes/designs did not use identical out-of-sample events")

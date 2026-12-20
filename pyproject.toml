@@ -15,6 +15,7 @@ dependencies = [
     "pyarrow",
     "numpy",
     "scikit-learn",
+    "scipy",
     "gensim",
     "pydantic>=2",
     "typer",

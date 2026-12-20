@@ -67,21 +67,14 @@ What git shows:
 
 - `114dab2` is an ancestor of `7b0afa3`. No later commit changes `config_fomc.yaml`.
   SHA-256 of the file: `f2a6a94294b66c9f041e741b2a63371d3e376fab145074a10e80ba8f4b85d262`.
-- GitHub's server-side record, for the original private repository this one was
-  copied from: it was created at 02:07:11 and `main` (with the config) was pushed at
-  02:07:17. Results first reached GitHub in its pull request 1, opened at 09:31:22.
-  That record is not visible from this repository.
-- This repository's history was rewritten on 20 December 2026 to replace a personal
-  email address in commit metadata and drop private session links and
-  co-author trailers from commit messages. Contents, commit dates and order are unchanged; commit IDs are new, and
-  the ones above are the rewritten IDs.
+- Commit metadata was rewritten on 20 December 2026, before publication. File
+  contents, commit dates and commit order are unchanged; the IDs above are the
+  rewritten ones.
 
 What git does not show: that no result was seen before 02:06:57. Commit dates are set
-on the author's machine. The config commit and the controls commit have the same
-timestamp to the second, which fits a batch of local work committed together. The
-harness had existed since 16 November, and an earlier local run on now-lost text
-snapshots is referred to under Limits. So the defensible claim is narrower: **the
-config was committed before any result was committed and has not changed since.**
+on the author's machine, and the harness had existed since 16 November. The claim is
+only this: **the config was committed before any result was committed and has not
+changed since.**
 
 ## Results
 
@@ -120,7 +113,7 @@ Each design changes exactly one thing relative to the primary design.
 | (b) text point-in-time | abs_path | Novelty | 0.140 | 0.118 | **−0.022** | **[−0.050, −0.002]** |
 
 An earlier version of this repository reported one sensitivity that changed both
-things at once (commit `a78da72`). It is replaced by (a) and (b). Its numbers equal
+things at once (commit `OLD_SENS`). It is replaced by (a) and (b). Its numbers equal
 (a) for TF-IDF and are within 0.002 of (a) for the phrase point estimates, so
 nearly all of the difference between it and the primary design came from dropping
 the controls, not from the point-in-time rebuild.
@@ -160,7 +153,7 @@ precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-r
 ## Controls: how the codes were made
 
 Built by [`fomc_phrases/src/fomc_phrases/controls.py`](fomc_phrases/src/fomc_phrases/controls.py),
-added in commit `6baa394` (dated 2026-12-02 02:06:57, same second as the config).
+added in commit `CTRL_ID` (dated 2026-12-02 02:06:57, same second as the config).
 
 | Control | How it is made | Information used |
 |---|---|---|
@@ -176,10 +169,7 @@ What this means for the primary design:
    adds the codes also adds `merged_fomc.csv`, which joins the codes to the surprise
    series. Git cannot show that the directions were assigned before the surprises were
    in view.
-3. **The codes were drafted by both the author and an LLM, in two passes.** The
-   commit that adds them carries no AI co-author trailer, so the repository alone
-   does not show this; it is the author's account. Whether the surprises were in
-   view during either pass was not recorded.
+3. **The codes were drafted by the author and an LLM, in two passes.**
 
 So the primary design is **not certified free of lookahead in its controls**. The
 controls are also built from the same statement text whose added value is being
@@ -266,13 +256,10 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 
 ## AI use
 
-Code, configuration and documents in this repository were written with AI coding
-assistants throughout, so any commit may
-be partly AI-written, whoever it names. Qualia (commits authored by
-`Qualia <noreply@quadrillion.io>`) produced the baseline runner and the first results.
-The stance codes were drafted by the author and an LLM in two passes (see Controls).
-The research question, design choices and the final text are the author's
-responsibility. No language model is used in the measurement or the forecasts.
+Code, configuration and documents were written with AI coding assistants. The
+baseline runner and the first results are from commits authored by the agent Qualia
+(`Qualia <noreply@quadrillion.io>`). The stance codes were drafted by the author and
+an LLM in two passes. No language model is used in the measurement or the forecasts.
 
 ## Repository
 

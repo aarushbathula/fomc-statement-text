@@ -143,6 +143,7 @@ def fomc_gss(
     events = load_usmpd_statements(usmpd)
     pit = pit_gss(events, min_train=min_train)
     full = full_sample_gss(events)
+    out_dir.mkdir(parents=True, exist_ok=True)
     pit.to_csv(out_dir / "fomc_gss_pit.csv", index=False)
     full.to_csv(out_dir / "fomc_gss_fullsample_CONTAMINATED.csv", index=False)
     typer.echo(f"{len(pit)} point-in-time events ({pit['event_datetime'].min()} to {pit['event_datetime'].max()}), "

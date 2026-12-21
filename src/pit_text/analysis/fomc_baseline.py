@@ -26,7 +26,7 @@ from ..asof import Store
 from ..baselines.table import TableFeaturizer
 from ..baselines.tfidf import TfidfFeaturizer
 from ..config import load_config
-from ..ingest.rbi import load_documents
+from ..ingest.documents import load_documents
 from ..ingest.surprises import decision_feature_names, load_surprises
 from .first_test import RegressionSpec, run_first_test
 from .inference import gain_inference

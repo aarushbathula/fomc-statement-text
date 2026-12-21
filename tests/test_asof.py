@@ -4,9 +4,9 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from conftest import ist, make_doc, make_world
-from pit_rbi.asof import Fitted, LookaheadError, Store
-from pit_rbi.schemas import Document, Surprise
+from conftest import et, make_doc, make_world
+from pit_text.asof import Fitted, LookaheadError, Store
+from pit_text.schemas import Document, Surprise
 
 
 def test_naive_datetimes_rejected():
@@ -16,13 +16,13 @@ def test_naive_datetimes_rejected():
 
 
 def test_timestamps_stored_in_utc():
-    d = make_doc(ist(2020, 2, 6, 10, 0), "text")
+    d = make_doc(et(2020, 2, 6, 10, 0), "text")
     assert d.available_at.utcoffset() == timedelta(0)
-    assert (d.available_at.hour, d.available_at.minute) == (4, 30)
+    assert (d.available_at.hour, d.available_at.minute) == (15, 0)
 
 
 def test_surprise_cannot_be_available_at_event_time():
-    when = ist(2020, 2, 6)
+    when = et(2020, 2, 6)
     with pytest.raises(ValueError):
         Surprise(event_id="e", event_datetime=when, target=0, path=0, available_at=when)
 
@@ -73,7 +73,7 @@ def test_minutes_available_at_is_release_not_meeting_date(store):
     events = store.schedule()
     meeting = events[3]
     minutes = [d for d in store.asof(events[-1].event_datetime).documents(["minutes"])
-               if d.period == meeting.event_datetime.astimezone(ist(2020, 1, 1).tzinfo).date()][0]
+               if d.period == meeting.event_datetime.astimezone(et(2020, 1, 1).tzinfo).date()][0]
     assert minutes.available_at.date() != minutes.period
     # one week after the meeting the minutes are not yet visible...
     week_later = store.asof(meeting.event_datetime + timedelta(days=7))

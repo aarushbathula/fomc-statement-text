@@ -1,8 +1,8 @@
 """Point-in-time tf-idf.
 
 A tf-idf matrix fit on the full sample leaks twice: the vocabulary contains
-words that only entered RBI language later ("pandemic", "withdrawal of
-accommodation"), and idf weights encode how common each word turned out to be
+words that only entered FOMC language later ("pandemic", "balance sheet
+runoff"), and idf weights encode how common each word turned out to be
 over the whole sample. Here both are fit, per window, on documents public
 before ``t``; so is the SVD used to reduce dimension.
 """

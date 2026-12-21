@@ -3,10 +3,10 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pit-rbi"
+name = "fomc-statement-text"
 license = { text = "MIT" }
 version = "0.1.0"
-description = "Point-in-time (zero-lookahead) text measurement of RBI monetary policy communication"
+description = "Point-in-time (zero-lookahead) text measurement of FOMC statements"
 requires-python = ">=3.11"
 dependencies = [
     "torch",
@@ -29,7 +29,7 @@ dependencies = [
 dev = ["pytest", "hypothesis"]
 
 [project.scripts]
-pit-rbi = "pit_rbi.cli:app"
+pit-text = "pit_text.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]

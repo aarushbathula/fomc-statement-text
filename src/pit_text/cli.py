@@ -1,4 +1,4 @@
-"""Command line: ``pit-rbi <command>``. Run from the repo root (paths are relative)."""
+"""Command line: ``pit-text <command>``. Run from the repo root (paths are relative)."""
 from __future__ import annotations
 
 import logging
@@ -21,12 +21,12 @@ from .config import Config, FirstTestCfg, load_config
 from .embed import EmbeddingCache, EmbeddingFeaturizer, embed_documents, get_encoder
 from .ingest.fomc import load_fomc
 from .ingest.gss import full_sample_gss, load_usmpd_statements, pit_gss
-from .ingest.rbi import ingest_raw, load_documents, save_documents
+from .ingest.documents import ingest_raw, load_documents, save_documents
 from .ingest.surprises import decision_feature_names, load_surprises, require_decision_columns
 from .vintages import get_registry
 
 app = typer.Typer(add_completion=False, help=__doc__)
-log = logging.getLogger("pit_rbi")
+log = logging.getLogger("pit_text")
 
 SYNTHETIC_BANNER = "*** SYNTHETIC SMOKE-TEST DATA: plumbing check only, numbers mean nothing ***"
 
@@ -117,7 +117,7 @@ def _first_test(cfg: Config, documents: Path, ft: Optional[FirstTestCfg] = None,
 
 
 @app.command("refresh-vintages")
-def refresh_vintages(config: Path = Path("config.yaml")):
+def refresh_vintages(config: Path = Path("config_fomc.yaml")):
     """Query the Hugging Face Hub for ChronoBERT checkpoints and cache the registry."""
     cfg = _setup(config)
     for v in _registry(cfg, refresh=True):
@@ -125,7 +125,7 @@ def refresh_vintages(config: Path = Path("config.yaml")):
 
 
 @app.command()
-def ingest(config: Path = Path("config.yaml")):
+def ingest(config: Path = Path("config_fomc.yaml")):
     """Parse the files in data/raw into data/processed/documents.parquet."""
     _ingest(_setup(config), synthetic=False)
 
@@ -165,7 +165,7 @@ def fomc_ingest(root: Path = Path("fomc_phrases"), config: Path = Path("config_f
 
 
 @app.command("first-test")
-def first_test(config: Path = Path("config.yaml")):
+def first_test(config: Path = Path("config_fomc.yaml")):
     """Expanding-window test: does text explain path surprises beyond the decision?"""
     cfg = _setup(config)
     documents = cfg.paths.processed / "documents.parquet"
@@ -179,7 +179,7 @@ def probes(
     vintage: Optional[List[str]] = typer.Option(None, help="repo id(s); repeatable"),
     all_vintages: bool = typer.Option(False, "--all", help="every checkpoint (~600 MB download each)"),
     mode: str = typer.Option("l2r", help="l2r (chain rule) or single (plain pseudo-log-likelihood)"),
-    config: Path = Path("config.yaml"),
+    config: Path = Path("config_fomc.yaml"),
 ):
     """Contrastive leakage probes: vintage x probe matrix of P(true | candidates)."""
     from .leakage.probes import (
@@ -232,7 +232,7 @@ def smoke(
     with_unconstrained: bool = typer.Option(
         False, "--with-unconstrained", help="also run the CONTAMINATED benchmark (downloads its encoder, ~600 MB)"
     ),
-    config: Path = Path("config.yaml"),
+    config: Path = Path("config_fomc.yaml"),
 ):
     """End-to-end run on SYNTHETIC data with the 1999 checkpoint only."""
     from .synthetic import generate

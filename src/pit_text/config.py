@@ -1,4 +1,4 @@
-"""Typed configuration, loaded from the single ``config.yaml``.
+"""Typed configuration, loaded from ``config_fomc.yaml``.
 
 Nothing here is data-dependent: every value is a fixed choice made by the
 researcher before looking at outcomes. Anything that *is* chosen from data
@@ -36,7 +36,7 @@ class ReleaseDefault(_Cfg):
 
 
 class IngestCfg(_Cfg):
-    release_defaults: Dict[DocType, ReleaseDefault]
+    release_defaults: Dict[str, ReleaseDefault]  # keyed by doc type; extra keys are ignored
     label_lag_hours: float = Field(gt=0)
 
 
@@ -159,6 +159,6 @@ class Config(_Cfg):
         )
 
 
-def load_config(path: Path = Path("config.yaml")) -> Config:
+def load_config(path: Path = Path("config_fomc.yaml")) -> Config:
     with open(path) as fh:
         return Config.model_validate(yaml.safe_load(fh))

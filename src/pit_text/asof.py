@@ -75,9 +75,9 @@ class Store:
         *,
         target_column: str = "path",
         decision_columns: Sequence[str] = ("target",),
-        input_doc_types: Sequence[str] = ("statement", "governor_statement"),
+        input_doc_types: Sequence[str] = ("statement",),
         input_tolerance: timedelta = timedelta(hours=1),
-        local_tz: str = "Asia/Kolkata",
+        local_tz: str = "America/New_York",
     ):
         docs = sorted(documents, key=lambda d: (d.available_at, d.doc_id))
         surs = sorted(surprises, key=lambda s: (s.event_datetime, s.event_id))

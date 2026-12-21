@@ -52,10 +52,10 @@ def decision_feature_names(columns: Sequence[str], categoricals: Optional[Dict[s
 def load_surprises(
     path: Path,
     label_lag: timedelta,
-    tz: str = "Asia/Kolkata",
+    tz: str = "America/New_York",
     categoricals: Optional[Dict[str, List[str]]] = None,
 ) -> List[Surprise]:
-    """Timestamps without a UTC offset are read as local time in ``tz`` (IST)."""
+    """Timestamps without a UTC offset are read as local time in ``tz``."""
     categoricals = categoricals or {}
     df = pd.read_csv(path, dtype={c: str for c in categoricals}, keep_default_na=False, na_values=[""])
     missing = ({"event_datetime", "target", "path"} | set(categoricals)) - set(df.columns)
@@ -103,5 +103,5 @@ def require_decision_columns(surprises: Sequence[Surprise], names: Sequence[str]
         if absent:
             raise ValueError(
                 f"surprise CSV has no column for decision regressor(s) {absent}. Add the column(s) "
-                "(e.g. rate_change_bps, stance_change) or change first_test.decision_columns in config.yaml"
+                "(e.g. rate_change_bps, stance_change) or change first_test.decision_columns in config_fomc.yaml"
             )

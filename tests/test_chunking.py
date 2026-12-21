@@ -5,7 +5,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from conftest import FakeTokenizer
-from pit_rbi.chunking import ChunkConfig, chunk_document
+from pit_text.chunking import ChunkConfig, chunk_document
 
 TOK = FakeTokenizer()
 

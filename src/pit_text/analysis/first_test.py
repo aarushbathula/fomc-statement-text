@@ -1,8 +1,8 @@
-"""STUB of the first real test.
+"""The first test.
 
 Question: do text measures of the announcement explain the *path* surprise
-beyond the rate decision itself? (RBI design: OIS-based surprises. FOMC run:
-GSS path factor from USMPD fed funds and Eurodollar/SOFR futures, not OIS.)
+beyond the rate decision itself? The surprise is the GSS path factor from
+USMPD fed funds and Eurodollar/SOFR futures.
 
 For each text measure, two expanding-window regressions of the path surprise:
 
@@ -16,7 +16,7 @@ window from ``AsOf(t)``, so the gain cannot come from lookahead, except for the
 row explicitly labelled CONTAMINATED, whose encoder has seen the future. The
 Chrono-vs-CONTAMINATED difference is the contamination estimate.
 
-The decision regressors come from the surprise CSV and are set in config.yaml
+The decision regressors come from the surprise CSV and are set in config_fomc.yaml
 (``first_test.decision_columns`` / ``decision_categoricals``). The default is
 the actual policy-rate change plus a stance-change categorical. The *target
 surprise* is deliberately not the default: the path factor is orthogonal to the

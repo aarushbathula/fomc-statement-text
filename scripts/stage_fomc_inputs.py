@@ -19,8 +19,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "fomc_phrases" / "src")]
 from fomc_phrases.clean import clean_statement
-from pit_rbi.ingest.fomc import build_fomc
-from pit_rbi.ingest.rbi import save_documents
+from pit_text.ingest.fomc import build_fomc
+from pit_text.ingest.documents import save_documents
 
 REVISION = "6ee8af5dde6e87d5e17256b7cf89b016cc6c7e54"
 SOURCE_URL = f"https://raw.githubusercontent.com/vtasca/fed-statement-scraping/{REVISION}/communications.csv"
@@ -121,7 +121,7 @@ def stage(output: Path, include_history: bool = True) -> None:
     history_frame = history_frame.drop(columns="event_datetime").sort_values("date")
     history_frame.to_parquet(output / "history.parquet", index=False)
     exclusions = merged.loc[~merged["in_sample"].astype(bool), ["date", "source_date", "meeting_type", "surprise_status"]].to_dict(orient="records")
-    inputs_to_hash = [merged_path, summary_path, config_path, ROOT / "fomc_phrases/src/fomc_phrases/clean.py", ROOT / "src/pit_rbi/ingest/fomc.py", Path(__file__).resolve()]
+    inputs_to_hash = [merged_path, summary_path, config_path, ROOT / "fomc_phrases/src/fomc_phrases/clean.py", ROOT / "src/pit_text/ingest/fomc.py", Path(__file__).resolve()]
     if include_history:
         inputs_to_hash += [fraser_log_path, fraser_meetings_path]
     outputs = ["processed/documents.parquet", "surprises.csv", "phrases.csv", "history.parquet", "cleaning_drops.csv"]

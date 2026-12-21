@@ -7,25 +7,25 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pytest
 
-from pit_rbi.asof import Store
-from pit_rbi.schemas import Document, Surprise
+from pit_text.asof import Store
+from pit_text.schemas import Document, Surprise
 
-IST = ZoneInfo("Asia/Kolkata")
+ET = ZoneInfo("America/New_York")
 WORDS = (
-    "inflation growth liquidity repo stance accommodative tightening rupee credit "
+    "inflation growth liquidity repo stance accommodative tightening dollar credit "
     "output food fuel core projection risks balanced withdrawal durable transmission"
 ).split()
 
 
-def ist(y, m, d, hh=10, mm=0) -> datetime:
-    return datetime(y, m, d, hh, mm, tzinfo=IST)
+def et(y, m, d, hh=10, mm=0) -> datetime:
+    return datetime(y, m, d, hh, mm, tzinfo=ET)
 
 
 def make_doc(when: datetime, text: str, doc_type="statement", available_at=None, doc_id=None) -> Document:
     return Document(
         doc_id=doc_id or f"{when:%Y-%m-%d}_{doc_type}",
         doc_type=doc_type,
-        period=when.astimezone(IST).date(),
+        period=when.astimezone(ET).date(),
         text=text,
         available_at=available_at or when,
         synthetic=True,
@@ -34,7 +34,7 @@ def make_doc(when: datetime, text: str, doc_type="statement", available_at=None,
 
 def make_surprise(when: datetime, target: float, path: float, lag=timedelta(hours=24)) -> Surprise:
     return Surprise(
-        event_id=f"{when.astimezone(IST):%Y-%m-%dT%H%M}",
+        event_id=f"{when.astimezone(ET):%Y-%m-%dT%H%M}",
         event_datetime=when,
         target=target,
         path=path,
@@ -46,7 +46,7 @@ def make_surprise(when: datetime, target: float, path: float, lag=timedelta(hour
 def make_world(n=16, seed=0, start=None, with_minutes=True):
     """n events ~45 days apart, each with a statement (and minutes 14 days later)."""
     rng = np.random.default_rng(seed)
-    start = start or ist(2018, 2, 7)
+    start = start or et(2018, 2, 7)
     docs, surs = [], []
     for i in range(n):
         when = start + timedelta(days=45 * i)

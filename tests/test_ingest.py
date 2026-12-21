@@ -5,32 +5,34 @@ from pathlib import Path
 
 import pytest
 
-from pit_rbi.asof import Store
-from pit_rbi.config import load_config
-from pit_rbi.ingest.rbi import ingest_raw, load_documents, save_documents
-from pit_rbi.ingest.surprises import decision_feature_names, load_surprises, require_decision_columns
-from pit_rbi.synthetic import MARKER, generate
+from pit_text.asof import Store
+from pit_text.config import load_config
+from pit_text.ingest.documents import ingest_raw, load_documents, save_documents
+from pit_text.ingest.surprises import decision_feature_names, load_surprises, require_decision_columns
+from pit_text.synthetic import MARKER, generate
 
 ROOT = Path(__file__).resolve().parents[1]
-CFG = load_config(ROOT / "config.yaml")
+CFG = load_config(ROOT / "config_fomc.yaml")
 
 
 DECISION = decision_feature_names(CFG.first_test.decision_columns, CFG.first_test.decision_categoricals)
 
 
 def test_default_decision_is_rate_change_and_stance_not_the_target_surprise():
-    assert DECISION == ["rate_change_bps", "stance_change=tighter", "stance_change=looser"]
+    assert DECISION == ["rate_change_bps", "stance_change=tighter", "stance_change=looser", "stance_change=ambiguous"]
     assert "target" not in DECISION
 
 
 def test_categorical_decision_columns_use_fixed_levels(tmp_path):
     p = tmp_path / "s.csv"
-    levels = {"stance_change": ["none", "tighter", "looser"]}
+    levels = {"stance_change": ["none", "tighter", "looser", "ambiguous"]}
     p.write_text("event_datetime,target,path,rate_change_bps,stance_change\n"
                  "2019-02-07 10:00,1.5,-2.0,-25,looser\n2019-04-04 10:00,0,1,0,none\n")
     a, b = load_surprises(p, timedelta(hours=24), categoricals=levels)
-    assert a.extras == {"rate_change_bps": -25.0, "stance_change=tighter": 0.0, "stance_change=looser": 1.0}
-    assert b.extras == {"rate_change_bps": 0.0, "stance_change=tighter": 0.0, "stance_change=looser": 0.0}
+    assert a.extras == {"rate_change_bps": -25.0, "stance_change=tighter": 0.0, "stance_change=looser": 1.0,
+                        "stance_change=ambiguous": 0.0}
+    assert b.extras == {"rate_change_bps": 0.0, "stance_change=tighter": 0.0, "stance_change=looser": 0.0,
+                        "stance_change=ambiguous": 0.0}
     require_decision_columns([a, b], DECISION)
     # a level the researcher did not declare is an error, never a new data-driven column
     p.write_text("event_datetime,target,path,stance_change\n2019-02-07 10:00,1,1,hawkish\n")
@@ -46,7 +48,7 @@ def test_categorical_decision_columns_use_fixed_levels(tmp_path):
         require_decision_columns(load_surprises(p, timedelta(hours=24)), DECISION)
 
 
-def write(d, name, text="Policy repo rate unchanged."):
+def write(d, name, text="Policy rate unchanged."):
     (d / name).write_text(text)
 
 
@@ -60,22 +62,22 @@ def test_config_loads_and_smoke_overrides():
 def test_statement_and_minutes_release_times(tmp_path):
     write(tmp_path, "2019-02-07_statement.txt")
     write(tmp_path, "2019-02-07_minutes.txt")
-    write(tmp_path, "2019-02-07_governor_statement_press.html", "<html><script>x()</script><p>Stance neutral.</p></html>")
+    write(tmp_path, "2019-02-07_other_press.html", "<html><script>x()</script><p>Stance neutral.</p></html>")
     write(tmp_path, "notes.txt")  # ignored: no date/doc_type
     docs = {d.doc_type: d for d in ingest_raw(tmp_path, CFG.ingest.release_defaults)}
-    assert set(docs) == {"statement", "minutes", "governor_statement"}
-    assert docs["statement"].available_at == datetime(2019, 2, 7, 4, 30, tzinfo=timezone.utc)  # 10:00 IST
-    # minutes: same meeting (period) but public 14 days later at 17:00 IST
+    assert set(docs) == {"statement", "minutes", "other"}
+    assert docs["statement"].available_at == datetime(2019, 2, 7, 15, 0, tzinfo=timezone.utc)  # 10:00 Eastern
+    # minutes: same meeting (period) but public 14 days later at 17:00 Eastern
     assert docs["minutes"].period == date(2019, 2, 7)
-    assert docs["minutes"].available_at == datetime(2019, 2, 21, 11, 30, tzinfo=timezone.utc)
-    assert docs["governor_statement"].text == "Stance neutral."
+    assert docs["minutes"].available_at == datetime(2019, 2, 21, 22, 0, tzinfo=timezone.utc)
+    assert docs["other"].text == "Stance neutral."
 
 
 def test_manifest_overrides_available_at(tmp_path):
     write(tmp_path, "2019-02-07_statement.txt")
     (tmp_path / "manifest.csv").write_text("filename,available_at\n2019-02-07_statement.txt,2019-02-07T11:45:00\n")
     (doc,) = ingest_raw(tmp_path, CFG.ingest.release_defaults)
-    assert doc.available_at == datetime(2019, 2, 7, 6, 15, tzinfo=timezone.utc)  # naive manifest time = IST
+    assert doc.available_at == datetime(2019, 2, 7, 16, 45, tzinfo=timezone.utc)  # naive manifest time = Eastern
 
 
 def test_synthetic_prefix_must_match_flag(tmp_path):
@@ -87,12 +89,12 @@ def test_synthetic_prefix_must_match_flag(tmp_path):
 
 def test_surprise_csv_validation(tmp_path):
     p = tmp_path / "s.csv"
-    p.write_text("event_datetime,target,path,rate_change_bps\n2019-02-07 10:00,1.5,-2.0,-25\n2019-04-04T10:00:00+05:30,0,1,0\n")
+    p.write_text("event_datetime,target,path,rate_change_bps\n2019-02-07 10:00,1.5,-2.0,-25\n2019-04-04T10:00:00-04:00,0,1,0\n")
     a, b = load_surprises(p, timedelta(hours=24))
-    assert a.event_datetime == datetime(2019, 2, 7, 4, 30, tzinfo=timezone.utc)  # naive = IST
+    assert a.event_datetime == datetime(2019, 2, 7, 15, 0, tzinfo=timezone.utc)  # naive = Eastern
     assert a.available_at - a.event_datetime == timedelta(hours=24)
     assert a.event_id == "2019-02-07T1000" and a.extras == {"rate_change_bps": -25.0}
-    assert b.event_datetime == datetime(2019, 4, 4, 4, 30, tzinfo=timezone.utc)
+    assert b.event_datetime == datetime(2019, 4, 4, 14, 0, tzinfo=timezone.utc)
     p.write_text("event_datetime,target\n2019-02-07 10:00,1.5\n")
     with pytest.raises(ValueError, match="path"):
         load_surprises(p, timedelta(hours=24))

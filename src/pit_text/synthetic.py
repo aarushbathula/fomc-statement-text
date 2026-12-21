@@ -1,4 +1,4 @@
-"""SYNTHETIC smoke-test data. Not RBI data. Not for research use.
+"""SYNTHETIC smoke-test data. Not real data. Not for research use.
 
 Generates tiny fake "statements", fake "minutes" and a fake surprise CSV so the
 plumbing can be run end to end. Three independent markers keep it from being
@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-MARKER = "[SYNTHETIC SMOKE-TEST TEXT - NOT RBI DATA]"
+MARKER = "[SYNTHETIC SMOKE-TEST TEXT - NOT REAL DATA]"
 
 HAWKISH = [
     "Inflation risks are tilted to the upside and warrant continued vigilance.",
@@ -42,7 +42,7 @@ NEUTRAL = [
 
 
 def generate(data_dir: Path, start_year: int = 2017, end_year: int = 2024, seed: int = 0,
-             tz: str = "Asia/Kolkata") -> None:
+             tz: str = "America/New_York") -> None:
     """Write 4 fake meetings per year into ``data_dir/raw`` and ``data_dir/surprises``."""
     rng = np.random.default_rng(seed)
     raw, sur = Path(data_dir) / "raw", Path(data_dir) / "surprises"

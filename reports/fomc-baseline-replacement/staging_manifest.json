@@ -814,14 +814,14 @@
     "The exact original raw statement snapshot was not preserved; reconstructed text differs from saved character totals on dates listed in the cleaning audit and may differ on other dates."
   ],
   "local_input_sha256": {
-    "fomc_phrases/config.yaml": "5cd715ca1e2ac11ecd7922fe4f825d4c5cd36128fa658c2b322ae5dc065b3a29",
+    "fomc_phrases/config.yaml": "e2ef3181e11cd0091ab602d72c1195de66a7e932cb70a0c8f2fc0a10b6eb6bd4",
     "fomc_phrases/data/external/fraser/download_log.csv": "105e17a0e7c88a275376b92c9ef563ad219b6c3525a7f8e35d095860d6048a6a",
     "fomc_phrases/data/external/fraser/meetings_1994_1999.csv": "4585b9378b48c6e4bfe7ff7d57b316708a50dd3544c97dad1e877b708df4d8da",
     "fomc_phrases/outputs/merged_fomc.csv": "98a9dee91fb8505bfe42b57e4af4cc5bafc62f8de01a7f6b30856dfe5894f87f",
     "fomc_phrases/outputs/stripped_summary.csv": "c08783c167fbc9ab236ba1638bae48cf934bdf30a201c4bd89678457dad845f7",
     "fomc_phrases/src/fomc_phrases/clean.py": "4cf581e3fa2521699975cabe9f35f6117ae8b7ebbf7383a9f5d4a8dc5af6218d",
-    "scripts/stage_fomc_inputs.py": "96bccdc29fb64c97f76233bf621b4f7bc6c3a6007fdc2259cdadf69e5234f60a",
-    "src/pit_rbi/ingest/fomc.py": "d9d9e74dd37da3a1f8f575e4a10ea95795d5cf1ce7102d7c6c42d9065072fe5e"
+    "scripts/stage_fomc_inputs.py": "9365e9a6ad18b75a7316fa52b59003874c28963fb1e166d50a242a36464b7a25",
+    "src/pit_text/ingest/fomc.py": "d9d9e74dd37da3a1f8f575e4a10ea95795d5cf1ce7102d7c6c42d9065072fe5e"
   },
   "output_sha256": {
     "cleaning_drops.csv": "4ce1cd38166185b4b344bd87f0030789b4e630252f69bfd38325ada6789d1ba4",

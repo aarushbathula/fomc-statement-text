@@ -11,6 +11,9 @@ Three designs, all scored on the same eligible meetings:
   rebuilt from current and earlier text only. Changes one thing: phrase
   construction. TF-IDF is built from the text in every design, so its row here
   is identical to the original by construction.
+- ``posthoc_stance_revised``: the original design with the stance codes revised on
+  review (``fomc_phrases/data/manual/stance_revisions.csv``); signed path only,
+  since the absolute-path controls do not use the stance code.
 - ``posthoc_controls_unpenalised``: the original design with the ridge penalty
   applied to the text features only. Changes one thing: the controls are no
   longer shrunk when text is added.
@@ -75,7 +78,7 @@ def common_events(cfg, docs, surprises, tables):
     return keep, dropped
 
 
-def run_baseline(cfg, docs, surprises, original, sensitivity, output_dir):
+def run_baseline(cfg, docs, surprises, original, sensitivity, output_dir, revised=None):
     """Run both outcomes and both designs on exactly the same event population."""
     groups = cfg.phrases.measures
     all_columns = list(dict.fromkeys(c for cols in groups.values() for c in cols))
@@ -84,19 +87,26 @@ def run_baseline(cfg, docs, surprises, original, sensitivity, output_dir):
     if len(selected) <= cfg.expanding.min_train:
         raise ValueError("not enough common events for the configured warm-up")
     summary, predictions, event_sets = [], [], []
-    designs = (("original_spec", original, True, "full_corpus_vocabulary", False, True),
-               ("posthoc_controls_only", original, False, "full_corpus_vocabulary", True, True),
-               ("posthoc_text_pit_only", sensitivity, True, "current_and_past_vocabulary", True, True),
-               ("posthoc_controls_unpenalised", original, True, "full_corpus_vocabulary", True, False))
-    for design, features, configured_controls, normalization, post_hoc, penalize_decision in designs:
+    targets = (cfg.first_test, *cfg.secondary_tests)
+    designs = [("original_spec", original, True, "full_corpus_vocabulary", False, True, selected, targets),
+               ("posthoc_controls_only", original, False, "full_corpus_vocabulary", True, True, selected, targets),
+               ("posthoc_text_pit_only", sensitivity, True, "current_and_past_vocabulary", True, True, selected,
+                targets),
+               ("posthoc_controls_unpenalised", original, True, "full_corpus_vocabulary", True, False, selected,
+                targets)]
+    if revised is not None:
+        by_id = {s.event_id: s for s in revised}
+        designs.append(("posthoc_stance_revised", original, True, "full_corpus_vocabulary", True, True,
+                        [by_id[s.event_id] for s in selected], (cfg.first_test,)))
+    for design, features, configured_controls, normalization, post_hoc, penalize_decision, events, fts in designs:
         indexed = features.set_index("doc_id")
-        for ft in (cfg.first_test, *cfg.secondary_tests):
+        for ft in fts:
             print(f"Evaluating {design}: {ft.target}", flush=True)
             if configured_controls:
                 decision = decision_feature_names(ft.decision_columns, ft.decision_categoricals)
             else:
                 decision = ["rate_change_bps" if ft.target == "path" else "abs_rate_change_bps"]
-            store = _store(cfg, docs, selected, ft.target, decision)
+            store = _store(cfg, docs, events, ft.target, decision)
             phrase = [TableFeaturizer(name, {idx: row.to_numpy(dtype=float)
                                             for idx, row in indexed[cols].iterrows()})
                       for name, cols in groups.items()]

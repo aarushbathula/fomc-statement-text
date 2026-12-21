@@ -74,3 +74,13 @@ def test_each_posthoc_design_changes_one_thing(tmp_path):
         # Controls only: fewer decision columns, same text features.
         assert (ctrl["decision"] != orig["decision"]).all()
         assert ctrl["decision"].str.count(r"\+").eq(0).all()
+
+
+def test_stance_revised_design_runs_on_signed_path_only(tmp_path):
+    cfg, docs, surprises, phrases, cols = inputs(tmp_path)
+    table, preds, _ = run_baseline(cfg, docs, surprises, phrases, phrases, tmp_path / "result", surprises)
+    revised = table[table.design == "posthoc_stance_revised"]
+    assert set(revised.target) == {"path"} and revised.post_hoc.all()
+    orig = table[(table.design == "original_spec") & (table.target == "path")].set_index("measure")
+    # Identical codes give identical results.
+    assert np.allclose(revised.set_index("measure").loc[orig.index, "r2_gain"], orig["r2_gain"])

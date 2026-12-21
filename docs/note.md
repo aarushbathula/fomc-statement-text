@@ -54,8 +54,12 @@ TF-IDF, revival and novelty only).**
 | | abs_path | TF-IDF | +0.033 | [−0.011, 0.094] |
 | | abs_path | Revival | −0.019 | [−0.055, 0.006] |
 | | abs_path | Novelty | −0.009 | [−0.016, −0.003] |
+| (d) 2015-12-16 stance revised to tighter | path | TF-IDF | +0.014 | [−0.044, 0.079] |
+| | path | Revival | −0.023 | [−0.074, 0.015] |
+| | path | Novelty | +0.004 | [−0.028, 0.036] |
 
-Decision-only R²: 0.068 and 0.080 in (a); 0.108 and 0.146 in (c), where it is OLS.
+Decision-only R²: 0.068 and 0.080 in (a); 0.108 and 0.146 in (c), where it is OLS;
+0.113 on the signed path in (d).
 
 **What it rules out.** No full-sample interval for the signed path surprise lies
 above zero. The primary design excludes at 95% a gain above 2.6 R² points for
@@ -70,8 +74,10 @@ up to 15 points against the decision's own 11. Fine-tuned or generative language
 models. Other targets, windows or nonlinear models.
 
 **Limitations.**
-1. The stance directions in the benchmark were drafted by an LLM and reviewed by the
-   author, who changed none. They were written with the full sample in view, so the
+1. The stance directions in the benchmark had one pass each from an LLM and from the
+   author. The author's pass came after all results were seen and changed one code,
+   2015-12-16, from ambiguous to tighter; design (d) uses it, and the signed-path gains
+   move by at most 0.003. The codes were written with the full sample in view, so the
    benchmark carries hindsight. Design (a) drops them; no full-sample interval lies
    above zero there either.
 2. Statement text is a reconstruction from a pinned public source; 56 dates differ in
@@ -79,7 +85,7 @@ models. Other targets, windows or nonlinear models.
    were not rebuilt.
 3. USMPD timestamps are assumed to be release times. TF-IDF/SVD is fit before the
    inner CV split.
-4. 30 cells are reported: 12 primary, 18 post hoc. Intervals are not adjusted for
+4. 33 cells are reported: 12 primary, 21 post hoc. Intervals are not adjusted for
    multiplicity. For the absolute path, revival and novelty lie below zero in the
    primary design but include zero after a Bonferroni adjustment over the 12 primary
    cells.
@@ -92,4 +98,4 @@ fragments are committed). Surprises: USMPD, Federal Reserve Bank of San Francisc
 (Acosta, Ajello, Bauer, Loria & Miranda-Agrippino 2025, FRBSF WP 2025-30); only derived
 factors are committed, credited, for non-commercial use. ChronoBERT: He, Lv, Manela
 and Wu (2025). Code and documents were written with AI coding assistants, and the
-stance codes were drafted with an LLM and reviewed by the author (Limitations, 1).
+stance codes had one pass from an LLM and one from the author (Limitations, 1).

@@ -150,6 +150,17 @@ design comes from the shared penalty, not from the text. With the controls
 unpenalised, the upper bound for TF-IDF on the signed path surprise falls from 8.4 to
 4.2 points.
 
+### Post hoc: stance code revised on review
+
+Design (d) is the primary design with the 2015-12-16 stance code changed from
+ambiguous to tighter. Only the signed path uses the stance code.
+
+| Text | R² decision | R² decision+text | ΔR² | 95% CI |
+|---|---:|---:|---:|---:|
+| TF-IDF | 0.113 | 0.126 | +0.014 | [−0.044, 0.079] |
+| Revival | 0.113 | 0.090 | −0.023 | [−0.074, 0.015] |
+| Novelty | 0.113 | 0.117 | +0.004 | [−0.028, 0.036] |
+
 ### Post hoc: by sub-period
 
 Primary design, signed path, split by meeting date. Same saved forecasts, no refit;
@@ -182,7 +193,7 @@ The zero-lower-bound years show the widest TF-IDF interval and no significant ga
   to zero (−0.001, −0.003), and with a Bonferroni adjustment over the 12 primary
   cells (99.6% intervals: [−0.098, 0.010] and [−0.069, 0.003]) they include zero.
 - **Multiplicity.** The primary design has 12 cells (6 measures × 2 targets); the
-  post-hoc designs add 18 (16 distinct; TF-IDF repeats in (b)). No interval is adjusted for multiple comparisons except
+  post-hoc designs add 21 (19 distinct; TF-IDF repeats in (b)). No interval is adjusted for multiple comparisons except
   where stated above.
 
 ## What it does not show
@@ -200,10 +211,11 @@ The zero-lower-bound years show the widest TF-IDF interval and no significant ga
 |---|---|
 | 29 Nov 2026, 14:11 | GSS surprises merged with the phrase measures (`merged_fomc.csv`) |
 | 29 Nov 2026, 15:59 | Rate, guidance and stance controls built; stance directions drafted by an LLM |
-| 29 Nov 2026, 16:00 | Mean path surprise tabulated by stance code; codes not changed afterwards |
+| 29 Nov 2026, 16:00 | Mean path surprise tabulated by stance code |
 | 29 Nov 2026, 16:08–16:38 | First full run of `config_fomc.yaml`: all six measures, both targets, and a wider penalty grid |
 | 2 Dec 2026, 02:06 | `config_fomc.yaml` first committed (`114dab2`) |
 | 2 Dec 2026, 02:20 | First committed results (`7b0afa3`), TF-IDF and phrase measures only |
+| 21 Dec 2026 | Author's review of the stance codes; 2015-12-16 revised from ambiguous to tighter, reported as post-hoc design (d) |
 
 The design was therefore committed after the first results were seen. The primary
 TF-IDF, revival and novelty estimates of 29 November equal those reported here to the
@@ -220,12 +232,15 @@ Built by [`fomc_phrases/src/fomc_phrases/controls.py`](fomc_phrases/src/fomc_phr
 |---|---|---|
 | `rate_change_bps` | regex on the announced target, differenced from the previous statement and checked against the stated move | the statement and earlier statements |
 | `guidance_regime` → `guidance_change` | match to one of 61 regex patterns defining guidance regimes; 1 when the regime differs from the previous statement's | the statement and earlier statements; the patterns were written with the full sample in view |
-| `stance_change` | direction (tighter / looser / ambiguous) of each of the 66 regime changes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | drafted by an LLM from the wording of each statement and its predecessor, then reviewed by the author; no direction was changed |
+| `stance_change` | direction (tighter / looser / ambiguous) of each of the 66 regime changes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | one pass by an LLM from the wording of each statement and its predecessor, then one pass by the author |
 
 No surprise values were displayed while the directions were drafted, but the surprises
 were in the same file, and the LLM is not point in time. The codes were tabulated
-against the path surprise immediately afterwards, reviewed and kept. The benchmark therefore
-carries hindsight. Design (a) removes these codes.
+against the path surprise immediately afterwards. The author's pass, after all results
+were seen, changed one direction: 2015-12-16, from ambiguous to tighter
+([`stance_revisions.csv`](fomc_phrases/data/manual/stance_revisions.csv)). The
+committed codes remain the primary design. The benchmark carries hindsight. Design (a)
+removes these codes and design (d) uses the revised one.
 
 ## Limits
 

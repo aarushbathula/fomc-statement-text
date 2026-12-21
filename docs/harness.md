@@ -20,8 +20,8 @@ pit-text first-test --config config_fomc.yaml
 
 `fomc-ingest` reads the `fomc_phrases/` subproject's outputs (scheduled statements,
 point-in-time GSS factors, decision controls, phrase measures) and writes the harness
-inputs under `data/fomc/`. `config_fomc.yaml` holds the design; it was committed before
-any result was committed: `path` is the primary outcome, `abs_path` secondary, 48 training meetings
+inputs under `data/fomc/`. `config_fomc.yaml` holds the design (committed after a first
+run; see the README timeline): `path` is the primary outcome, `abs_path` secondary, 48 training meetings
 before the first prediction. Two extra measures, `revival` and `novelty`, are the
 era-normalised phrase measures. Each gain comes with a block-bootstrap 95% interval
 (`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`). The file is kept

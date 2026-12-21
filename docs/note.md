@@ -15,8 +15,8 @@ available before it. Benchmark: the decision alone (rate change plus a coded sta
 guidance change). Text measures: TF-IDF (8 SVD components), phrase revival, phrase
 novelty. No language model in the text measures. Estimand: ΔR², the reduction in squared error relative to
 the historical mean. Interval: 95% moving-block bootstrap (5,000 draws, block 8). The
-configuration was committed before any result was committed and has not changed
-since. Git cannot show that no result was seen earlier.
+configuration was committed on 2 December 2026, three days after a first full run on
+29 November; it has not changed since.
 
 **Result (primary design).**
 
@@ -61,11 +61,10 @@ points, which is large relative to the decision's own 11. Value from language-mo
 representations, which were not tested. Other targets, windows or nonlinear models.
 
 **Limitations.**
-1. The guidance codes in the benchmark were drafted by the author and an LLM in two
-   passes. Their regime patterns were
-   written with the full sample in view, and the repository cannot show they were made
-   without the surprises visible. The primary design is therefore not certified free
-   of lookahead. Dropping the codes, design (a), leaves the conclusion unchanged.
+1. The stance directions in the benchmark were drafted by an LLM on 29 November 2026,
+   tabulated against the path surprise, and kept. The regime patterns were written with
+   the full sample in view. The benchmark therefore carries hindsight; design (a)
+   removes it and leaves the conclusion unchanged.
 2. Statement text is a reconstruction from a pinned public source; 56 dates differ in
    character count from the lost original. The saved surprises and phrase measures
    were not rebuilt.

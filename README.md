@@ -146,27 +146,38 @@ the widest TF-IDF interval and no significant gain.
 - **Other targets, horizons or model classes.** Only the GSS path factor, at the
   USMPD announcement window, with linear ridge.
 
-## Controls: how the codes were made
+## Timeline
 
-Built by [`fomc_phrases/src/fomc_phrases/controls.py`](fomc_phrases/src/fomc_phrases/controls.py),
-added in commit `40e4e52` (dated 2026-12-02 02:06:57, same second as the config).
+| Date (UTC) | Event |
+|---|---|
+| 29 Nov 2026, 14:11 | GSS surprises merged with the phrase measures (`merged_fomc.csv`) |
+| 29 Nov 2026, 15:59 | Rate, guidance and stance controls built; stance directions drafted by an LLM |
+| 29 Nov 2026, 16:00 | Mean path surprise tabulated by stance code; codes not changed afterwards |
+| 29 Nov 2026, 16:08–16:38 | First full run of `config_fomc.yaml`: all six measures, both targets, and a wider penalty grid |
+| 2 Dec 2026, 02:06 | `config_fomc.yaml` first committed (`114dab2`) |
+| 2 Dec 2026, 02:20 | First committed results (`7b0afa3`), TF-IDF and phrase measures only |
 
-| Control | How it is made | Information used |
+The design was therefore committed after the first results were seen. The primary
+TF-IDF, revival and novelty estimates of 29 November equal those reported here to the
+third decimal, which indicates the design was not changed between that run and the
+commit; the working files of 29 November were not retained, so this cannot be shown
+directly. `config_fomc.yaml` has not changed since 2 December (SHA-256
+`f2a6a94294b66c9f041e741b2a63371d3e376fab145074a10e80ba8f4b85d262`).
+
+## Controls
+
+Built by [`fomc_phrases/src/fomc_phrases/controls.py`](fomc_phrases/src/fomc_phrases/controls.py).
+
+| Control | Construction | Information used |
 |---|---|---|
-| `rate_change_bps` | regex on the statement's announced target, differenced from the previous statement and checked against the stated move | that statement and earlier statements |
-| `guidance_regime` → `guidance_change` | the statement is matched to one of 61 hand-written regex patterns, which define guidance "regimes"; `guidance_change` = 1 when the regime differs from the previous statement's | that statement and earlier ones; **but the patterns were written with all statements through 2026 in view** |
-| `stance_change` | for each of the 66 regime changes, a direction (tighter / looser / ambiguous), drafted by the author and an LLM in two passes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | the notes cite only the wording of that statement against the previous one and the same-day rate decision |
+| `rate_change_bps` | regex on the announced target, differenced from the previous statement and checked against the stated move | the statement and earlier statements |
+| `guidance_regime` → `guidance_change` | match to one of 61 regex patterns defining guidance regimes; 1 when the regime differs from the previous statement's | the statement and earlier statements; the patterns were written with the full sample in view |
+| `stance_change` | direction (tighter / looser / ambiguous) of each of the 66 regime changes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | drafted by an LLM from the wording of each statement and its predecessor; committed unchanged |
 
-The LLM that helped draft the directions is not point in time, so they may carry
-hindsight.
-
-What the history shows: `guidance_transitions.csv` holds dates, regimes, a direction
-and a note on wording; it contains no surprise values. It first appears in commit
-`40e4e52`, together with `merged_fomc.csv`, which joins the codes to the surprise
-series. The GSS ingestion code was committed in the same second. No earlier commit
-contains surprise data. The history therefore cannot order the codes and the
-surprises, and the primary design is not certified free of lookahead in its controls. Design (a)
-drops these codes and gives the same headline: no interval above zero.
+No surprise values were displayed while the directions were drafted, but the surprises
+were in the same file, and the LLM is not point in time. The codes were tabulated
+against the path surprise immediately afterwards and kept. The benchmark therefore
+carries hindsight. Design (a) removes these codes.
 
 ## Limits
 
@@ -265,4 +276,4 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 | `scripts/` | FOMC staging and baseline runner |
 | `reports/fomc-baseline-replacement/` | the result above |
 | `docs/note.md` | one-page research note |
-| `config_fomc.yaml` | the design, as committed before any result |
+| `config_fomc.yaml` | the design (see [Timeline](#timeline)) |

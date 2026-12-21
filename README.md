@@ -105,7 +105,7 @@ precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-r
 - **Two phrase measures make the absolute-path forecast worse.** In the primary
   design, revival (−3.2 points) and novelty (−2.3 points) have 95% intervals entirely
   below zero. The same holds when the phrase measures are rebuilt point in time (b).
-  It does not hold without the hand-coded controls (a). These intervals end close
+  It does not hold without the stance and guidance controls (a). These intervals end close
   to zero (−0.001, −0.003), and with a Bonferroni adjustment over the six primary
   cells (99.2% intervals: [−0.093, 0.008] and [−0.063, 0.002]) they include zero.
 - **Multiplicity.** 3 text measures × 2 targets × 3 designs = 18 cells (16 distinct;
@@ -130,9 +130,12 @@ added in commit `40e4e52` (dated 2026-12-02 02:06:57, same second as the config)
 |---|---|---|
 | `rate_change_bps` | regex on the statement's announced target, differenced from the previous statement and checked against the stated move | that statement and earlier statements |
 | `guidance_regime` → `guidance_change` | the statement is matched to one of 61 hand-written regex patterns, which define guidance "regimes"; `guidance_change` = 1 when the regime differs from the previous statement's | that statement and earlier ones; **but the patterns were written with all statements through 2026 in view** |
-| `stance_change` | for each of the 66 regime changes, a hand-assigned direction (tighter / looser / ambiguous) with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | the notes cite only the wording of that statement against the previous one and the same-day rate decision |
+| `stance_change` | for each of the 66 regime changes, a direction (tighter / looser / ambiguous), drafted by the author and an LLM in two passes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | the notes cite only the wording of that statement against the previous one and the same-day rate decision |
 
-Design (a) drops these codes and gives the same headline: no interval above zero.
+The LLM that helped draft the directions is not point in time, so they may carry
+hindsight, and git cannot show they were set before the surprises were in view. The
+primary design is therefore not certified free of lookahead in its controls. Design (a)
+drops these codes and gives the same headline: no interval above zero.
 
 ## Limits
 

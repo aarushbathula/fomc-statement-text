@@ -13,7 +13,7 @@ surprises in the San Francisco Fed's USMPD (not OIS). Secondary target: its abso
 value. Ridge regression on an expanding window, refit at each event using only labels
 available before it. Benchmark: the decision alone (rate change plus a coded stance or
 guidance change). Text measures: TF-IDF (8 SVD components), phrase revival, phrase
-novelty. No language model. Estimand: ΔR², the reduction in squared error relative to
+novelty. No language model in the text measures. Estimand: ΔR², the reduction in squared error relative to
 the historical mean. Interval: 95% moving-block bootstrap (5,000 draws, block 8). The
 configuration was committed before any result was committed and has not changed
 since. Git cannot show that no result was seen earlier.
@@ -79,5 +79,5 @@ Reserve Bank of St. Louis (non-commercial use with attribution; only URLs, hashe
 fragments are committed). Surprises: USMPD, Federal Reserve Bank of San Francisco
 (Acosta, Ajello, Bauer, Loria & Miranda-Agrippino 2025, FRBSF WP 2025-30); only derived
 factors are committed, credited, for non-commercial use. Code and documents were
-written with AI coding assistants. No language model is used in the measurement or
-the forecasts.
+written with AI coding assistants, and the stance codes were drafted with an LLM
+(Limitations, 1). No language model is used in the text measures or the forecasts.

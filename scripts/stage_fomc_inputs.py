@@ -2,7 +2,7 @@
 """Stage FOMC inputs from a pinned public source and saved phrase snapshot.
 
 Run from the repository root: python scripts/stage_fomc_inputs.py
-Only writes under data/fomc. See scripts/FOMC_STAGING.md for limitations.
+Only writes under data/fomc. Provenance and limits: README, Reproduce.
 """
 from __future__ import annotations
 

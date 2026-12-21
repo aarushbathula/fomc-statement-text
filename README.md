@@ -45,6 +45,14 @@ where SSE<sub>mean</sub> is the squared error of the expanding historical mean.
 | Novelty | new n-gram share and TF-IDF dissimilarity to the previous scheduled statement, each minus its trailing mean |
 | Interval | 95%, circular moving-block bootstrap of the paired forecast errors, 5,000 draws, block 8, seed 0; models not refit |
 
+The saved snapshot has 227 post-2000 statements. The 13 unscheduled ones are
+excluded: 12 have a matched surprise and 2019-10-11 has none. USMPD events on
+2019-10-04, 2020-03-19, 2020-03-31 and 2020-08-27 have no matching statement
+([merge report](fomc_phrases/outputs/merge_report.md)). The 48 training-only events
+are listed in [`dropped_events.csv`](reports/fomc-baseline-replacement/dropped_events.csv);
+exclusions, sources and hashes are in
+[`staging_manifest.json`](reports/fomc-baseline-replacement/staging_manifest.json).
+
 ### Surprise series
 
 `path` is the Gürkaynak, Sack & Swanson (2005) path factor computed from the five
@@ -99,7 +107,7 @@ Each design changes exactly one thing relative to the primary design.
 
 Sources: [`summary.csv`](reports/fomc-baseline-replacement/summary.csv) (full
 precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-replacement/event_predictions.csv)
-(per event), [report](reports/fomc-baseline-replacement/fomc-baseline-report.md).
+(per event).
 
 ### Post hoc: penalty on the text only
 
@@ -239,8 +247,18 @@ statement and FRASER text and verifies checksums. Outputs go to
 `reports/fomc-baseline-replacement/`, including `staging_manifest.json` (sources,
 hashes, exclusions) and `run_manifest.json` (package versions, hashes). Re-running
 from a clean checkout reproduces every reported digit. Full-precision values can
-differ in the last bits (≤ 2e-15) across Python patch versions. Provenance:
-[`scripts/FOMC_STAGING.md`](scripts/FOMC_STAGING.md).
+differ in the last bits (≤ 2e-15) across Python patch versions.
+
+The runner first calls `scripts/stage_fomc_inputs.py`. It fetches the
+`vtasca/fed-statement-scraping` communications CSV at the commit pinned in the script
+and the FRASER texts listed in `download_log.csv`, checks each against its SHA-256,
+and caches them under `data/fomc/sources`. It cleans the text with the committed
+rules and compares per-date sentence and removal counts and character totals with the
+committed cleaning audit. Counts must match; character mismatches are recorded in the
+manifest. Surprises, controls and the saved phrase measures are read from
+`merged_fomc.csv`, not rebuilt. In `data/fomc/history.parquet`, `available_at` is
+empty where the snapshot has no USMPD timestamp; do not use those rows as intraday
+point-in-time records. `--no-fraser` skips the 1994–1999 downloads.
 
 Figure, sub-period table and basis-point magnitudes, from the saved results (needs
 matplotlib):

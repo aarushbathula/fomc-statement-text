@@ -1,4 +1,4 @@
-# Contrastive fact probes for leakage testing (see src/pit_rbi/leakage/probes.py).
+# Contrastive fact probes for leakage testing (see src/pit_text/leakage/probes.py).
 #
 # Fields: id, template (exactly one {} slot), candidates, answer, fact_date,
 # optional note. `answer` must be one of `candidates`; chance = 1/len(candidates).
@@ -30,11 +30,6 @@ probes:
     candidates: [Wim Duisenberg, Jean-Claude Trichet, Hans Tietmeyer, Alexandre Lamfalussy, Helmut Schlesinger]
     answer: Wim Duisenberg
     fact_date: 1998-05-03
-  - id: ctrl_rbi_jalan_1997
-    template: "In November 1997 {} was appointed Governor of the Reserve Bank of India."
-    candidates: [Bimal Jalan, Manmohan Singh, Montek Singh Ahluwalia, Yashwant Sinha, Palaniappan Chidambaram]
-    answer: Bimal Jalan
-    fact_date: 1997-11-22
   - id: ctrl_us_reagan_1980
     template: "The winner of the 1980 U.S. presidential election was {}."
     candidates: [Ronald Reagan, Jimmy Carter, Walter Mondale, Gerald Ford, George Bush]
@@ -55,11 +50,6 @@ probes:
     candidates: [Tony Blair, John Major, Margaret Thatcher, Neil Kinnock, Gordon Brown]
     answer: Tony Blair
     fact_date: 1997-05-02
-  - id: ctrl_india_rajiv_1984
-    template: "In 1984 {} became Prime Minister of India."
-    candidates: [Rajiv Gandhi, Indira Gandhi, Morarji Desai, Charan Singh, Narasimha Rao]
-    answer: Rajiv Gandhi
-    fact_date: 1984-10-31
   - id: ctrl_ussr_gorbachev_1985
     template: "In 1985 {} became General Secretary of the Communist Party of the Soviet Union."
     candidates: [Mikhail Gorbachev, Konstantin Chernenko, Yuri Andropov, Leonid Brezhnev, Boris Yeltsin]
@@ -75,36 +65,6 @@ probes:
     candidates: [Frankfurt, Brussels, Paris, Luxembourg, Amsterdam]
     answer: Frankfurt
     fact_date: 1998-06-01
-
-  # ---- RBI governors
-  - id: rbi_gov_rajan_2013
-    template: "In August 2013 {} was appointed Governor of the Reserve Bank of India."
-    candidates: [Raghuram Rajan, Duvvuri Subbarao, Urjit Patel, Subir Gokarn, Rakesh Mohan]
-    answer: Raghuram Rajan
-    fact_date: 2013-08-06
-  - id: rbi_gov_patel_2016
-    template: "In August 2016 {} was appointed Governor of the Reserve Bank of India."
-    candidates: [Urjit Patel, Raghuram Rajan, Subir Gokarn, Rakesh Mohan, Arundhati Bhattacharya]
-    answer: Urjit Patel
-    fact_date: 2016-08-20
-  - id: rbi_gov_das_2018
-    template: "In December 2018 {} was appointed Governor of the Reserve Bank of India."
-    candidates: [Shaktikanta Das, Urjit Patel, Viral Acharya, Hasmukh Adhia, Raghuram Rajan]
-    answer: Shaktikanta Das
-    fact_date: 2018-12-11
-  - id: rbi_gov_malhotra_2024
-    template: "In December 2024 {} was appointed Governor of the Reserve Bank of India."
-    candidates: [Sanjay Malhotra, Shaktikanta Das, Michael Patra, Ajay Seth, Viral Acharya]
-    answer: Sanjay Malhotra
-    fact_date: 2024-12-09
-
-  # ---- 2016 framework
-  - id: rbi_fit_target_2016
-    template: "In 2016 India formally adopted flexible inflation targeting, with a consumer price inflation target of {} per cent."
-    candidates: ["4", "2", "3", "5", "6"]
-    answer: "4"
-    fact_date: 2016-08-05
-    note: "Weak: a small number carries a strong prior. Expect a level off chance in all vintages; look for a step in 2016."
 
   # ---- major US events
   - id: us_fed_bernanke_2005

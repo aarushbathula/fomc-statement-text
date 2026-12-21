@@ -1,33 +1,31 @@
-# The pit_rbi package
+# The pit_text package
 
-Manual for the package in `src/pit_rbi/`. Paths are relative to the repository root.
+Manual for the package in `src/pit_text/`. Paths are relative to the repository root.
 
-Point-in-time text measurement of RBI monetary policy communication, using
-chronologically consistent language models (ChronoBERT; He, Lv, Manela & Wu 2025).
-Text measures are built to be linked to high-frequency monetary policy surprises
-for India (OIS target/path shocks).
+Point-in-time text measurement for FOMC statements. Every fitted object, from
+vocabularies to ridge coefficients, sees only what was public before each event. The
+package can also embed statements with chronologically consistent language models
+(ChronoBERT; He, Lv, Manela & Wu 2025), but no language model is in the result in the
+[README](../README.md).
 
-For RBI this is still a **skeleton**: interfaces, the lookahead guard, tests, and a
-smoke test on synthetic data. There is no RBI data in the repo and no RBI result
-here means anything yet. The same harness runs the FOMC result in the [README](../README.md).
-
-## Original FOMC harness command
+## The FOMC run
 
 ```bash
-pit-rbi fomc-ingest
+pit-text fomc-ingest
 ```
 
 ```bash
-pit-rbi first-test --config config_fomc.yaml
+pit-text first-test --config config_fomc.yaml
 ```
 
 `fomc-ingest` reads the `fomc_phrases/` subproject's outputs (scheduled statements,
 point-in-time GSS factors, decision controls, phrase measures) and writes the harness
 inputs under `data/fomc/`. `config_fomc.yaml` holds the design; it was committed before
-any result was committed (see the README for what git does and does not show): `path` is the primary outcome, `abs_path` secondary, 48 training meetings
+any result was committed: `path` is the primary outcome, `abs_path` secondary, 48 training meetings
 before the first prediction. Two extra measures, `revival` and `novelty`, are the
 era-normalised phrase measures. Each gain comes with a block-bootstrap 95% interval
-(`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`).
+(`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`). The file is kept
+byte for byte as committed, so its comments use the package's earlier command names.
 
 Known non-point-in-time pieces: the guidance codes and cleaning rules were written with
 the whole sample in view, and the phrase lemmatiser checks words against the full
@@ -52,7 +50,7 @@ bases, scalers, ridge penalties and coefficients. It is enforced in code:
 | Labels become available `label_lag_hours` after the event | `ingest/surprises.py` | Training on a surprise before its window closed |
 | Hypothesis property tests: rewrite all data dated ≥ t, outputs before t are bit-identical | `tests/` | Regressions in any of the above |
 
-### The one exception, and two things for you to check
+### The one exception, and two things to check
 
 1. **The event's own inputs.** The statement released at `t` and the decision
    regressors (by default the `target` surprise) are dated `t`, not before it. They
@@ -69,7 +67,7 @@ bases, scalers, ridge penalties and coefficients. It is enforced in code:
    per-window flags are in the `params` column of the predictions file. Rare
    stance changes will trip this in early windows; that is expected.
 3. **Which documents belong to an event:** type in `events.input_doc_types`, same
-   IST meeting date, and public no later than event time +
+   local meeting date, and public no later than event time +
    `events.input_tolerance_minutes`. Check this matches how your surprise
    timestamps and release times line up.
 
@@ -98,58 +96,54 @@ Run from the repo root.
 
 | Command | What it does |
 |---|---|
-| `pit-rbi refresh-vintages` | Query the Hub for `manelalab` ChronoBERT checkpoints, cache to `data/interim/vintage_registry.json` |
-| `pit-rbi ingest` | `data/raw/*` → `data/processed/documents.parquet` |
-| `pit-rbi first-test` | Expanding-window test; writes `data/processed/first_test.csv` |
-| `pit-rbi probes [--vintage REPO ...] [--all] [--mode l2r\|single]` | Contrastive leakage probes; default is the 1999 checkpoint only |
-| `pit-rbi smoke [--with-unconstrained]` | End-to-end on synthetic data with the 1999 checkpoint |
+| `pit-text refresh-vintages` | Query the Hub for `manelalab` ChronoBERT checkpoints, cache to `data/interim/vintage_registry.json` |
+| `pit-text ingest` | `data/raw/*` → `data/processed/documents.parquet` |
+| `pit-text first-test` | Expanding-window test; writes `data/processed/first_test.csv` |
+| `pit-text probes [--vintage REPO ...] [--all] [--mode l2r\|single]` | Contrastive leakage probes; default is the 1999 checkpoint only |
+| `pit-text smoke [--with-unconstrained]` | End-to-end on synthetic data with the 1999 checkpoint |
 
-(`.venv/bin/pit-rbi`, or activate the venv first.)
+(`.venv/bin/pit-text`, or activate the venv first.)
 
 ## Dropping in real data
 
-**RBI documents** go in `data/raw/`, named
+**Documents** go in `data/raw/`, named
 
 ```
 YYYY-MM-DD_<doc_type>[_anything].<txt|html|pdf>
 ```
 
-with the meeting/announcement date in IST and `doc_type` one of `statement`,
-`minutes`, `governor_statement`, `other`. `available_at` defaults to the date plus
-`ingest.release_defaults` in `config.yaml` (statement 10:00 IST same day; minutes
-+14 days 17:00 IST). **These defaults are placeholders**: RBI announcement times
-changed over the years. Set exact release times per file in
-`data/raw/manifest.csv`:
+with the local meeting date and `doc_type` one of `statement`, `minutes`, `other`.
+`available_at` defaults to the date plus `ingest.release_defaults` in the config. Set
+exact release times per file in `data/raw/manifest.csv`:
 
 ```
 filename,available_at
-2019-02-07_statement.pdf,2019-02-07T11:45:00+05:30
+2019-01-30_statement.txt,2019-01-30T14:00:00-05:00
 ```
 
-(times without an offset are read as IST). If unsure, err late: a too-late
-`available_at` loses data, a too-early one is lookahead. No scraping is implemented;
-`ingest/rbi.py` has unverified URL patterns as comments only. Text extraction is
+(times without an offset are read in the config's `timezone`). If unsure, err late: a
+too-late `available_at` loses data, a too-early one is lookahead. Text extraction is
 basic (no removal of page chrome or tables).
 
 **Surprises** go in `data/surprises/surprises.csv`:
 
 ```
 event_datetime,target,path,rate_change_bps,stance_change
-2019-02-07T11:45:00+05:30,-3.1,1.7,-25,looser
+2019-01-30T14:00:00-05:00,-3.1,1.7,0,looser
 ```
 
 `event_datetime`, `target`, `path` are always required; `rate_change_bps` and
 `stance_change` are required by the default config. `stance_change` must be one
-of the levels listed in `first_test.decision_categoricals` (default `none`,
-`tighter`, `looser`; the first is the reference level). The levels are fixed in
+of the levels listed in `first_test.decision_categoricals` (`none`, `tighter`,
+`looser`, `ambiguous` in `config_fomc.yaml`; the first is the reference level). The levels are fixed in
 config rather than read from the data, so the dummy columns do not depend on the
 sample; an unlisted value is an error. You have to code `stance_change` yourself
 from the stated stance; nothing here derives it. Timestamps without an offset are
-read as IST. Any extra numeric column can be added to `decision_columns`. The reaction-function / information /
+read in the config's `timezone`. Any extra numeric column can be added to `decision_columns`. The reaction-function / information /
 pure-shock decomposition is not wired in yet; add those columns and point
 `first_test.target` at the one you want.
 
-Then: `pit-rbi ingest`, `pit-rbi first-test`. Each vintage needed is downloaded on
+Then: `pit-text ingest`, `pit-text first-test`. Each vintage needed is downloaded on
 first use (~600 MB each); embeddings are cached in
 `data/processed/embeddings/` keyed by `(doc_id, vintage, pooling, chunk config)`
 and never recomputed.
@@ -170,30 +164,9 @@ path surprise on (a) decision regressors only and (b) decision + text, and the g
 regression is ridge with the penalty chosen per window; change it in
 `analysis/first_test.py` (`RegressionSpec.make_model`).
 
-## Things found while building this
+## Leakage probes
 
-- **Checkpoint names** match the expected pattern: 26 yearly repos,
-  `manelalab/chrono-bert-v1-19991231` … `-20241231`. `chrono-gpt-*` repos in the
-  same org are ignored by the regex.
-- **Max length:** the checkpoints declare 8,192 tokens, not 1,024. That figure is
-  inherited from the ModernBERT architecture config and is likely architectural,
-  not the sequence length ChronoBERT was pretrained with (check the paper before
-  going above 1,024). The default window stays 1,024 (`chunking.window`).
-- **The tokenizer is not point-in-time.** All vintages ship the same tokenizer
-  file, and its vocabulary was fit on modern text: " Obama", " Biden", " COVID" and
-  " Brexit" are single tokens in the 1999 checkpoint. Only word-piece boundaries
-  are affected (the token embeddings were trained on pre-cutoff text), but it is a
-  channel the checkpoint cutoff does not close.
-- **Leakage probes: no sign of leakage, but the test cannot yet certify its
-  absence.** See the next section.
-- **Unconstrained benchmark:** off in `make smoke`; `pit-rbi smoke
-  --with-unconstrained` runs it. Done once with the real
-  `answerdotai/ModernBERT-base` on the synthetic data: it runs end to end and its
-  row is labelled `unconstrained[CONTAMINATED]`, `point_in_time=False`.
-
-## Leakage probes: method and what the 26-vintage run showed
-
-`pit-rbi probes --all` scores every probe in `probes.yaml` (fields: `id`,
+`pit-text probes --all` scores every probe in `probes.yaml` (fields: `id`,
 `template` with one `{}`, `candidates`, `answer`, `fact_date`) against every
 vintage and writes, under `data/processed/`:
 
@@ -216,43 +189,14 @@ beyond the plain "mask each answer token in turn":
   content-free carrier sentence. Raw scores mostly rank candidates by how common
   and short the name is. Both versions are in the output.
 
-**Tokenisation check.** Of the old top-1 probe answers, Clinton, Das, Obama, Trump,
-Powell and Biden are one token; Greenspan, Rajan, Patel and Lehman two; Bernanke
-and Malhotra three. Multi-token answers explain the old Greenspan failure (top-1
-filling cannot produce it) but not Clinton, which is a single token and still
-failed.
-
-**Results (all 26 vintages, 12 controls + 13 dated facts, chance = 0.2):**
-
-- **Controls do not pass.** The 1999 checkpoint ranks the true answer first on 3
-  of 12 pre-1999 controls (Greenspan 0.89, Blair 0.83, Mandela 0.51) and is above
-  chance on 4 of 12 with prior adjustment; 3 and 5 of 12 raw. No vintage ranks
-  more than 4 of 12 first (adjusted) or 6 of 12 (raw). Control scores are also
-  unstable across vintages (Greenspan is ≥ 0.4 through 2013 and ≈ 0 afterwards).
-- **Where there is signal, it has the leakage-free shape.** Powell, Yellen, Rajan,
-  Das and coronavirus sit at or below chance in vintages before the fact and rise
-  only afterwards, typically with a lag of several years (Rajan, appointed 2013,
-  first exceeds chance in the 2022 vintage).
-- **The 34 flags are not credible evidence of leakage.** They are four probes:
-  Biden (20 flags: high in every vintage from 2000 and *lower* after 2020, so a
-  candidate-set artefact), Malhotra (9) and Patel (4) (erratic across adjacent
-  vintages, rare multi-token names where the prior adjustment amplifies noise),
-  and Obama once (0.501 in the 2007 vintage, when he was already a declared
-  candidate).
-
-So: nothing here contradicts the authors' cutoff claim, but with controls failing
-this test has too little power to confirm it. Before relying on it: several
-paraphrased templates per fact averaged together, more and better-matched
-candidates, and controls that a 1999 model demonstrably knows.
-
 ## Layout
 
 ```
-config.yaml  probes.yaml  Makefile  pyproject.toml
-src/pit_rbi/
+config_fomc.yaml  probes.yaml  Makefile  pyproject.toml
+src/pit_text/
   asof.py            Store, AsOf, Fitted, LookaheadError  (start here)
   schemas.py         Document, Event, Surprise, Vintage, Example
-  config.py          pydantic models for config.yaml
+  config.py          pydantic models for the config
   vintages.py        Hub registry + strict selection
   chunking.py        token windows with overlap, chunk→doc mapping
   embed.py           encoder, parquet cache, EmbeddingFeaturizer (PIT PCA)
@@ -260,15 +204,11 @@ src/pit_rbi/
   models/expanding.py   harness, in-window CV, RidgeWindowModel, OOS R²
   leakage/probes.py
   analysis/first_test.py
-  ingest/            rbi.py (stub)  surprises.py
+  ingest/            documents.py  fomc.py  gss.py  surprises.py
   synthetic.py       smoke-test data generator
   cli.py
 tests/
 ```
-
-Additions to the planned layout: `config.py` (the pydantic config models),
-`synthetic.py` (kept apart from ingest so fake data has one obvious home), and
-`probes.yaml` at the root next to `config.yaml`.
 
 **Synthetic data** lives only under `data/smoke/`, in files prefixed `SYNTHETIC_`,
 with a marker on the first line of every text and `synthetic=True` on every record.

@@ -13,7 +13,7 @@ test:
 	$(BIN)/python -m pytest -q
 
 smoke:
-	$(BIN)/pit-rbi smoke
+	$(BIN)/pit-text smoke
 
 # ruff is not a project dependency; uvx runs it without installing it here.
 lint:

@@ -1,28 +1,17 @@
-"""STUB: turn files dropped into ``data/raw/`` into ``Document`` records.
+"""Turn files dropped into ``data/raw/`` into ``Document`` records.
 
-No web scraping happens here. You download RBI documents by hand, name them
+Files are added by hand and named
 
     YYYY-MM-DD_<doc_type>[_anything].<txt|html|htm|pdf>
 
-where the date is the *meeting / announcement date in IST* and ``doc_type`` is
-one of ``statement``, ``minutes``, ``governor_statement``, ``other``.
+where the date is the local meeting or announcement date and ``doc_type`` is
+one of ``statement``, ``minutes``, ``other``.
 
 ``available_at`` (when the document became public) is the field the lookahead
-guard runs on. It defaults to ``date + release_defaults[doc_type]`` from
-config.yaml (e.g. minutes: 14 days later at 17:00 IST), and can be set exactly
-per file in an optional ``data/raw/manifest.csv`` with columns
-``filename, available_at[, doc_type, period]``. Getting this wrong in the
-*early* direction is a lookahead bug, so when unsure, err late.
-
-# TODO(scraping, deliberately not implemented): URL patterns to verify by hand
-# before automating anything. These are from memory and UNVERIFIED:
-#   Press releases (resolutions, minutes):
-#     https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=<id>
-#   Governor's statements:
-#     https://www.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=<id>
-#   Monetary policy index pages:
-#     https://www.rbi.org.in/Scripts/Annualpolicy.aspx
-#   The press-release page prints a release timestamp; use it for manifest.csv.
+guard runs on. It defaults to ``date + release_defaults[doc_type]`` from the
+config, and can be set exactly per file in an optional ``data/raw/manifest.csv``
+with columns ``filename, available_at[, doc_type, period]``. Getting this wrong
+in the *early* direction is a lookahead bug, so when unsure, err late.
 """
 from __future__ import annotations
 
@@ -42,13 +31,13 @@ log = logging.getLogger(__name__)
 
 SYNTHETIC_PREFIX = "SYNTHETIC_"
 FILENAME_RE = re.compile(
-    r"^(?:SYNTHETIC_)?(?P<date>\d{4}-\d{2}-\d{2})_(?P<type>governor_statement|statement|minutes|other)"
+    r"^(?:SYNTHETIC_)?(?P<date>\d{4}-\d{2}-\d{2})_(?P<type>statement|minutes|other)"
     r"(?:_[^.]*)?\.(?:txt|html?|pdf)$"
 )
 
 
 def extract_text(path: Path) -> str:
-    """Plain text from txt / html / pdf. TODO: strip RBI page chrome, tables, footers."""
+    """Plain text from txt / html / pdf."""
     suffix = path.suffix.lower()
     if suffix == ".txt":
         return path.read_text(encoding="utf-8", errors="replace")
@@ -74,7 +63,7 @@ def default_available_at(period: date, rule: ReleaseDefault, tz: str) -> datetim
 def ingest_raw(
     raw_dir: Path,
     release_defaults: Dict[str, ReleaseDefault],
-    tz: str = "Asia/Kolkata",
+    tz: str = "America/New_York",
     synthetic: bool = False,
 ) -> List[Document]:
     raw_dir = Path(raw_dir)
@@ -97,7 +86,7 @@ def ingest_raw(
         period = date.fromisoformat(row.get("period") or m.group("date"))
         if "available_at" in row:
             available_at = datetime.fromisoformat(row["available_at"])
-            if available_at.tzinfo is None:  # manifest times without offset are local (IST)
+            if available_at.tzinfo is None:  # manifest times without offset are local
                 available_at = available_at.replace(tzinfo=ZoneInfo(tz))
         else:
             available_at = default_available_at(period, release_defaults[doc_type], tz)

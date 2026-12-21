@@ -7,9 +7,9 @@ above zero, and the primary design rules out, at 95%, an R² gain above 8.4 poin
 TF-IDF, 3.6 for phrase novelty and 1.9 for phrase revival. **Scope:** the text
 measures tested are TF-IDF, phrase revival and phrase novelty. The surprise is the
 Gürkaynak–Sack–Swanson path factor built from **fed funds and Eurodollar/SOFR futures**
-in the San Francisco Fed's USMPD. Upcoming: Language Model Extension. 
+in the San Francisco Fed's USMPD. A language-model version is in progress.
 
-One-page note: [docs/note.md](docs/note.md). Harness manual: [docs/pit_rbi.md](docs/pit_rbi.md).
+One-page note: [docs/note.md](docs/note.md). Harness manual: [docs/harness.md](docs/harness.md).
 
 ## Question
 
@@ -47,7 +47,7 @@ Database (USMPD; Acosta, Ajello, Bauer, Loria & Miranda-Agrippino 2025, FRBSF WP
 meeting) and ED2–ED4 (second to fourth quarterly Eurodollar futures, SOFR futures in
 later years per USMPD). It is not OIS-based. The rotation is
 re-estimated **point in time**: each event's factor uses loadings fitted only on
-earlier events ([`src/pit_rbi/ingest/gss.py`](src/pit_rbi/ingest/gss.py)), so it
+earlier events ([`src/pit_text/ingest/gss.py`](src/pit_text/ingest/gss.py)), so it
 differs from the published full-sample factor. The 2000–2026 values used here are
 the `target`/`path` columns of
 [`fomc_phrases/outputs/merged_fomc.csv`](fomc_phrases/outputs/merged_fomc.csv). The
@@ -132,6 +132,8 @@ added in commit `40e4e52` (dated 2026-12-02 02:06:57, same second as the config)
 | `guidance_regime` → `guidance_change` | the statement is matched to one of 61 hand-written regex patterns, which define guidance "regimes"; `guidance_change` = 1 when the regime differs from the previous statement's | that statement and earlier ones; **but the patterns were written with all statements through 2026 in view** |
 | `stance_change` | for each of the 66 regime changes, a hand-assigned direction (tighter / looser / ambiguous) with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | the notes cite only the wording of that statement against the previous one and the same-day rate decision |
 
+Design (a) drops these codes and gives the same headline: no interval above zero.
+
 ## Limits
 
 1. **Replacement text.** The original statement snapshots were lost. Text is
@@ -212,9 +214,9 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 
 | Path | Contents |
 |---|---|
-| `src/pit_rbi/` | point-in-time harness: as-of store, expanding-window ridge, TF-IDF/LDA/ChronoBERT featurisers, leakage probes. Manual: [docs/pit_rbi.md](docs/pit_rbi.md) |
+| `src/pit_text/` | point-in-time harness: as-of store, expanding-window ridge, TF-IDF/LDA/ChronoBERT featurisers, leakage probes. Manual: [docs/harness.md](docs/harness.md) |
 | `fomc_phrases/` | phrase novelty and revival measures and decision controls for FOMC statements ([README](fomc_phrases/README.md)) |
 | `scripts/` | FOMC staging and baseline runner |
 | `reports/fomc-baseline-replacement/` | the result above |
 | `docs/note.md` | one-page research note |
-| `config_fomc.yaml`, `config.yaml` | FOMC and RBI designs |
+| `config_fomc.yaml` | the design, as committed before any result |

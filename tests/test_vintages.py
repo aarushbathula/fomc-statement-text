@@ -4,10 +4,10 @@ from datetime import date, datetime, timezone
 
 import pytest
 
-from conftest import ist
-from pit_rbi.asof import LookaheadError
-from pit_rbi.schemas import Vintage
-from pit_rbi.vintages import (
+from conftest import et
+from pit_text.asof import LookaheadError
+from pit_text.schemas import Vintage
+from pit_text.vintages import (
     RegistryError,
     fetch_registry,
     load_registry,
@@ -27,7 +27,7 @@ def test_parse_cutoff():
 
 
 def test_jan_1_event_gets_previous_year_not_same_year():
-    v = select_vintage(ist(2018, 1, 1, 10), REG)
+    v = select_vintage(et(2018, 1, 1, 10), REG)
     assert v.cutoff == date(2017, 12, 31)  # never the 2018-12-31 checkpoint
 
 
@@ -39,30 +39,30 @@ def test_cutoff_equal_to_event_date_is_excluded():
     assert v.cutoff == date(2018, 12, 31)
 
 
-def test_date_is_taken_in_utc_so_early_ist_jan_1_is_conservative():
-    # 2019-01-01 02:00 IST is still 2018-12-31 in UTC -> cutoff 2018-12-31 not allowed
-    v = select_vintage(ist(2019, 1, 1, 2), REG)
-    assert v.cutoff == date(2017, 12, 31)
+def test_date_is_taken_in_utc():
+    # 2018-12-31 20:00 Eastern is already 2019-01-01 in UTC, so the 2018-12-31 checkpoint is allowed
+    v = select_vintage(et(2018, 12, 31, 20), REG)
+    assert v.cutoff == date(2018, 12, 31)
 
 
 def test_every_selection_is_strictly_before():
     for y in range(2001, 2026):
         for m, d in [(1, 1), (6, 15), (12, 31)]:
-            t = ist(y, m, d, 10)
+            t = et(y, m, d, 10)
             assert select_vintage(t, REG).cutoff < t.astimezone(timezone.utc).date()
 
 
 def test_no_eligible_vintage_raises():
     with pytest.raises(LookaheadError):
-        select_vintage(ist(1999, 6, 1), REG)
+        select_vintage(et(1999, 6, 1), REG)
 
 
 def test_override_is_still_checked():
-    assert select_vintage(ist(2020, 2, 6), REG, override=CONFIRMED).repo_id == CONFIRMED
+    assert select_vintage(et(2020, 2, 6), REG, override=CONFIRMED).repo_id == CONFIRMED
     with pytest.raises(LookaheadError):
-        select_vintage(ist(2020, 2, 6), REG, override="manelalab/chrono-bert-v1-20201231")
+        select_vintage(et(2020, 2, 6), REG, override="manelalab/chrono-bert-v1-20201231")
     with pytest.raises(KeyError):
-        select_vintage(ist(2020, 2, 6), REG, override="nope")
+        select_vintage(et(2020, 2, 6), REG, override="nope")
 
 
 def test_fetch_registry_parses_and_ignores_other_families():

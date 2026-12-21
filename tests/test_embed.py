@@ -4,11 +4,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from conftest import FakeEncoder, ist, make_doc
-from pit_rbi.asof import LookaheadError
-from pit_rbi.chunking import ChunkConfig
-from pit_rbi.embed import EmbeddingCache, EmbeddingFeaturizer, embed_documents
-from pit_rbi.schemas import Vintage
+from conftest import FakeEncoder, et, make_doc
+from pit_text.asof import LookaheadError
+from pit_text.chunking import ChunkConfig
+from pit_text.embed import EmbeddingCache, EmbeddingFeaturizer, embed_documents
+from pit_text.schemas import Vintage
 
 V1 = Vintage(repo_id="org/m-20101231", cutoff="2010-12-31")
 V2 = Vintage(repo_id="org/m-20111231", cutoff="2011-12-31")
@@ -16,8 +16,8 @@ CFG = ChunkConfig(window=12, stride=6)
 
 
 def docs():
-    return [make_doc(ist(2018, 2, 7), " ".join(f"w{i}" for i in range(35)), doc_id="a"),
-            make_doc(ist(2018, 4, 5), "short text here", doc_id="b")]
+    return [make_doc(et(2018, 2, 7), " ".join(f"w{i}" for i in range(35)), doc_id="a"),
+            make_doc(et(2018, 4, 5), "short text here", doc_id="b")]
 
 
 def test_doc_embedding_is_mean_of_chunks_with_mapping(tmp_path):
@@ -57,7 +57,7 @@ def test_each_part_of_the_cache_key_matters(tmp_path, change):
     elif change == "chunk_cfg":
         args["chunk_cfg"] = ChunkConfig(window=12, stride=5)
     else:
-        d[1] = make_doc(ist(2018, 4, 5), "edited text here", doc_id="b")
+        d[1] = make_doc(et(2018, 4, 5), "edited text here", doc_id="b")
     embed_documents(d, cache=cache, encoder_factory=lambda r: enc, **args)
     assert enc.calls == 2  # a miss: the encoder ran again
 

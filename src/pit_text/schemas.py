@@ -17,7 +17,7 @@ from typing import Annotated, Dict, Literal, Optional, Tuple
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
-DocType = Literal["statement", "minutes", "governor_statement", "other"]
+DocType = Literal["statement", "minutes", "other"]
 
 
 def to_utc(dt: datetime) -> datetime:
@@ -43,7 +43,7 @@ class Record(BaseModel):
 class Document(Record):
     doc_id: str
     doc_type: DocType
-    period: date  # local (IST) date of the meeting the document refers to
+    period: date  # local date of the meeting the document refers to
     text: str = Field(min_length=1)
     source: Optional[str] = None
 

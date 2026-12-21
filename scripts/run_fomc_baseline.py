@@ -27,10 +27,10 @@ def main():
     import pandas as pd
     from fomc_phrases.config import load_config as load_phrase_config
     from fomc_phrases.pit_sensitivity import phrase_features
-    from pit_rbi.analysis.fomc_baseline import run_baseline
-    from pit_rbi.config import load_config
-    from pit_rbi.ingest.rbi import load_documents
-    from pit_rbi.ingest.surprises import load_surprises
+    from pit_text.analysis.fomc_baseline import run_baseline
+    from pit_text.config import load_config
+    from pit_text.ingest.documents import load_documents
+    from pit_text.ingest.surprises import load_surprises
 
     cfg = load_config(ROOT / "config_fomc.yaml")
     history = pd.read_parquet(ROOT / "data/fomc/history.parquet").sort_values("date").reset_index(drop=True)
@@ -48,12 +48,12 @@ def main():
              ROOT / "fomc_phrases/src/fomc_phrases/phrases.py",
              ROOT / "fomc_phrases/src/fomc_phrases/measures.py",
              ROOT / "fomc_phrases/src/fomc_phrases/text.py",
-             ROOT / "src/pit_rbi/analysis/fomc_baseline.py",
-             ROOT / "src/pit_rbi/analysis/first_test.py",
-             ROOT / "src/pit_rbi/analysis/inference.py",
-             ROOT / "src/pit_rbi/models/expanding.py",
-             ROOT / "src/pit_rbi/baselines/tfidf.py",
-             ROOT / "src/pit_rbi/baselines/table.py", ROOT / "scripts/run_fomc_baseline.py",
+             ROOT / "src/pit_text/analysis/fomc_baseline.py",
+             ROOT / "src/pit_text/analysis/first_test.py",
+             ROOT / "src/pit_text/analysis/inference.py",
+             ROOT / "src/pit_text/models/expanding.py",
+             ROOT / "src/pit_text/baselines/tfidf.py",
+             ROOT / "src/pit_text/baselines/table.py", ROOT / "scripts/run_fomc_baseline.py",
              ROOT / "data/fomc/phrases_pit_sensitivity.csv",
              args.output / "summary.csv", args.output / "event_predictions.csv", args.output / "dropped_events.csv"]
     metadata = {"dataset": "replacement text plus saved phrase and surprise snapshot",

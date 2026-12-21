@@ -3,10 +3,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from pit_rbi.analysis.fomc_baseline import common_events, run_baseline
-from pit_rbi.config import load_config
-from pit_rbi.ingest.fomc import build_fomc
-from pit_rbi.ingest.surprises import load_surprises
+from pit_text.analysis.fomc_baseline import common_events, run_baseline
+from pit_text.config import load_config
+from pit_text.ingest.fomc import build_fomc
+from pit_text.ingest.surprises import load_surprises
 
 
 def inputs(tmp_path):

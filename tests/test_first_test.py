@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 from conftest import FakeEncoder
-from pit_rbi.analysis.first_test import RegressionSpec, run_first_test
-from pit_rbi.baselines.lda import LdaFeaturizer
-from pit_rbi.baselines.tfidf import TfidfFeaturizer
-from pit_rbi.baselines.unconstrained import CONTAMINATED_NAME, unconstrained_featurizer
-from pit_rbi.chunking import ChunkConfig
-from pit_rbi.embed import EmbeddingCache, EmbeddingFeaturizer, embed_documents
-from pit_rbi.schemas import Vintage
+from pit_text.analysis.first_test import RegressionSpec, run_first_test
+from pit_text.baselines.lda import LdaFeaturizer
+from pit_text.baselines.tfidf import TfidfFeaturizer
+from pit_text.baselines.unconstrained import CONTAMINATED_NAME, unconstrained_featurizer
+from pit_text.chunking import ChunkConfig
+from pit_text.embed import EmbeddingCache, EmbeddingFeaturizer, embed_documents
+from pit_text.schemas import Vintage
 
 
 def test_first_test_table_has_all_measures_and_labels(store, tmp_path):

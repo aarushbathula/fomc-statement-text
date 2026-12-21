@@ -11,9 +11,9 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from conftest import WORDS, make_doc, make_world
-from pit_rbi.asof import LookaheadError, Store
-from pit_rbi.baselines.tfidf import TfidfFeaturizer
-from pit_rbi.models.expanding import (
+from pit_text.asof import LookaheadError, Store
+from pit_text.baselines.tfidf import TfidfFeaturizer
+from pit_text.models.expanding import (
     RidgeWindowModel,
     decision_correlations,
     oos_r2,
@@ -103,7 +103,7 @@ def test_fit_only_ever_sees_the_past(store):
 
 
 def test_events_before_min_train_are_skipped_and_logged(store, caplog):
-    with caplog.at_level(logging.INFO, logger="pit_rbi.models.expanding"):
+    with caplog.at_level(logging.INFO, logger="pit_text.models.expanding"):
         preds = run_expanding(store, RidgeWindowModel(["target"]), min_train=10, label="x")
     assert len(preds) == 6 and preds.n_train.tolist() == list(range(10, 16))
     assert sum("skip" in r.message and "min_train" in r.message for r in caplog.records) == 10
@@ -162,7 +162,7 @@ def test_warns_once_when_a_decision_column_is_orthogonal_to_the_target(caplog):
     surs = [s.model_copy(update={"target": float(t), "path": float(p), "extras": {"rate": float(p + 0.5 * e)}})
             for s, t, p, e in zip(surs, target, path, rng.normal(size=40))]
     store = Store(docs, surs, decision_columns=("target", "rate"))
-    with caplog.at_level(logging.WARNING, logger="pit_rbi.models.expanding"):
+    with caplog.at_level(logging.WARNING, logger="pit_text.models.expanding"):
         preds = run_expanding(store, RidgeWindowModel(["target", "rate"]), min_train=38)
     warnings = [r.getMessage() for r in caplog.records if "decision column" in r.getMessage()]
     assert len(warnings) == 1 and "'target'" in warnings[0] and "0.05" in warnings[0]  # once, not per window

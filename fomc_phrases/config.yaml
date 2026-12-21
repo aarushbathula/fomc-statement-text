@@ -13,7 +13,7 @@ paths:
   # Fetch the texts with `make fetch` (the only networked step).
   extra_history_manifests:
     - data/external/fraser/meetings_1994_1999.csv
-  # Point-in-time GSS factors from the parent repo (`pit-rbi fomc-gss`).
+  # Point-in-time GSS factors from the parent repo (`pit-text fomc-gss`).
   gss_csv: ../data/surprises/fomc_gss_pit.csv
   # Hand-coded direction of each guidance change (see controls.py).
   guidance_transitions: data/manual/guidance_transitions.csv

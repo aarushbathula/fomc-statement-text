@@ -245,7 +245,7 @@ Balance-sheet decisions (QE, taper, runoff) are not controlled for.
 ### 5. Merge with surprises (`outputs/merged_fomc.csv`)
 
 `make merge` left-joins `measures.csv` to the parent repo's point-in-time GSS factors
-(`../data/surprises/fomc_gss_pit.csv`, written by `pit-rbi fomc-gss`) on the day of public
+(`../data/surprises/fomc_gss_pit.csv`, written by `pit-text fomc-gss`) on the day of public
 release, one row per statement. `in_sample` marks scheduled statements with a surprise
 (214 of 214). `outputs/merge_report.md` lists everything unmatched.
 

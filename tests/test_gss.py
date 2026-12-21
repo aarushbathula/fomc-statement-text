@@ -5,7 +5,7 @@ import pandas as pd
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from pit_rbi.ingest.gss import FUTURES, fit_gss, full_sample_gss, pit_gss
+from pit_text.ingest.gss import FUTURES, fit_gss, full_sample_gss, pit_gss
 
 
 def _events(n: int = 80, seed: int = 0) -> pd.DataFrame:
@@ -68,7 +68,7 @@ def test_rewriting_the_future_leaves_the_past_bit_identical(cut, seed):
 
 
 def test_fomc_gss_creates_a_missing_output_folder(tmp_path, monkeypatch):
-    from pit_rbi import cli
+    from pit_text import cli
 
     monkeypatch.setattr(cli, "load_usmpd_statements", lambda _: _events())
     out = tmp_path / "not" / "yet"

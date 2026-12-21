@@ -6,15 +6,15 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pit_rbi import cli
-from pit_rbi.analysis.inference import gain_inference
-from pit_rbi.asof import Store
-from pit_rbi.baselines.table import TableFeaturizer
-from pit_rbi.config import load_config
-from pit_rbi.ingest.fomc import build_fomc
-from pit_rbi.ingest.rbi import load_documents, save_documents
-from pit_rbi.ingest.surprises import decision_feature_names, load_surprises, require_decision_columns
-from pit_rbi.models.expanding import RidgeWindowModel, oos_r2, run_expanding
+from pit_text import cli
+from pit_text.analysis.inference import gain_inference
+from pit_text.asof import Store
+from pit_text.baselines.table import TableFeaturizer
+from pit_text.config import load_config
+from pit_text.ingest.fomc import build_fomc
+from pit_text.ingest.documents import load_documents, save_documents
+from pit_text.ingest.surprises import decision_feature_names, load_surprises, require_decision_columns
+from pit_text.models.expanding import RidgeWindowModel, oos_r2, run_expanding
 
 CFG = load_config(Path(__file__).parents[1] / "config_fomc.yaml")
 

@@ -93,9 +93,8 @@ def select_vintage(t: datetime, registry: Sequence[Vintage], override: Optional[
 
     Strict, because a checkpoint with cutoff D may contain text published at
     any time on day D, including after an announcement made on D. The date of
-    ``t`` is taken in UTC: RBI events are in IST (UTC+5:30), so the UTC date is
-    never later than the local date and the rule can only err towards an older
-    checkpoint.
+    ``t`` is taken in UTC. FOMC statements are released at 14:00 or 14:15
+    Eastern time, 18:00 to 19:15 UTC, so the UTC date is the release date.
 
     ``override`` forces a specific checkpoint (smoke mode) but is still subject
     to the same strict check, so an override can never introduce lookahead.

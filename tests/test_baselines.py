@@ -8,12 +8,12 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from conftest import WORDS, FakeEncoder, make_doc, make_world
-from pit_rbi.asof import LookaheadError, Store
-from pit_rbi.baselines.lda import LdaFeaturizer
-from pit_rbi.baselines.tfidf import TfidfFeaturizer
-from pit_rbi.baselines.unconstrained import CONTAMINATED_NAME, unconstrained_featurizer
-from pit_rbi.chunking import ChunkConfig
-from pit_rbi.embed import EmbeddingCache, embed_documents
+from pit_text.asof import LookaheadError, Store
+from pit_text.baselines.lda import LdaFeaturizer
+from pit_text.baselines.tfidf import TfidfFeaturizer
+from pit_text.baselines.unconstrained import CONTAMINATED_NAME, unconstrained_featurizer
+from pit_text.chunking import ChunkConfig
+from pit_text.embed import EmbeddingCache, embed_documents
 
 DOCS, SURS = make_world(n=10, seed=2)
 BASE = Store(DOCS, SURS)

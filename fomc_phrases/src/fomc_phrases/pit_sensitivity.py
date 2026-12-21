@@ -1,17 +1,17 @@
 """Point-in-time sensitivity features, separate from the reproduction pipeline.
 
 Inputs are cleaned documents in strictly increasing release order, with columns
-``doc_id``, ``date``, ``text``, and ``meeting_type``.  A date identifies one
-statement; same-date ties must be resolved upstream, rather than guessing an order.
-The current statement is an event input.  Its surface words and earlier scheduled
-surface words form the vocabulary for its lemmatisation; the resulting tokens are
-frozen and never revised.  Score-only unscheduled documents do not enter vocabulary,
-phrase history, TF-IDF history or normalisation.  Historical documents should be
-supplied too, even when only later output rows will be evaluated.
+``doc_id``, ``date``, ``text`` and ``meeting_type``. A date identifies one
+statement; same-date ties must be resolved upstream. The current statement is an
+event input. Its surface words and earlier scheduled surface words form the
+vocabulary for its lemmatisation, and the resulting tokens are frozen. Score-only
+unscheduled documents do not enter vocabulary, phrase history, TF-IDF history or
+normalisation. Supply the historical documents too, even when only later rows
+are evaluated.
 
-The supplied cleaning rules, token rules and rate parsing rules are fixed inputs,
-not audited historical artifacts.  Consequently this removes full-corpus vocabulary
-lookahead, but does not establish that those rules existed at the event date.
+The cleaning, token and rate parsing rules are fixed inputs written with the full
+sample in view. This removes full-corpus vocabulary lookahead, not the
+retrospective rules.
 """
 from __future__ import annotations
 
@@ -65,12 +65,12 @@ def _sentences(text: str, cfg: dict) -> list[str]:
 def phrase_features(docs: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     """Return one feature row per document, including history-only documents.
 
-    ``docs.text`` must contain cleaned text, not raw web pages.  Sentence
-    splitting uses the existing fixed splitter; n-grams stay within sentences.
-    Full-sample IDF is rejected.  Vocabulary updates follow the history mode,
-    and normalisation is based on prior history statements, excluding the first.
+    ``docs.text`` must contain cleaned text, not raw web pages. Sentences are
+    split with ``clean``'s splitter; n-grams stay within sentences. Full-sample
+    IDF is rejected. Vocabulary updates follow the history mode, and
+    normalisation uses prior history statements, excluding the first.
     Statements with zero n-grams get NaN shares, but still advance the history
-    clock if they are in history.  See the module docstring for limitations.
+    clock if they are in history.
     """
     seq = _prepare(docs, cfg)
     if cfg["tfidf"]["idf"] != "expanding":

@@ -296,4 +296,5 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 | `scripts/` | FOMC staging and baseline runner |
 | `reports/fomc-baseline-replacement/` | the result above |
 | `docs/note.md` | one-page research note |
+| `docs/forward-test.md` | the frozen forward test on 2027–2028 meetings |
 | `config_fomc.yaml` | the design (see [Timeline](#timeline)) |

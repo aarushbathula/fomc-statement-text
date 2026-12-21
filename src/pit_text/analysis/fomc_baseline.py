@@ -11,6 +11,9 @@ Three designs, all scored on the same eligible meetings:
   rebuilt from current and earlier text only. Changes one thing: phrase
   construction. TF-IDF is built from the text in every design, so its row here
   is identical to the original by construction.
+- ``posthoc_controls_unpenalised``: the original design with the ridge penalty
+  applied to the text features only. Changes one thing: the controls are no
+  longer shrunk when text is added.
 
 Both post-hoc designs were added after the primary results had been seen.
 """
@@ -81,10 +84,11 @@ def run_baseline(cfg, docs, surprises, original, sensitivity, output_dir):
     if len(selected) <= cfg.expanding.min_train:
         raise ValueError("not enough common events for the configured warm-up")
     summary, predictions, event_sets = [], [], []
-    designs = (("original_spec", original, True, "full_corpus_vocabulary", False),
-               ("posthoc_controls_only", original, False, "full_corpus_vocabulary", True),
-               ("posthoc_text_pit_only", sensitivity, True, "current_and_past_vocabulary", True))
-    for design, features, configured_controls, normalization, post_hoc in designs:
+    designs = (("original_spec", original, True, "full_corpus_vocabulary", False, True),
+               ("posthoc_controls_only", original, False, "full_corpus_vocabulary", True, True),
+               ("posthoc_text_pit_only", sensitivity, True, "current_and_past_vocabulary", True, True),
+               ("posthoc_controls_unpenalised", original, True, "full_corpus_vocabulary", True, False))
+    for design, features, configured_controls, normalization, post_hoc, penalize_decision in designs:
         indexed = features.set_index("doc_id")
         for ft in (cfg.first_test, *cfg.secondary_tests):
             print(f"Evaluating {design}: {ft.target}", flush=True)
@@ -99,7 +103,7 @@ def run_baseline(cfg, docs, surprises, original, sensitivity, output_dir):
             tf = cfg.tfidf
             featurizers = [TfidfFeaturizer(tf.max_features, tf.min_df, tf.svd_components, tf.refit)] + phrase
             spec = RegressionSpec(tuple(decision), tuple(cfg.expanding.alphas), cfg.expanding.cv_splits,
-                                  cfg.expanding.min_train, ft.orthogonality_warn_below)
+                                  cfg.expanding.min_train, ft.orthogonality_warn_below, penalize_decision)
             table, preds = run_first_test(store, featurizers, spec)
             by_measure = {name: set(frame.event_id) for name, frame in preds.groupby("measure")}
             expected = by_measure["decision_only"]

@@ -51,8 +51,10 @@ def test_all_measures_and_designs_use_identical_events(tmp_path):
     assert len(dropped) == 8
     assert set(table.target) == {"path", "abs_path"}
     assert set(table.measure) == {"tfidf", "novelty", "revival"}
-    assert set(table.design) == {"original_spec", "posthoc_controls_only", "posthoc_text_pit_only"}
-    assert set(table.loc[table.post_hoc, "design"]) == {"posthoc_controls_only", "posthoc_text_pit_only"}
+    assert set(table.design) == {"original_spec", "posthoc_controls_only", "posthoc_text_pit_only",
+                                 "posthoc_controls_unpenalised"}
+    assert set(table.loc[table.post_hoc, "design"]) == {"posthoc_controls_only", "posthoc_text_pit_only",
+                                                       "posthoc_controls_unpenalised"}
     assert (tmp_path / "result" / "event_predictions.csv").exists()
 
 

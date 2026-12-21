@@ -43,7 +43,23 @@ class WindowModel(Protocol):
     def fit(self, asof: AsOf, train: Sequence[Example], y: np.ndarray) -> Fitted[Predictor]: ...
 
 
-def select_alpha(X: np.ndarray, y: np.ndarray, alphas: Sequence[float], n_splits: int) -> float:
+def fit_ridge(X: np.ndarray, y: np.ndarray, alpha: float, n_free: int = 0):
+    """Standardise, then ridge with the first ``n_free`` columns and the intercept unpenalised."""
+    if n_free == 0:
+        pipe = make_pipeline(StandardScaler(), Ridge(alpha=alpha)).fit(X, y)
+        return pipe.predict
+    scaler = StandardScaler().fit(X)
+
+    def augment(Z: np.ndarray) -> np.ndarray:
+        return np.column_stack([np.ones(len(Z)), scaler.transform(Z)])
+
+    A = augment(X)
+    penalty = np.diag([0.0] * (1 + n_free) + [alpha] * (X.shape[1] - n_free))
+    beta = np.linalg.lstsq(A.T @ A + penalty, A.T @ y, rcond=None)[0]
+    return lambda Z: augment(Z) @ beta
+
+
+def select_alpha(X: np.ndarray, y: np.ndarray, alphas: Sequence[float], n_splits: int, n_free: int = 0) -> float:
     """Pick the ridge penalty by time-series CV on the rows given (the past).
 
     Folds are ordered in time (train on earlier rows, validate on later ones),
@@ -56,8 +72,8 @@ def select_alpha(X: np.ndarray, y: np.ndarray, alphas: Sequence[float], n_splits
     sse = np.zeros(len(alphas))
     for tr, va in TimeSeriesSplit(n_splits=n_splits).split(X):
         for i, a in enumerate(alphas):
-            pipe = make_pipeline(StandardScaler(), Ridge(alpha=a)).fit(X[tr], y[tr])
-            sse[i] += float(np.sum((pipe.predict(X[va]) - y[va]) ** 2))
+            predict = fit_ridge(X[tr], y[tr], a, n_free)
+            sse[i] += float(np.sum((predict(X[va]) - y[va]) ** 2))
     return float(alphas[int(np.argmin(sse))])
 
 
@@ -77,6 +93,7 @@ class RidgeWindowModel:
         alphas: Sequence[float] = (0.01, 0.1, 1.0, 10.0, 100.0),
         cv_splits: int = 3,
         orthogonality_warn_below: float = 0.05,
+        penalize_decision: bool = True,
     ):
         if not decision_columns and featurizer is None:
             raise ValueError("model has no regressors")
@@ -86,6 +103,7 @@ class RidgeWindowModel:
         self.featurizer = featurizer
         self.alphas = tuple(alphas)
         self.cv_splits = cv_splits
+        self.n_free = 0 if penalize_decision else len(self.decision_columns)
 
     def fit(self, asof: AsOf, train: Sequence[Example], y: np.ndarray) -> Fitted[Predictor]:
         asof.guard(train)
@@ -102,12 +120,12 @@ class RidgeWindowModel:
 
         X = design(train)
         weak = self._check_decision_columns(X, y)
-        alpha = select_alpha(X, y, self.alphas, self.cv_splits)
-        pipe = make_pipeline(StandardScaler(), Ridge(alpha=alpha)).fit(X, y)
+        alpha = select_alpha(X, y, self.alphas, self.cv_splits, self.n_free)
+        predict = fit_ridge(X, y, alpha, self.n_free)
         meta = {"alpha": alpha, "n_features": int(X.shape[1]), "near_orthogonal": ",".join(weak)}
         if text is not None:
             meta.update({f"text_{k}": v for k, v in text.meta.items()})
-        return asof.stamp(lambda examples: pipe.predict(design(examples)), **meta)
+        return asof.stamp(lambda examples: predict(design(examples)), **meta)
 
     def _check_decision_columns(self, X: np.ndarray, y: np.ndarray) -> List[str]:
         """Flag decision columns that cannot act as a control for ``y``.

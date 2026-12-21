@@ -101,6 +101,26 @@ Sources: [`summary.csv`](reports/fomc-baseline-replacement/summary.csv) (full
 precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-replacement/event_predictions.csv)
 (per event), [report](reports/fomc-baseline-replacement/fomc-baseline-report.md).
 
+### Post hoc: penalty on the text only
+
+In every design above one ridge penalty covers the controls and the text, and
+cross-validation selects the largest penalty (α = 100) for TF-IDF in all 166 windows.
+Adding text therefore also shrinks the controls. Design (c) leaves the controls and the
+intercept unpenalised and applies the penalty to the text features only.
+
+| Target | Text | R² decision | R² decision+text | ΔR² | 95% CI | Windows at α = 100 |
+|---|---|---:|---:|---:|---:|---:|
+| path | TF-IDF | 0.108 | 0.110 | +0.001 | [−0.040, 0.042] | 100% |
+| path | Revival | 0.108 | 0.085 | −0.023 | [−0.094, 0.023] | 69% |
+| path | Novelty | 0.108 | 0.099 | −0.009 | [−0.024, 0.003] | 61% |
+| abs_path | TF-IDF | 0.146 | 0.180 | +0.033 | [−0.011, 0.094] | 95% |
+| abs_path | Revival | 0.146 | 0.127 | −0.019 | [−0.055, 0.006] | 96% |
+| abs_path | Novelty | 0.146 | 0.137 | −0.009 | [−0.016, −0.003] | 89% |
+
+Cross-validation still selects the largest penalty on the text in most windows: the
+data favour shrinking the text toward zero. With the controls unpenalised, the upper
+bound for TF-IDF on the signed path surprise falls from 8.4 to 4.2 points.
+
 ### Post hoc: by sub-period
 
 Primary design, signed path, split by meeting date. Same saved forecasts, no refit;

@@ -49,10 +49,11 @@ class RegressionSpec:
     cv_splits: int = 3
     min_train: int = 24
     orthogonality_warn_below: float = 0.05
+    penalize_decision: bool = True
 
     def make_model(self, featurizer: Optional[Featurizer]) -> WindowModel:
         return RidgeWindowModel(self.decision_columns, featurizer, self.alphas, self.cv_splits,
-                                self.orthogonality_warn_below)
+                                self.orthogonality_warn_below, self.penalize_decision)
 
 
 def run_first_test(store: Store, featurizers: Sequence[Featurizer], spec: RegressionSpec) -> Tuple[pd.DataFrame, pd.DataFrame]:

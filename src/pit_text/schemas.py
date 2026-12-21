@@ -50,7 +50,7 @@ class Document(Record):
 
 class Event(Record):
     """A policy announcement. ``decision`` holds regressors known at the event
-    (e.g. the target surprise); it never contains the outcome being predicted."""
+    (e.g. the rate change); it never contains the outcome being predicted."""
 
     event_id: str
     event_datetime: UTCDatetime

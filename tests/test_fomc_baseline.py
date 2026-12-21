@@ -51,8 +51,10 @@ def test_all_measures_and_designs_use_identical_events(tmp_path):
     assert len(dropped) == 8
     assert set(table.target) == {"path", "abs_path"}
     assert set(table.measure) == {"tfidf", "novelty", "revival"}
-    assert set(table.design) == {"original_spec", "posthoc_controls_only", "posthoc_text_pit_only"}
-    assert set(table.loc[table.post_hoc, "design"]) == {"posthoc_controls_only", "posthoc_text_pit_only"}
+    assert set(table.design) == {"original_spec", "posthoc_controls_only", "posthoc_text_pit_only",
+                                 "posthoc_controls_unpenalised"}
+    assert set(table.loc[table.post_hoc, "design"]) == {"posthoc_controls_only", "posthoc_text_pit_only",
+                                                       "posthoc_controls_unpenalised"}
     assert (tmp_path / "result" / "event_predictions.csv").exists()
 
 
@@ -72,3 +74,13 @@ def test_each_posthoc_design_changes_one_thing(tmp_path):
         # Controls only: fewer decision columns, same text features.
         assert (ctrl["decision"] != orig["decision"]).all()
         assert ctrl["decision"].str.count(r"\+").eq(0).all()
+
+
+def test_stance_revised_design_runs_on_signed_path_only(tmp_path):
+    cfg, docs, surprises, phrases, cols = inputs(tmp_path)
+    table, preds, _ = run_baseline(cfg, docs, surprises, phrases, phrases, tmp_path / "result", surprises)
+    revised = table[table.design == "posthoc_stance_revised"]
+    assert set(revised.target) == {"path"} and revised.post_hoc.all()
+    orig = table[(table.design == "original_spec") & (table.target == "path")].set_index("measure")
+    # Identical codes give identical results.
+    assert np.allclose(revised.set_index("measure").loc[orig.index, "r2_gain"], orig["r2_gain"])

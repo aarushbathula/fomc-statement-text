@@ -9,27 +9,32 @@ for the market's path surprise?
 **Design.** 166 forecast events (scheduled meetings, 2006-01 to 2026-10), after 48
 training-only meetings from 2000. Target: the Gürkaynak–Sack–Swanson path factor,
 re-estimated point in time from the five fed funds and Eurodollar/SOFR futures
-surprises in the San Francisco Fed's USMPD (not OIS). Secondary target: its absolute
-value. Ridge regression on an expanding window, refit at each event using only labels
+surprises in the San Francisco Fed's USMPD. Secondary target: its absolute value.
+Ridge regression on an expanding window, refit at each event using only labels
 available before it. Benchmark: the decision alone (rate change plus a coded stance or
-guidance change). Text measures: TF-IDF (8 SVD components), phrase revival, phrase
-novelty. No language model. Estimand: ΔR², the reduction in squared error relative to
+guidance change). Text measures: ChronoBERT embeddings from the latest checkpoint
+trained before each meeting's year, TF-IDF, LDA topics, phrase revival and phrase
+novelty, each reduced to at most 8 dimensions; ModernBERT, trained on later text, is
+a contamination benchmark. Estimand: ΔR², the reduction in squared error relative to
 the historical mean. Interval: 95% moving-block bootstrap (5,000 draws, block 8). The
-configuration was committed before any result was committed and has not changed
-since. Git cannot show that no result was seen earlier.
+configuration was committed on 2 December 2026, three days after a first full run on
+29 November; it has not changed since.
 
 **Result (primary design).**
 
-| Target | Text | R² decision | R² + text | ΔR² | 95% CI |
-|---|---|---:|---:|---:|---:|
-| path | TF-IDF | 0.111 | 0.127 | +0.016 | [−0.041, 0.084] |
-| path | Revival | 0.111 | 0.089 | −0.022 | [−0.074, 0.019] |
-| path | Novelty | 0.111 | 0.115 | +0.005 | [−0.027, 0.036] |
-| abs_path | TF-IDF | 0.140 | 0.155 | +0.015 | [−0.046, 0.089] |
-| abs_path | Revival | 0.140 | 0.108 | −0.032 | [−0.073, −0.001] |
-| abs_path | Novelty | 0.140 | 0.117 | −0.023 | [−0.051, −0.003] |
+| Text | ΔR², path | 95% CI | ΔR², abs_path | 95% CI |
+|---|---:|---:|---:|---:|
+| ChronoBERT | −0.026 | [−0.081, 0.026] | −0.000 | [−0.062, 0.083] |
+| TF-IDF | +0.016 | [−0.041, 0.084] | +0.015 | [−0.046, 0.089] |
+| LDA | +0.054 | [−0.057, 0.146] | +0.007 | [−0.060, 0.089] |
+| Revival | −0.022 | [−0.074, 0.019] | −0.032 | [−0.073, −0.001] |
+| Novelty | +0.005 | [−0.027, 0.036] | −0.023 | [−0.051, −0.003] |
+| ModernBERT, contaminated | −0.014 | [−0.063, 0.041] | +0.007 | [−0.063, 0.102] |
 
-**Post hoc (added after the primary results were seen; each changes one thing).**
+Decision-only R²: 0.111 (path), 0.140 (abs_path).
+
+**Post hoc (added after the primary results were seen; each changes one thing;
+TF-IDF, revival and novelty only).**
 
 | Design | Target | Text | ΔR² | 95% CI |
 |---|---|---|---:|---:|
@@ -43,34 +48,47 @@ since. Git cannot show that no result was seen earlier.
 | | path | Novelty | +0.005 | [−0.025, 0.036] |
 | | abs_path | Revival | −0.040 | [−0.085, −0.007] |
 | | abs_path | Novelty | −0.022 | [−0.050, −0.002] |
+| (c) penalty on the text only | path | TF-IDF | +0.001 | [−0.040, 0.042] |
+| | path | Revival | −0.023 | [−0.094, 0.023] |
+| | path | Novelty | −0.009 | [−0.024, 0.003] |
+| | abs_path | TF-IDF | +0.033 | [−0.011, 0.094] |
+| | abs_path | Revival | −0.019 | [−0.055, 0.006] |
+| | abs_path | Novelty | −0.009 | [−0.016, −0.003] |
+| (d) 2015-12-16 stance revised to tighter | path | TF-IDF | +0.014 | [−0.044, 0.079] |
+| | path | Revival | −0.023 | [−0.074, 0.015] |
+| | path | Novelty | +0.004 | [−0.028, 0.036] |
 
-Decision-only R² in (a): 0.068 (path), 0.080 (abs_path). TF-IDF in (b) equals the
-primary design by construction.
+Decision-only R²: 0.068 and 0.080 in (a); 0.108 and 0.146 in (c), where it is OLS;
+0.113 on the signed path in (d).
 
-**What it rules out.** No interval in any design lies above zero. For the signed path
-surprise, the primary design excludes at 95% a gain above 8.4 R² points for TF-IDF,
-3.6 for novelty and 1.9 for revival. For the absolute surprise, revival and novelty
-*worsen* the forecast (intervals below zero, in the primary design and in (b)). Those
-intervals end near zero and include it after a Bonferroni adjustment over the six
-primary cells.
+**What it rules out.** No full-sample interval for the signed path surprise lies
+above zero. The primary design excludes at 95% a gain above 2.6 R² points for
+ChronoBERT, 8.4 for TF-IDF, 14.6 for LDA, 3.6 for novelty and 1.9 for revival. Against
+a decision-only RMSE of 12.9 bp, that is at most 0.2, 0.6, 1.1, 0.3 and 0.1 bp. The
+contaminated model does not beat ChronoBERT (+0.012 [−0.015, 0.061] on the signed
+path), so the test detects no gain from lookahead. In design (c), cross-validation
+selects the largest penalty on TF-IDF in every window and the gain falls to +0.001.
 
-**What it does not rule out.** Smaller gains, in particular a TF-IDF gain of up to 8
-points, which is large relative to the decision's own 11. Value from language-model
-representations, which were not tested. Other targets, windows or nonlinear models.
+**What it does not rule out.** Gains below these bounds, in particular an LDA gain of
+up to 15 points against the decision's own 11. Fine-tuned or generative language
+models. Other targets, windows or nonlinear models.
 
 **Limitations.**
-1. The guidance codes in the benchmark were drafted by the author and an LLM in two
-   passes. Their regime patterns were
-   written with the full sample in view, and the repository cannot show they were made
-   without the surprises visible. The primary design is therefore not certified free
-   of lookahead. Dropping the codes, design (a), leaves the conclusion unchanged.
+1. The stance directions in the benchmark had one pass each from an LLM and from the
+   author. The author's pass came after all results were seen and changed one code,
+   2015-12-16, from ambiguous to tighter; design (d) uses it, and the signed-path gains
+   move by at most 0.003. The codes were written with the full sample in view, so the
+   benchmark carries hindsight. Design (a) drops them; no full-sample interval lies
+   above zero there either.
 2. Statement text is a reconstruction from a pinned public source; 56 dates differ in
    character count from the lost original. The saved surprises and phrase measures
    were not rebuilt.
 3. USMPD timestamps are assumed to be release times. TF-IDF/SVD is fit before the
    inner CV split.
-4. 18 cells (16 distinct) are reported. Intervals are not adjusted for multiplicity
-   and are conditional on the fitted forecasts and a block length of 8.
+4. 33 cells are reported: 12 primary, 21 post hoc. Intervals are not adjusted for
+   multiplicity. For the absolute path, revival and novelty lie below zero in the
+   primary design but include zero after a Bonferroni adjustment over the 12 primary
+   cells.
 
 **Data, licences and AI use.** FOMC statements: Federal Reserve Board, public domain.
 Post-2000 text was fetched at run time from `vtasca/fed-statement-scraping` (no
@@ -78,6 +96,6 @@ licence stated; not redistributed here). 1994–1999 statements: FRASER, Federal
 Reserve Bank of St. Louis (non-commercial use with attribution; only URLs, hashes and
 fragments are committed). Surprises: USMPD, Federal Reserve Bank of San Francisco
 (Acosta, Ajello, Bauer, Loria & Miranda-Agrippino 2025, FRBSF WP 2025-30); only derived
-factors are committed, credited, for non-commercial use. Code and documents were
-written with AI coding assistants. No language model is used in the measurement or
-the forecasts.
+factors are committed, credited, for non-commercial use. ChronoBERT: He, Lv, Manela
+and Wu (2025). Code and documents were written with AI coding assistants, and the
+stance codes had one pass from an LLM and one from the author (Limitations, 1).

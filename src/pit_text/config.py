@@ -1,9 +1,7 @@
 """Typed configuration, loaded from ``config_fomc.yaml``.
 
-Nothing here is data-dependent: every value is a fixed choice made by the
-researcher before looking at outcomes. Anything that *is* chosen from data
-(ridge penalties, vocabularies, PCA bases) is deliberately absent from this
-file and is selected inside each expanding window instead.
+Nothing here is fitted to data. Ridge penalties, vocabularies and PCA bases
+are chosen inside each expanding window instead.
 """
 from __future__ import annotations
 

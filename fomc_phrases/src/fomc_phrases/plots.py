@@ -1,6 +1,6 @@
 """Step 4b: one SVG per measure over time, Chair terms shaded.
 
-Pure-Python SVG (matplotlib is not installed in this environment). Each point
+Hand-written SVG with no plotting dependency. Each point
 carries a native <title> tooltip. Unscheduled meetings are hollow rings.
 Statements with no history before them are left out (every n-gram is new by
 construction). The line joins scheduled statements only. Revived-bin panels

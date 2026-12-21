@@ -1,0 +1,4 @@
+measure,rmse_mean_bp,rmse_decision_bp,rmse_cut_at_upper_bound_bp
+tfidf,13.6505,12.8740,0.6216
+revival,13.6505,12.8740,0.1373
+novelty,13.6505,12.8740,0.2663

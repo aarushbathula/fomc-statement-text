@@ -176,3 +176,17 @@ def test_constant_decision_column_is_flagged_and_correlated_one_is_not():
     assert np.isnan(r["const"]) and r["trend"] == pytest.approx(1.0)
     m = RidgeWindowModel(["const", "trend"])
     assert m._check_decision_columns(X, y) == ["const"]
+
+
+def test_fit_ridge_leaves_free_columns_unpenalised():
+    import numpy as np
+    from sklearn.linear_model import LinearRegression
+    from pit_text.models.expanding import fit_ridge
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(60, 4))
+    y = X[:, 0] - 2 * X[:, 1] + rng.normal(size=60)
+    # With an overwhelming penalty on the text columns, the fit is OLS on the free columns.
+    ols = LinearRegression().fit(X[:, :2], y).predict(X[:, :2])
+    assert np.allclose(fit_ridge(X, y, 1e12, n_free=2)(X), ols, atol=1e-6)
+    # With no free columns it is the usual scaled ridge.
+    assert np.allclose(fit_ridge(X, y, 0.0, n_free=0)(X), LinearRegression().fit(X, y).predict(X), atol=1e-8)

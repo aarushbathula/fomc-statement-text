@@ -3,7 +3,7 @@
 Invariant: for an event at datetime ``t``, nothing that shapes the prediction
 at ``t`` may depend on information with ``available_at >= t``.
 
-How it is enforced rather than assumed:
+Enforcement:
 
 * ``Store`` keeps its records private. The only read paths are
   ``store.asof(t)`` (strictly-before-``t`` views), ``store.schedule()`` (event
@@ -40,9 +40,9 @@ class LookaheadError(RuntimeError):
 class Fitted(Generic[T]):
     """A fitted object stamped with the as-of time of the data it was fit on.
 
-    Why: fitting is where lookahead usually sneaks in (full-sample scalers,
-    vocabularies, tuned hyperparameters). Forcing every use to declare its time
-    turns that mistake into an exception instead of a silently better R².
+    Fitting is where lookahead usually enters (full-sample scalers,
+    vocabularies, tuned hyperparameters). Requiring every use to declare its
+    time turns that mistake into an exception instead of a better R².
     """
 
     __slots__ = ("_obj", "fit_asof", "meta")
@@ -121,7 +121,6 @@ class Store:
                 and d.available_at <= e.event_datetime + input_tolerance
             )
 
-    # -- read paths ---------------------------------------------------------
     def asof(self, t: datetime) -> "AsOf":
         return AsOf(self, t)
 
@@ -144,7 +143,6 @@ class Store:
         run. Never call this from anything that fits or predicts."""
         return {k: s.value(self.target_column) for k, s in self.__surprises.items()}
 
-    # -- used by AsOf only --------------------------------------------------
     def _documents(self) -> List[Document]:
         return self.__docs
 
@@ -159,7 +157,6 @@ class AsOf:
         self._store = store
         self.t = to_utc(t)
 
-    # -- guards -------------------------------------------------------------
     def guard(self, records: Iterable[Any]) -> None:
         """Raise if any record (or Example) is not strictly in the past.
 
@@ -180,7 +177,6 @@ class AsOf:
         """Mark ``obj`` as fitted on data available before ``t``."""
         return Fitted(obj, self.t, meta)
 
-    # -- views --------------------------------------------------------------
     def documents(self, doc_types: Optional[Sequence[str]] = None) -> List[Document]:
         """All documents public before ``t`` (by release time, not meeting date)."""
         return [

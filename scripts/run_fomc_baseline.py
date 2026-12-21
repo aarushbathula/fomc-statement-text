@@ -22,7 +22,6 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("reports/fomc-baseline-replacement"))
     args = parser.parse_args()
     os.chdir(ROOT)
-    # All stages use CPU implementations and do not load/download model weights.
     subprocess.run([sys.executable, str(ROOT / "scripts" / "stage_fomc_inputs.py")], check=True)
     import pandas as pd
     from fomc_phrases.config import load_config as load_phrase_config
@@ -40,8 +39,17 @@ def main():
     docs = load_documents(cfg.paths.processed / "documents.parquet")
     cats = {k: v for ft in (cfg.first_test, *cfg.secondary_tests) for k, v in ft.decision_categoricals.items()}
     surprises = load_surprises(cfg.paths.surprises, cfg.label_lag, cfg.timezone, cats)
+    raw = pd.read_csv(cfg.paths.surprises, dtype=str, keep_default_na=False)
+    for r in pd.read_csv(ROOT / "fomc_phrases/data/manual/stance_revisions.csv", dtype=str).to_dict("records"):
+        row = raw.event_datetime.str.startswith(r["date"])
+        if row.sum() != 1 or raw.loc[row, "stance_change"].item() != r["from"]:
+            raise ValueError(f"stance revision does not match the committed code: {r['date']}")
+        raw.loc[row, "stance_change"] = r["to"]
+    revised_path = ROOT / "data/fomc/surprises_stance_revised.csv"
+    raw.to_csv(revised_path, index=False)
+    revised = load_surprises(revised_path, cfg.label_lag, cfg.timezone, cats)
     table, preds, dropped = run_baseline(cfg, docs, surprises, pd.read_csv(cfg.phrases.table),
-                                         sensitivity, args.output)
+                                         sensitivity, args.output, revised)
     shutil.copyfile(ROOT / "data/fomc/staging_manifest.json", args.output / "staging_manifest.json")
     paths = [ROOT / "config_fomc.yaml", ROOT / "fomc_phrases/config.yaml",
              ROOT / "fomc_phrases/src/fomc_phrases/pit_sensitivity.py",

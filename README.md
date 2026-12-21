@@ -1,13 +1,21 @@
 # fomc-statement-text
 
-**Result.** At 166 scheduled FOMC meetings (2006–2026), adding a representation of the
-statement text to a ridge forecast built on the policy decision did not lower
-out-of-sample error for the GSS path surprise. None of the six primary intervals lies
-above zero, and the primary design rules out, at 95%, an R² gain above 8.4 points for
-TF-IDF, 3.6 for phrase novelty and 1.9 for phrase revival. **Scope:** the text
-measures tested are TF-IDF, phrase revival and phrase novelty. The surprise is the
-Gürkaynak–Sack–Swanson path factor built from **fed funds and Eurodollar/SOFR futures**
-in the San Francisco Fed's USMPD. A language-model version is in progress.
+**Result.** At 166 scheduled FOMC meetings (2006–2026), adding the statement text to a
+ridge forecast built on the policy decision did not lower out-of-sample error for the
+GSS path surprise. The design in `config_fomc.yaml` tests six text measures:
+point-in-time ChronoBERT embeddings, TF-IDF, LDA topics, phrase revival, phrase
+novelty, and a contaminated ModernBERT benchmark. No interval for the signed path
+surprise lies above zero. At 95%, the data exclude an R² gain above 2.6 points for
+ChronoBERT, 8.4 for TF-IDF, 14.6 for LDA, 3.6 for novelty and 1.9 for revival. The
+surprise is the Gürkaynak–Sack–Swanson path factor built from fed funds and
+Eurodollar/SOFR futures in the San Francisco Fed's USMPD.
+
+In basis points: the decision-only forecast of the path surprise has an RMSE of
+12.9 bp (13.7 bp for the historical mean). At the 95% bounds, text could lower that
+by at most 0.2 bp (ChronoBERT), 0.6 bp (TF-IDF), 1.1 bp (LDA), 0.3 bp (novelty) or
+0.1 bp (revival).
+
+![ΔR² with 95% intervals for TF-IDF, revival and novelty, all designs and targets](reports/fomc-baseline-replacement/delta_r2.png)
 
 One-page note: [docs/note.md](docs/note.md). Harness manual: [docs/harness.md](docs/harness.md).
 
@@ -32,11 +40,19 @@ where SSE<sub>mean</sub> is the squared error of the expanding historical mean.
 | Secondary target | `abs_path` |
 | Estimator | `StandardScaler` → ridge, α ∈ {0.01, 0.1, 1, 10, 100}, 3-fold time-series CV inside each training window |
 | Window | expanding; event *t* trains only on events whose label was available (event + 24 h) before *t* |
-| Controls (primary) | signed: rate change (bp) + stance change (none / tighter / looser / ambiguous). Absolute: \|rate change\| + guidance-change indicator. How these were made: [Controls](#controls-how-the-codes-were-made) |
+| Controls (primary) | signed: rate change (bp) + stance change (none / tighter / looser / ambiguous). Absolute: \|rate change\| + guidance-change indicator. How these were made: [Controls](#controls) |
 | TF-IDF | ≤ 5,000 terms, min_df 2, 8 SVD components, refit each window |
 | Revival | shares of n-grams returning after 1–4, 5–12, 13+ statements of absence, each minus its trailing mean |
 | Novelty | new n-gram share and TF-IDF dissimilarity to the previous scheduled statement, each minus its trailing mean |
 | Interval | 95%, circular moving-block bootstrap of the paired forecast errors, 5,000 draws, block 8, seed 0; models not refit |
+
+The saved snapshot has 227 post-2000 statements. The 13 unscheduled ones are
+excluded: 12 have a matched surprise and 2019-10-11 has none. USMPD events on
+2019-10-04, 2020-03-19, 2020-03-31 and 2020-08-27 have no matching statement
+([merge report](fomc_phrases/outputs/merge_report.md)). The 48 training-only events
+are listed in [`dropped_events.csv`](reports/fomc-baseline-replacement/dropped_events.csv);
+exclusions, sources and hashes are in
+[`staging_manifest.json`](reports/fomc-baseline-replacement/staging_manifest.json).
 
 ### Surprise series
 
@@ -46,7 +62,7 @@ Database (USMPD; Acosta, Ajello, Bauer, Loria & Miranda-Agrippino 2025, FRBSF WP
 2025-30), `Statements` sheet: MP1 and MP2 (fed funds futures, current and next
 meeting) and ED2–ED4 (second to fourth quarterly Eurodollar futures, SOFR futures in
 later years per USMPD). It is not OIS-based. The rotation is
-re-estimated **point in time**: each event's factor uses loadings fitted only on
+re-estimated point in time: each event's factor uses loadings fitted only on
 earlier events ([`src/pit_text/ingest/gss.py`](src/pit_text/ingest/gss.py)), so it
 differs from the published full-sample factor. The 2000–2026 values used here are
 the `target`/`path` columns of
@@ -56,16 +72,33 @@ from this repository alone.
 
 ## Results
 
-### Primary design (as committed in `config_fomc.yaml`)
+### Primary design (`config_fomc.yaml`)
 
 | Target | Text | R² decision | R² decision+text | ΔR² | 95% CI |
 |---|---|---:|---:|---:|---:|
+| path (primary) | ChronoBERT | 0.111 | 0.084 | −0.026 | [−0.081, 0.026] |
 | path (primary) | TF-IDF | 0.111 | 0.127 | +0.016 | [−0.041, 0.084] |
+| path (primary) | LDA | 0.111 | 0.165 | +0.054 | [−0.057, 0.146] |
 | path (primary) | Revival | 0.111 | 0.089 | −0.022 | [−0.074, 0.019] |
 | path (primary) | Novelty | 0.111 | 0.115 | +0.005 | [−0.027, 0.036] |
+| path (primary) | ModernBERT, contaminated | 0.111 | 0.097 | −0.014 | [−0.063, 0.041] |
+| abs_path | ChronoBERT | 0.140 | 0.140 | −0.000 | [−0.062, 0.083] |
 | abs_path | TF-IDF | 0.140 | 0.155 | +0.015 | [−0.046, 0.089] |
+| abs_path | LDA | 0.140 | 0.147 | +0.007 | [−0.060, 0.089] |
 | abs_path | Revival | 0.140 | 0.108 | **−0.032** | **[−0.073, −0.001]** |
 | abs_path | Novelty | 0.140 | 0.117 | **−0.023** | **[−0.051, −0.003]** |
+| abs_path | ModernBERT, contaminated | 0.140 | 0.147 | +0.007 | [−0.063, 0.102] |
+
+ChronoBERT uses, for each meeting, the latest checkpoint trained only on text from
+before that year. ModernBERT was trained on text from after the sample and serves as
+a contamination benchmark: it beats ChronoBERT by 0.012 R² on the signed path
+[−0.015, 0.061] and by 0.007 on the absolute path [−0.039, 0.058], so the test
+detects no gain from lookahead. The 29 November run gave the same TF-IDF, revival
+and novelty estimates, ChronoBERT −0.023 [−0.077, 0.029] and LDA +0.017
+[−0.046, 0.099] on the signed path. The 29 November run used the original text and
+earlier library versions. Source: [`reports/full-design/`](reports/full-design/).
+TF-IDF, revival and novelty need no model weights, and the post-hoc designs below
+use those three only.
 
 ### Post hoc: added after the primary results were seen
 
@@ -92,47 +125,122 @@ Each design changes exactly one thing relative to the primary design.
 
 Sources: [`summary.csv`](reports/fomc-baseline-replacement/summary.csv) (full
 precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-replacement/event_predictions.csv)
-(per event), [report](reports/fomc-baseline-replacement/fomc-baseline-report.md).
+(per event).
+
+### Post hoc: penalty on the text only
+
+In every design above one ridge penalty covers the controls and the text, and
+cross-validation selects the largest penalty (α = 100) for TF-IDF in all 166 windows.
+Adding text therefore also shrinks the controls. Design (c) leaves the controls and the
+intercept unpenalised and applies the penalty to the text features only. Its
+decision-only benchmark is therefore ordinary least squares.
+
+| Target | Text | R² decision | R² decision+text | ΔR² | 95% CI | Windows at α = 100 |
+|---|---|---:|---:|---:|---:|---:|
+| path | TF-IDF | 0.108 | 0.110 | +0.001 | [−0.040, 0.042] | 100% |
+| path | Revival | 0.108 | 0.085 | −0.023 | [−0.094, 0.023] | 69% |
+| path | Novelty | 0.108 | 0.099 | −0.009 | [−0.024, 0.003] | 61% |
+| abs_path | TF-IDF | 0.146 | 0.180 | +0.033 | [−0.011, 0.094] | 95% |
+| abs_path | Revival | 0.146 | 0.127 | −0.019 | [−0.055, 0.006] | 96% |
+| abs_path | Novelty | 0.146 | 0.137 | −0.009 | [−0.016, −0.003] | 89% |
+
+Cross-validation still selects the largest penalty on the text in most windows, so
+the data favour shrinking the text toward zero. The small TF-IDF gain in the primary
+design comes from the shared penalty, not from the text. With the controls
+unpenalised, the upper bound for TF-IDF on the signed path surprise falls from 8.4 to
+4.2 points.
+
+### Post hoc: stance code revised on review
+
+Design (d) is the primary design with the 2015-12-16 stance code changed from
+ambiguous to tighter. Only the signed path uses the stance code.
+
+| Text | R² decision | R² decision+text | ΔR² | 95% CI |
+|---|---:|---:|---:|---:|
+| TF-IDF | 0.113 | 0.126 | +0.014 | [−0.044, 0.079] |
+| Revival | 0.113 | 0.090 | −0.023 | [−0.074, 0.015] |
+| Novelty | 0.113 | 0.117 | +0.004 | [−0.028, 0.036] |
+
+### Post hoc: by sub-period
+
+Primary design, signed path, split by meeting date. Same saved forecasts, no refit;
+intervals use the same block bootstrap within each period.
+
+| Period | n | TF-IDF | Revival | Novelty |
+|---|---:|---:|---:|---:|
+| 2006–2008 | 24 | +0.005 [−0.170, 0.128] | +0.025 [−0.113, 0.092] | +0.092 [0.032, 0.172] |
+| 2009–2015 (zero lower bound) | 56 | +0.051 [−0.073, 0.275] | −0.017 [−0.116, 0.036] | −0.029 [−0.069, 0.015] |
+| 2016–2026 | 86 | +0.009 [−0.065, 0.062] | −0.042 [−0.130, 0.009] | −0.018 [−0.048, 0.004] |
+
+One cell lies above zero: novelty in 2006–2008. That period has 24 events, which is
+three bootstrap blocks, and 18 sub-period cells are reported (both targets in
+[`subperiods.csv`](reports/fomc-baseline-replacement/subperiods.csv)), so about one
+such cell is expected by chance at 95%. Novelty is negative in both later periods.
+The zero-lower-bound years show the widest TF-IDF interval and no significant gain.
 
 ## What this shows
 
-- **No interval lies above zero**, in any design or target. No cell shows text
-  lowering forecast error.
+- **No full-sample interval lies above zero**, in any design or target. The one
+  positive cell is a sub-period cell (novelty, 2006–2008, 24 events).
 - **The primary design bounds the gain.** At 95%, ΔR² above 0.084 (TF-IDF), 0.036
   (novelty) or 0.019 (revival) is excluded for the signed path surprise. Against a
   decision-only R² of 0.111, the TF-IDF bound is not small: it does not exclude a gain
   of three-quarters of what the decision explains.
-- **Two phrase measures make the absolute-path forecast worse.** In the primary
+- **Two phrase measures have absolute-path intervals below zero.** In the primary
   design, revival (−3.2 points) and novelty (−2.3 points) have 95% intervals entirely
   below zero. The same holds when the phrase measures are rebuilt point in time (b).
-  It does not hold without the hand-coded controls (a). These intervals end close
-  to zero (−0.001, −0.003), and with a Bonferroni adjustment over the six primary
-  cells (99.2% intervals: [−0.093, 0.008] and [−0.063, 0.002]) they include zero.
-- **Multiplicity.** 3 text measures × 2 targets × 3 designs = 18 cells (16 distinct;
-  TF-IDF repeats in (b)). No interval is adjusted for multiple comparisons except
+  It does not hold without the stance and guidance controls (a). These intervals end close
+  to zero (−0.001, −0.003), and with a Bonferroni adjustment over the 12 primary
+  cells (99.6% intervals: [−0.098, 0.010] and [−0.069, 0.003]) they include zero.
+- **Multiplicity.** The primary design has 12 cells (6 measures × 2 targets); the
+  post-hoc designs add 21 (19 distinct; TF-IDF repeats in (b)). No interval is adjusted for multiple comparisons except
   where stated above.
 
 ## What it does not show
 
 - **That the text carries no information.** Gains below the bounds above are not
-  excluded. The TF-IDF interval spans −4 to +8 points.
+  excluded. The LDA interval spans −6 to +15 points.
 - **Text value beyond what the stance codes capture, in a clean point-in-time sense.**
   See the next section.
 - **Other targets, horizons or model classes.** Only the GSS path factor, at the
   USMPD announcement window, with linear ridge.
 
-## Controls: how the codes were made
+## Timeline
 
-Built by [`fomc_phrases/src/fomc_phrases/controls.py`](fomc_phrases/src/fomc_phrases/controls.py),
-added in commit `40e4e52` (dated 2026-12-02 02:06:57, same second as the config).
+| Date (UTC) | Event |
+|---|---|
+| 29 Nov 2026, 14:11 | GSS surprises merged with the phrase measures (`merged_fomc.csv`) |
+| 29 Nov 2026, 15:59 | Rate, guidance and stance controls built; stance directions drafted by an LLM |
+| 29 Nov 2026, 16:00 | Mean path surprise tabulated by stance code |
+| 29 Nov 2026, 16:08–16:38 | First full run of `config_fomc.yaml`: all six measures, both targets, and a wider penalty grid |
+| 2 Dec 2026, 02:06 | `config_fomc.yaml` first committed (`114dab2`) |
+| 2 Dec 2026, 02:20 | First committed results (`7b0afa3`), TF-IDF and phrase measures only |
+| 21 Dec 2026 | Author's review of the stance codes; 2015-12-16 revised from ambiguous to tighter, reported as post-hoc design (d) |
 
-| Control | How it is made | Information used |
+The design was therefore committed after the first results were seen. The primary
+TF-IDF, revival and novelty estimates of 29 November equal those reported here to the
+third decimal, which indicates the design was not changed between that run and the
+commit; the working files of 29 November were not retained, so this cannot be shown
+directly. `config_fomc.yaml` has not changed since 2 December (SHA-256
+`f2a6a94294b66c9f041e741b2a63371d3e376fab145074a10e80ba8f4b85d262`).
+
+## Controls
+
+Built by [`fomc_phrases/src/fomc_phrases/controls.py`](fomc_phrases/src/fomc_phrases/controls.py).
+
+| Control | Construction | Information used |
 |---|---|---|
-| `rate_change_bps` | regex on the statement's announced target, differenced from the previous statement and checked against the stated move | that statement and earlier statements |
-| `guidance_regime` → `guidance_change` | the statement is matched to one of 61 hand-written regex patterns, which define guidance "regimes"; `guidance_change` = 1 when the regime differs from the previous statement's | that statement and earlier ones; **but the patterns were written with all statements through 2026 in view** |
-| `stance_change` | for each of the 66 regime changes, a hand-assigned direction (tighter / looser / ambiguous) with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | the notes cite only the wording of that statement against the previous one and the same-day rate decision |
+| `rate_change_bps` | regex on the announced target, differenced from the previous statement and checked against the stated move | the statement and earlier statements |
+| `guidance_regime` → `guidance_change` | match to one of 61 regex patterns defining guidance regimes; 1 when the regime differs from the previous statement's | the statement and earlier statements; the patterns were written with the full sample in view |
+| `stance_change` | direction (tighter / looser / ambiguous) of each of the 66 regime changes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | one pass by an LLM from the wording of each statement and its predecessor, then one pass by the author |
 
-Design (a) drops these codes and gives the same headline: no interval above zero.
+No surprise values were displayed while the directions were drafted, but the surprises
+were in the same file, and the LLM is not point in time. The codes were tabulated
+against the path surprise immediately afterwards. The author's pass, after all results
+were seen, changed one direction: 2015-12-16, from ambiguous to tighter
+([`stance_revisions.csv`](fomc_phrases/data/manual/stance_revisions.csv)). The
+committed codes remain the primary design. The benchmark carries hindsight. Design (a)
+removes these codes and design (d) uses the revised one.
 
 ## Limits
 
@@ -150,11 +258,24 @@ Design (a) drops these codes and gives the same headline: no interval above zero
 4. **Bootstrap scope.** Intervals are conditional on the fitted forecasts and a block
    length of 8. The Clark–West p-values in `summary.csv` use an iid standard error
    and are not the reported inference.
+5. **Direction of the known biases.** Lookahead in text construction (full-corpus
+   vocabulary, SVD fit before the inner split) favours the text model. Hindsight in
+   the controls favours the benchmark. Design (b) removes the first, design (a) the
+   second, and neither produces an interval above zero.
+
+## Open checks
+
+- ΔR² without the five meetings with the largest benchmark errors (Dec 2008 alone is
+  10% of the benchmark squared error).
+- The rate-change control taken from the target-rate series rather than parsed from
+  the statement.
+- Correlation of the point-in-time path factor with the published full-sample factor.
 
 ## Reproduce
 
-Python 3.12, from a clean checkout, CPU only, no model weights. Needs network access
-to `raw.githubusercontent.com` and `fraser.stlouisfed.org` on the first run.
+Python 3.12, from a clean checkout, CPU only. The TF-IDF and phrase results and all
+post-hoc designs need no model weights. Network access to `raw.githubusercontent.com`
+and `fraser.stlouisfed.org` is needed on the first run.
 
 ```bash
 python -m pip install -r requirements-fomc-baseline.txt
@@ -168,9 +289,37 @@ Runtime about 2.5 minutes on one CPU thread. The first run downloads the pinned
 statement and FRASER text and verifies checksums. Outputs go to
 `reports/fomc-baseline-replacement/`, including `staging_manifest.json` (sources,
 hashes, exclusions) and `run_manifest.json` (package versions, hashes). Re-running
-from a clean checkout reproduces every reported digit. Full-precision values can
-differ in the last bits (≤ 2e-15) across Python patch versions. Provenance:
-[`scripts/FOMC_STAGING.md`](scripts/FOMC_STAGING.md).
+from a clean checkout reproduces every reported digit from the committed inputs; the
+surprises, controls and phrase measures are read from `merged_fomc.csv`, not rebuilt. Full-precision values can
+differ in the last bits (≤ 2e-15) across Python patch versions.
+
+The runner first calls `scripts/stage_fomc_inputs.py`. It fetches the
+`vtasca/fed-statement-scraping` communications CSV at the commit pinned in the script
+and the FRASER texts listed in `download_log.csv`, checks each against its SHA-256,
+and caches them under `data/fomc/sources`. It cleans the text with the committed
+rules and compares per-date sentence and removal counts and character totals with the
+committed cleaning audit. Counts must match; character mismatches are recorded in the
+manifest. Surprises, controls and the saved phrase measures are read from
+`merged_fomc.csv`, not rebuilt. In `data/fomc/history.parquet`, `available_at` is
+empty where the snapshot has no USMPD timestamp; do not use those rows as intraday
+point-in-time records. `--no-fraser` skips the 1994–1999 downloads.
+
+The full primary design, including ChronoBERT, LDA and the contaminated benchmark,
+needs `make setup`, the staged inputs, network access to Hugging Face and about 15 GB
+for the 25 ChronoBERT checkpoints. It took about 45 minutes on 4 CPU cores,
+including downloads. Outputs go to
+`reports/full-design/`.
+
+```bash
+make full-design
+```
+
+Figure, sub-period table and basis-point magnitudes for TF-IDF, revival and novelty,
+from the saved results (needs matplotlib):
+
+```bash
+python scripts/report_extras.py
+```
 
 Tests (full suite, needs `make setup`, which installs torch):
 
@@ -217,6 +366,8 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 | `src/pit_text/` | point-in-time harness: as-of store, expanding-window ridge, TF-IDF/LDA/ChronoBERT featurisers, leakage probes. Manual: [docs/harness.md](docs/harness.md) |
 | `fomc_phrases/` | phrase novelty and revival measures and decision controls for FOMC statements ([README](fomc_phrases/README.md)) |
 | `scripts/` | FOMC staging and baseline runner |
-| `reports/fomc-baseline-replacement/` | the result above |
+| `reports/full-design/` | the primary design, all six measures |
+| `reports/fomc-baseline-replacement/` | TF-IDF and phrase measures, primary and post-hoc designs |
 | `docs/note.md` | one-page research note |
-| `config_fomc.yaml` | the design, as committed before any result |
+| `docs/forward-test.md` | the frozen forward test on 2027–2028 meetings |
+| `config_fomc.yaml` | the design (see [Timeline](#timeline)) |

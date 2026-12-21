@@ -1,4 +1,4 @@
-"""The first test.
+"""Out-of-sample gain of text measures over the decision regressors.
 
 Question: do text measures of the announcement explain the *path* surprise
 beyond the rate decision itself? The surprise is the GSS path factor from
@@ -23,9 +23,6 @@ surprise* is deliberately not the default: the path factor is orthogonal to the
 target factor by construction, so "beyond the target surprise" would be an
 empty hurdle. The model warns when a decision column is near-orthogonal to the
 dependent variable on a training window.
-
-To change the regression, edit ``RegressionSpec`` / ``make_model``; the harness
-does not care what the model is as long as it fits through ``AsOf``.
 """
 from __future__ import annotations
 
@@ -41,18 +38,18 @@ from .inference import gain_inference
 
 @dataclass(frozen=True)
 class RegressionSpec:
-    # Names of decision regressors on each event (see
-    # ingest.surprises.decision_feature_names). No default on purpose: "the
-    # rate decision" is a modelling choice that should be visible at the call.
+    # Names from ingest.surprises.decision_feature_names. No default: the
+    # choice of decision controls is a modelling choice made at the call.
     decision_columns: Tuple[str, ...]
     alphas: Tuple[float, ...] = (0.01, 0.1, 1.0, 10.0, 100.0)
     cv_splits: int = 3
     min_train: int = 24
     orthogonality_warn_below: float = 0.05
+    penalize_decision: bool = True
 
     def make_model(self, featurizer: Optional[Featurizer]) -> WindowModel:
         return RidgeWindowModel(self.decision_columns, featurizer, self.alphas, self.cv_splits,
-                                self.orthogonality_warn_below)
+                                self.orthogonality_warn_below, self.penalize_decision)
 
 
 def run_first_test(store: Store, featurizers: Sequence[Featurizer], spec: RegressionSpec) -> Tuple[pd.DataFrame, pd.DataFrame]:

@@ -5,8 +5,7 @@ Manual for the package in `src/pit_text/`. Paths are relative to the repository 
 Point-in-time text measurement for FOMC statements. Every fitted object, from
 vocabularies to ridge coefficients, sees only what was public before each event. The
 package can also embed statements with chronologically consistent language models
-(ChronoBERT; He, Lv, Manela & Wu 2025), but no language model is in the result in the
-[README](../README.md).
+(ChronoBERT; He, Lv, Manela & Wu 2025). The [README](../README.md) reports both.
 
 ## The FOMC run
 
@@ -20,8 +19,8 @@ pit-text first-test --config config_fomc.yaml
 
 `fomc-ingest` reads the `fomc_phrases/` subproject's outputs (scheduled statements,
 point-in-time GSS factors, decision controls, phrase measures) and writes the harness
-inputs under `data/fomc/`. `config_fomc.yaml` holds the design; it was committed before
-any result was committed: `path` is the primary outcome, `abs_path` secondary, 48 training meetings
+inputs under `data/fomc/`. `config_fomc.yaml` holds the design (committed after a first
+run; see the README timeline): `path` is the primary outcome, `abs_path` secondary, 48 training meetings
 before the first prediction. Two extra measures, `revival` and `novelty`, are the
 era-normalised phrase measures. Each gain comes with a block-bootstrap 95% interval
 (`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`). The file is kept
@@ -50,10 +49,10 @@ bases, scalers, ridge penalties and coefficients. It is enforced in code:
 | Labels become available `label_lag_hours` after the event | `ingest/surprises.py` | Training on a surprise before its window closed |
 | Hypothesis property tests: rewrite all data dated ≥ t, outputs before t are bit-identical | `tests/` | Regressions in any of the above |
 
-### The one exception, and two things to check
+### One exception and two checks
 
 1. **The event's own inputs.** The statement released at `t` and the decision
-   regressors (by default the `target` surprise) are dated `t`, not before it. They
+   regressors are dated `t`, not before it. They
    are what is being measured, so `Store.event_inputs(event)` hands them to a
    pipeline whose every parameter was fit before `t`. They are never used for
    fitting at `t`, and the `Example` type has no label field. The path surprise at
@@ -85,10 +84,7 @@ make test
 make smoke
 ```
 
-`make setup` creates `.venv` with uv on Python 3.12 and installs the project and its
-dev tools. Requires Python 3.11+; override with `make setup PYTHON=3.13`.
-
-`make lint` runs ruff through `uvx` (not a project dependency).
+`make setup` is described in the README. `make lint` runs ruff through `uvx` (not a project dependency).
 
 ## Commands
 
@@ -139,9 +135,8 @@ of the levels listed in `first_test.decision_categoricals` (`none`, `tighter`,
 config rather than read from the data, so the dummy columns do not depend on the
 sample; an unlisted value is an error. You have to code `stance_change` yourself
 from the stated stance; nothing here derives it. Timestamps without an offset are
-read in the config's `timezone`. Any extra numeric column can be added to `decision_columns`. The reaction-function / information /
-pure-shock decomposition is not wired in yet; add those columns and point
-`first_test.target` at the one you want.
+read in the config's `timezone`. Any extra numeric column can be added to
+`decision_columns`.
 
 Then: `pit-text ingest`, `pit-text first-test`. Each vintage needed is downloaded on
 first use (~600 MB each); embeddings are cached in
@@ -177,40 +172,12 @@ vintage and writes, under `data/processed/`:
 | `leakage_probes_matrix_raw.csv` | vintage × probe, raw P(true \| candidates) |
 | `leakage_probes_signature.csv` | per probe: mean P(true) in vintages before vs after the fact |
 
-Scoring: each candidate is filled into the template and its tokens are scored by
-masked log-likelihood; scores are soft-maxed over the candidate set. Two choices
-beyond the plain "mask each answer token in turn":
+The scoring method (`--mode`, prior adjustment) is described in the docstring of
+`src/pit_text/leakage/probes.py`.
 
-- **`--mode l2r` (default)** masks answer token *i and those to its right* when
-  scoring token *i* (chain rule). Plain pseudo-log-likelihood (`--mode single`)
-  rewards multi-token names, because the last word-piece is near-certain once the
-  first is visible.
-- **Prior adjustment** (`p_true_adj`): subtracts each candidate's score in a
-  content-free carrier sentence. Raw scores mostly rank candidates by how common
-  and short the name is. Both versions are in the output.
+## Synthetic data
 
-## Layout
-
-```
-config_fomc.yaml  probes.yaml  Makefile  pyproject.toml
-src/pit_text/
-  asof.py            Store, AsOf, Fitted, LookaheadError  (start here)
-  schemas.py         Document, Event, Surprise, Vintage, Example
-  config.py          pydantic models for the config
-  vintages.py        Hub registry + strict selection
-  chunking.py        token windows with overlap, chunk→doc mapping
-  embed.py           encoder, parquet cache, EmbeddingFeaturizer (PIT PCA)
-  baselines/         tfidf.py  lda.py  unconstrained.py
-  models/expanding.py   harness, in-window CV, RidgeWindowModel, OOS R²
-  leakage/probes.py
-  analysis/first_test.py
-  ingest/            documents.py  fomc.py  gss.py  surprises.py
-  synthetic.py       smoke-test data generator
-  cli.py
-tests/
-```
-
-**Synthetic data** lives only under `data/smoke/`, in files prefixed `SYNTHETIC_`,
+Synthetic data lives only under `data/smoke/`, in files prefixed `SYNTHETIC_`,
 with a marker on the first line of every text and `synthetic=True` on every record.
 A `Store` refuses to mix synthetic and real records, and outputs inherit the prefix.
 

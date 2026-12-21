@@ -45,7 +45,7 @@ def main() -> int:
                               "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
                               "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         print(f"{status} {len(body):>6} B  {dest.name}")
-        time.sleep(1)  # be polite
+        time.sleep(1)
     with open(log_path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["date", "item_id", "url", "status", "bytes", "sha256", "fetched_at"])
         w.writeheader()

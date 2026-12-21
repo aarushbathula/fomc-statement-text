@@ -1,7 +1,7 @@
 """FOMC inputs for the first test, from the ``fomc_phrases`` subproject.
 
 Reads (never writes) ``fomc_phrases``' merged table and cleaned sentences and
-writes three files the existing harness can load:
+writes three files the harness loads:
 
 * ``documents.parquet``: one cleaned statement per scheduled meeting. Cleaned
   text, because the raw files carry vote rosters and page chrome that identify

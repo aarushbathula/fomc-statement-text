@@ -90,10 +90,8 @@ def run_baseline(cfg, docs, surprises, original, sensitivity, output_dir, revise
     targets = (cfg.first_test, *cfg.secondary_tests)
     designs = [("original_spec", original, True, "full_corpus_vocabulary", False, True, selected, targets),
                ("posthoc_controls_only", original, False, "full_corpus_vocabulary", True, True, selected, targets),
-               ("posthoc_text_pit_only", sensitivity, True, "current_and_past_vocabulary", True, True, selected,
-                targets),
-               ("posthoc_controls_unpenalised", original, True, "full_corpus_vocabulary", True, False, selected,
-                targets)]
+               ("posthoc_text_pit_only", sensitivity, True, "current_and_past_vocabulary", True, True, selected, targets),
+               ("posthoc_controls_unpenalised", original, True, "full_corpus_vocabulary", True, False, selected, targets)]
     if revised is not None:
         by_id = {s.event_id: s for s in revised}
         designs.append(("posthoc_stance_revised", original, True, "full_corpus_vocabulary", True, True,

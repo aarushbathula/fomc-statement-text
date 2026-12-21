@@ -4,8 +4,8 @@
 statement text to a ridge forecast built on the policy decision did not lower
 out-of-sample error for the GSS path surprise. None of the six primary intervals lies
 above zero, and the primary design rules out, at 95%, an R² gain above 8.4 points for
-TF-IDF, 3.6 for phrase novelty and 1.9 for phrase revival. **Scope:** the text
-measures tested are TF-IDF, phrase revival and phrase novelty. The surprise is the
+TF-IDF, 3.6 for phrase novelty and 1.9 for phrase revival. The text measures tested
+are TF-IDF, phrase revival and phrase novelty. The surprise is the
 Gürkaynak–Sack–Swanson path factor built from **fed funds and Eurodollar/SOFR futures**
 in the San Francisco Fed's USMPD. A language-model version is in progress.
 
@@ -39,7 +39,7 @@ where SSE<sub>mean</sub> is the squared error of the expanding historical mean.
 | Secondary target | `abs_path` |
 | Estimator | `StandardScaler` → ridge, α ∈ {0.01, 0.1, 1, 10, 100}, 3-fold time-series CV inside each training window |
 | Window | expanding; event *t* trains only on events whose label was available (event + 24 h) before *t* |
-| Controls (primary) | signed: rate change (bp) + stance change (none / tighter / looser / ambiguous). Absolute: \|rate change\| + guidance-change indicator. How these were made: [Controls](#controls-how-the-codes-were-made) |
+| Controls (primary) | signed: rate change (bp) + stance change (none / tighter / looser / ambiguous). Absolute: \|rate change\| + guidance-change indicator. How these were made: [Controls](#controls) |
 | TF-IDF | ≤ 5,000 terms, min_df 2, 8 SVD components, refit each window |
 | Revival | shares of n-grams returning after 1–4, 5–12, 13+ statements of absence, each minus its trailing mean |
 | Novelty | new n-gram share and TF-IDF dissimilarity to the previous scheduled statement, each minus its trailing mean |
@@ -61,7 +61,7 @@ Database (USMPD; Acosta, Ajello, Bauer, Loria & Miranda-Agrippino 2025, FRBSF WP
 2025-30), `Statements` sheet: MP1 and MP2 (fed funds futures, current and next
 meeting) and ED2–ED4 (second to fourth quarterly Eurodollar futures, SOFR futures in
 later years per USMPD). It is not OIS-based. The rotation is
-re-estimated **point in time**: each event's factor uses loadings fitted only on
+re-estimated point in time: each event's factor uses loadings fitted only on
 earlier events ([`src/pit_text/ingest/gss.py`](src/pit_text/ingest/gss.py)), so it
 differs from the published full-sample factor. The 2000–2026 values used here are
 the `target`/`path` columns of
@@ -223,7 +223,6 @@ carries hindsight. Design (a) removes these codes.
 4. **Bootstrap scope.** Intervals are conditional on the fitted forecasts and a block
    length of 8. The Clark–West p-values in `summary.csv` use an iid standard error
    and are not the reported inference.
-
 5. **Direction of the known biases.** Lookahead in text construction (full-corpus
    vocabulary, SVD fit before the inner split) favours the text model. Hindsight in
    the controls favours the benchmark. Design (b) removes the first, design (a) the

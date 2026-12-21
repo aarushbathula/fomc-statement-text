@@ -13,8 +13,8 @@ surprises in the San Francisco Fed's USMPD (not OIS). Secondary target: its abso
 value. Ridge regression on an expanding window, refit at each event using only labels
 available before it. Benchmark: the decision alone (rate change plus a coded stance or
 guidance change). Text measures: TF-IDF (8 SVD components), phrase revival, phrase
-novelty. No language model in the text measures. Estimand: ΔR², the reduction in squared error relative to
-the historical mean. Interval: 95% moving-block bootstrap (5,000 draws, block 8). The
+novelty. No language model is used in the text measures. Estimand: ΔR², the
+reduction in squared error relative to the historical mean. Interval: 95% moving-block bootstrap (5,000 draws, block 8). The
 configuration was committed on 2 December 2026, three days after a first full run on
 29 November; it has not changed since.
 
@@ -51,8 +51,8 @@ primary design by construction.
 surprise, the primary design excludes at 95% a gain above 8.4 R² points for TF-IDF,
 3.6 for novelty and 1.9 for revival: against a decision-only RMSE of 12.9 bp, at most
 0.6, 0.3 and 0.1 bp. Split by period (post hoc), 1 of 18 cells lies above zero
-(novelty, 2006–2008, 24 events), about what chance gives. For the absolute surprise, revival and novelty
-*worsen* the forecast (intervals below zero, in the primary design and in (b)). Those
+(novelty, 2006–2008, 24 events), about what chance gives. For the absolute surprise,
+revival and novelty *worsen* the forecast (intervals below zero, in the primary design and in (b)). Those
 intervals end near zero and include it after a Bonferroni adjustment over the six
 primary cells.
 

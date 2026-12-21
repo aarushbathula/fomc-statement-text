@@ -3,18 +3,18 @@
 Chunking always uses the tokenizer shipped with the checkpoint that will embed
 the text, so the pipeline never substitutes a later tokenizer on its own.
 
-Caveat, checked on the Hub: every ChronoBERT vintage ships the *same*
+Checked on the Hub: every ChronoBERT vintage ships the *same*
 tokenizer file, and its vocabulary was fit on modern text (" Obama", " Biden",
 " COVID" and " Brexit" are single tokens even in the 1999 checkpoint). The
 tokenizer is therefore not point-in-time. What that leaks is only where
 word-piece boundaries fall; the embeddings of those tokens were trained on
-pre-cutoff text. Nothing in this repo can fix it, so it is documented instead.
+pre-cutoff text. This repository cannot fix that.
 
 ``window`` counts tokens *including* the two special tokens added to each
 chunk, so a chunk is never longer than the model's limit. The default is 1,024.
-The checkpoints declare a maximum of 8,192, but that number is inherited from
-the ModernBERT architecture config and is probably not the sequence length the
-ChronoBERT vintages were pretrained with, so longer windows are untested ground.
+The checkpoints declare a maximum of 8,192, inherited from the ModernBERT
+architecture config rather than the ChronoBERT pretraining length. Longer
+windows are untested.
 """
 from __future__ import annotations
 

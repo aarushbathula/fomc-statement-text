@@ -1,4 +1,4 @@
-"""No-model-weights FOMC baseline using the existing expanding-window harness.
+"""FOMC baseline designs on the expanding-window harness, without model weights.
 
 Three designs, all scored on the same eligible meetings:
 
@@ -15,7 +15,7 @@ Three designs, all scored on the same eligible meetings:
   applied to the text features only. Changes one thing: the controls are no
   longer shrunk when text is added.
 
-Both post-hoc designs were added after the primary results had been seen.
+The post-hoc designs were added after the primary results had been seen.
 """
 from __future__ import annotations
 
@@ -124,8 +124,7 @@ def run_baseline(cfg, docs, surprises, original, sensitivity, output_dir):
                 if not np.isclose(gain, reported, rtol=1e-12, atol=1e-12):
                     raise ValueError(f"paired gain does not match reported gain for {name}")
             event_sets.append(expected)
-            # The harness's name-based flag cannot certify upstream provenance.
-            # Both designs inherit retrospectively authored text-cleaning rules.
+            # point_in_time is False for every design: the cleaning rules are retrospective.
             summary.append(table.assign(design=design, post_hoc=post_hoc, point_in_time=False,
                                         phrase_normalization=normalization))
             predictions.append(preds.assign(design=design, target=ft.target))

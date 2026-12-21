@@ -22,7 +22,6 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("reports/fomc-baseline-replacement"))
     args = parser.parse_args()
     os.chdir(ROOT)
-    # All stages use CPU implementations and do not load/download model weights.
     subprocess.run([sys.executable, str(ROOT / "scripts" / "stage_fomc_inputs.py")], check=True)
     import pandas as pd
     from fomc_phrases.config import load_config as load_phrase_config

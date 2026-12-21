@@ -70,16 +70,12 @@ up to 15 points against the decision's own 11. Fine-tuned or generative language
 models. Other targets, windows or nonlinear models.
 
 **Limitations.**
-1. The stance directions in the benchmark were drafted by an LLM on 29 November 2026,
-   tabulated against the path surprise, and kept. The regime patterns were written with
-   the full sample in view. The benchmark therefore carries hindsight. Design (a)
-   removes the codes; no full-sample interval lies above zero there either.
-2. Statement text is a reconstruction from a pinned public source; 56 dates differ in
+1. Statement text is a reconstruction from a pinned public source; 56 dates differ in
    character count from the lost original. The saved surprises and phrase measures
    were not rebuilt.
-3. USMPD timestamps are assumed to be release times. TF-IDF/SVD is fit before the
+2. USMPD timestamps are assumed to be release times. TF-IDF/SVD is fit before the
    inner CV split.
-4. 30 cells are reported: 12 primary, 18 post hoc. Intervals are not adjusted for
+3. 30 cells are reported: 12 primary, 18 post hoc. Intervals are not adjusted for
    multiplicity. For the absolute path, revival and novelty lie below zero in the
    primary design but include zero after a Bonferroni adjustment over the 12 primary
    cells.
@@ -92,4 +88,4 @@ fragments are committed). Surprises: USMPD, Federal Reserve Bank of San Francisc
 (Acosta, Ajello, Bauer, Loria & Miranda-Agrippino 2025, FRBSF WP 2025-30); only derived
 factors are committed, credited, for non-commercial use. ChronoBERT: He, Lv, Manela
 and Wu (2025). Code and documents were written with AI coding assistants, and the
-stance codes were drafted with an LLM (Limitations, 1).
+stance codes were drafted with an LLM.

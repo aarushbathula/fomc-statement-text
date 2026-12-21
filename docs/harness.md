@@ -5,8 +5,7 @@ Manual for the package in `src/pit_text/`. Paths are relative to the repository 
 Point-in-time text measurement for FOMC statements. Every fitted object, from
 vocabularies to ridge coefficients, sees only what was public before each event. The
 package can also embed statements with chronologically consistent language models
-(ChronoBERT; He, Lv, Manela & Wu 2025), but no language model is in the result in the
-[README](../README.md).
+(ChronoBERT; He, Lv, Manela & Wu 2025). The [README](../README.md) reports both.
 
 ## The FOMC run
 

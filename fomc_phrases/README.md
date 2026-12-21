@@ -26,7 +26,8 @@ The pipeline reads `../data/raw/fomc_statements/` and never writes to it:
 | `statements.csv` | release dates; text cross-checked against the `.txt` files (identical up to whitespace) |
 | `source_communications.csv` | minutes, whose headers give the meeting calendar used for meeting type and gaps |
 
-Source: `vtasca/fed-statement-scraping` (see `SOURCE.txt` there).
+Source: `vtasca/fed-statement-scraping` (see `SOURCE.txt` there). These local files
+were not retained; the root README describes the replacement text.
 
 It also reads `data/external/fraser/`, which holds 1994-1999 statements from
 FRASER (St. Louis Fed). They are used as **history only**; see
@@ -62,7 +63,8 @@ Results (details in `outputs/coverage_report.md`):
 
 - Outcome period: 227 statements, 2000-02-02 to 2026-10-28, 214 scheduled and 13
   unscheduled. There are no gaps: every year has all of its scheduled meetings (8 a
-  year, except 2020 with 7 and 2026 with 7 so far, since Dec 9 is still ahead).
+  year, except 2020 with 7 and 2026 with 7; the snapshot ends before the 9 December
+  2026 meeting).
 - History only (FRASER): 20 statements from 1994-02-04 to 1999-12-21, 18 scheduled
   and 2 telephone conferences (1994-04-18, 1998-10-15). Of the 48 scheduled meetings
   in 1994-1999, 30 issued no statement. That is expected: before 2000 the FOMC issued
@@ -136,10 +138,10 @@ approved a … discount rate" is **kept**, because it is policy content.
   against the scheduled history before it as a separate event, but its phrases never
   enter the history. So the scheduled meeting after it is compared with the previous
   *scheduled* statement, and a return to the usual template is not counted as revival.
-  Before this change, 30 Oct 2019 (after the 11 Oct repo announcement) scored 0.94
-  revived after 1–4 meetings; it now scores 0.96 reused from the previous meeting and 0
-  revived. Other options: `exclude` (drop unscheduled statements) and `history` (the
-  old behaviour).
+  Other options: `exclude` (drop unscheduled statements) and `history` (unscheduled
+  statements enter the history). Under `history`, 30 Oct 2019 (after the 11 Oct repo
+  announcement) scores 0.94 revived after 1–4 meetings; under `score_only` it scores
+  0.96 reused from the previous meeting and 0 revived.
 - `history_meetings` is the number of scheduled statements before t. A dormancy of d
   needs at least d + 1 of them, so `measures.csv` adds `observable_<bin>` flags. With
   the FRASER history, Feb 2000 already has 18 scheduled statements behind it, so every
@@ -216,9 +218,8 @@ the config) are shaded. The line joins scheduled statements only; unscheduled on
 are hollow rings off the line. A dashed line on each revived-bin panel marks where
 that bin becomes observable. `outputs/figures/overview_normalised.svg` stacks the
 `_dev` series, with a zero line at the trailing mean. Hovering a point shows its date,
-type, Chair and value. The charts are hand-written SVG
-because matplotlib is not installed and nothing could be downloaded. They follow
-the viewer's light or dark mode.
+type, Chair and value. The charts are hand-written SVG and follow the viewer's light
+or dark mode.
 
 **Chair after Powell:** no local file names the successor (the voting lists stop after
 2026-04-29). The `Warsh` entry in `chairs` was supplied by hand and starts 2026-05-16,
@@ -237,9 +238,11 @@ Read from the cleaned statement text by `controls.py`:
 | `stance_change` | `none` / `tighter` / `looser` / `ambiguous` direction of that change |
 
 Rate changes are checked against the stated move and verb wherever the text gives them.
-Directions are coded with a note each (drafted by the author and an LLM in two passes), in `data/manual/guidance_transitions.csv`;
-the build fails unless that table lists exactly the changes the patterns find. The codes
-are a judgment call and the patterns were written with the whole sample in view.
+Each regime change has a direction and a one-line note in
+`data/manual/guidance_transitions.csv`. The directions were drafted by an LLM (see
+[Controls](../README.md#controls) in the root README). The build fails unless that
+table lists exactly the changes the patterns find. The codes are a judgment call, and
+the patterns were written with the whole sample in view.
 Balance-sheet decisions (QE, taper, runoff) are not controlled for.
 
 ### 5. Merge with surprises (`outputs/merged_fomc.csv`)
@@ -253,16 +256,6 @@ The 2019-10-11 statement has no surprise: USMPD's event is timed 2019-10-04 11:0
 before the release date in our source, so its window misses the release. USMPD's
 2020-03-19, 2020-03-31 and 2020-08-27 events have no statement text here.
 
-## Tests
-
-- `tests/test_clean.py`: the sentence splitter (initials, abbreviations, quotes);
-  removal and logging of each boilerplate type; the directive span rule; a
-  hard-wrapped FRASER text with a lead-in prefix.
-- `tests/test_dormancy.py`: new, recent and revived classification; dormancy
-  counting and bin edges (1, 4, 5, 12, 13); no look-ahead; unscheduled statements
-  scored without entering the history; TF-IDF "previous" skipping them; shares summing
-  to 1; tokeniser masks and lemmatiser; n-gram windows.
-
 ## Caveats
 
 - **Pre-2000 history is sparse.** It has 20 statements over six years, mostly at policy
@@ -275,7 +268,7 @@ before the release date in our source, so its window misses the release. USMPD's
   needed.
 - Unscheduled statements (2007-08, 2008-03, 2010-05 swap lines, 2019-10-11) are
   different documents and still score high on `share_new` and `tfidf_dissim_prev`.
-  They no longer affect any other statement's scores. Filter on `meeting_type` before
+  They do not affect any other statement's scores. Filter on `meeting_type` before
   you pool them.
 - Raw novelty drifts with era; use the `_dev` / `_z` columns or Chair fixed effects
   (see "Era normalisation"). `share_new` correlates 0.88 with `tfidf_dissim_prev` raw

@@ -6,3 +6,4 @@ scikit-learn==1.9.1
 pyarrow==26.0.1
 pydantic==2.14.4
 PyYAML==6.0.4
+matplotlib==3.11.2  # report_extras.py only

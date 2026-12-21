@@ -9,6 +9,13 @@ measures tested are TF-IDF, phrase revival and phrase novelty. The surprise is t
 Gürkaynak–Sack–Swanson path factor built from **fed funds and Eurodollar/SOFR futures**
 in the San Francisco Fed's USMPD. A language-model version is in progress.
 
+In basis points: the decision-only forecast of the path surprise has an RMSE of
+12.9 bp (13.7 bp for the historical mean). At the 95% bounds, text could lower that
+by at most 0.6 bp (TF-IDF), 0.3 bp (novelty) or 0.1 bp (revival)
+([`magnitudes.csv`](reports/fomc-baseline-replacement/magnitudes.csv)).
+
+![ΔR² with 95% intervals, all designs and targets](reports/fomc-baseline-replacement/delta_r2.png)
+
 One-page note: [docs/note.md](docs/note.md). Harness manual: [docs/harness.md](docs/harness.md).
 
 ## Question
@@ -94,6 +101,24 @@ Sources: [`summary.csv`](reports/fomc-baseline-replacement/summary.csv) (full
 precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-replacement/event_predictions.csv)
 (per event), [report](reports/fomc-baseline-replacement/fomc-baseline-report.md).
 
+### Post hoc: by sub-period
+
+Primary design, signed path, split by meeting date. Same saved forecasts, no refit;
+intervals use the same block bootstrap within each period.
+
+| Period | n | TF-IDF | Revival | Novelty |
+|---|---:|---:|---:|---:|
+| 2006–2008 | 24 | +0.005 [−0.170, 0.128] | +0.025 [−0.113, 0.092] | +0.092 [0.032, 0.172] |
+| 2009–2015 (zero lower bound) | 56 | +0.051 [−0.073, 0.275] | −0.017 [−0.116, 0.036] | −0.029 [−0.069, 0.015] |
+| 2016–2026 | 86 | +0.009 [−0.065, 0.062] | −0.042 [−0.130, 0.009] | −0.018 [−0.048, 0.004] |
+
+One cell lies above zero: novelty in 2006–2008. That period has 24 events, which is
+three bootstrap blocks, and 18 sub-period cells are reported (both targets in
+[`subperiods.csv`](reports/fomc-baseline-replacement/subperiods.csv)), so about one
+such cell is expected by chance at 95%. Novelty is negative in both later periods.
+The zero-lower-bound years, when guidance carried most of the policy signal, show
+the widest TF-IDF interval and no significant gain.
+
 ## What this shows
 
 - **No interval lies above zero**, in any design or target. No cell shows text
@@ -133,8 +158,14 @@ added in commit `40e4e52` (dated 2026-12-02 02:06:57, same second as the config)
 | `stance_change` | for each of the 66 regime changes, a direction (tighter / looser / ambiguous), drafted by the author and an LLM in two passes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | the notes cite only the wording of that statement against the previous one and the same-day rate decision |
 
 The LLM that helped draft the directions is not point in time, so they may carry
-hindsight, and git cannot show they were set before the surprises were in view. The
-primary design is therefore not certified free of lookahead in its controls. Design (a)
+hindsight.
+
+What the history shows: `guidance_transitions.csv` holds dates, regimes, a direction
+and a note on wording; it contains no surprise values. It first appears in commit
+`40e4e52`, together with `merged_fomc.csv`, which joins the codes to the surprise
+series. The GSS ingestion code was committed in the same second. No earlier commit
+contains surprise data. The history therefore cannot order the codes and the
+surprises, and the primary design is not certified free of lookahead in its controls. Design (a)
 drops these codes and gives the same headline: no interval above zero.
 
 ## Limits
@@ -153,6 +184,11 @@ drops these codes and gives the same headline: no interval above zero.
 4. **Bootstrap scope.** Intervals are conditional on the fitted forecasts and a block
    length of 8. The Clark–West p-values in `summary.csv` use an iid standard error
    and are not the reported inference.
+
+5. **Direction of the known biases.** Lookahead in text construction (full-corpus
+   vocabulary, SVD fit before the inner split) favours the text model. Hindsight in
+   the controls favours the benchmark. Design (b) removes the first, design (a) the
+   second, and neither produces an interval above zero.
 
 ## Reproduce
 
@@ -174,6 +210,13 @@ hashes, exclusions) and `run_manifest.json` (package versions, hashes). Re-runni
 from a clean checkout reproduces every reported digit. Full-precision values can
 differ in the last bits (≤ 2e-15) across Python patch versions. Provenance:
 [`scripts/FOMC_STAGING.md`](scripts/FOMC_STAGING.md).
+
+Figure, sub-period table and basis-point magnitudes, from the saved results (needs
+matplotlib):
+
+```bash
+python scripts/report_extras.py
+```
 
 Tests (full suite, needs `make setup`, which installs torch):
 

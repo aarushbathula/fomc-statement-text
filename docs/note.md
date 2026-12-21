@@ -49,7 +49,9 @@ primary design by construction.
 
 **What it rules out.** No interval in any design lies above zero. For the signed path
 surprise, the primary design excludes at 95% a gain above 8.4 R² points for TF-IDF,
-3.6 for novelty and 1.9 for revival. For the absolute surprise, revival and novelty
+3.6 for novelty and 1.9 for revival: against a decision-only RMSE of 12.9 bp, at most
+0.6, 0.3 and 0.1 bp. Split by period (post hoc), 1 of 18 cells lies above zero
+(novelty, 2006–2008, 24 events), about what chance gives. For the absolute surprise, revival and novelty
 *worsen* the forecast (intervals below zero, in the primary design and in (b)). Those
 intervals end near zero and include it after a Bonferroni adjustment over the six
 primary cells.

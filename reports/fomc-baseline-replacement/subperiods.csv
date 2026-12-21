@@ -1,0 +1,19 @@
+target,measure,period,n,r2_gain,gain_lo,gain_hi
+path,tfidf,2006–2008,24,0.0052,-0.1701,0.1284
+path,tfidf,2009–2015 (zero lower bound),56,0.0510,-0.0731,0.2754
+path,tfidf,2016–2026,86,0.0088,-0.0646,0.0621
+path,revival,2006–2008,24,0.0249,-0.1127,0.0915
+path,revival,2009–2015 (zero lower bound),56,-0.0170,-0.1163,0.0364
+path,revival,2016–2026,86,-0.0422,-0.1298,0.0094
+path,novelty,2006–2008,24,0.0920,0.0317,0.1722
+path,novelty,2009–2015 (zero lower bound),56,-0.0292,-0.0693,0.0147
+path,novelty,2016–2026,86,-0.0180,-0.0481,0.0040
+abs_path,tfidf,2006–2008,24,0.0070,-0.0407,0.0408
+abs_path,tfidf,2009–2015 (zero lower bound),56,0.1018,-0.0680,0.2741
+abs_path,tfidf,2016–2026,86,-0.0224,-0.0819,0.0565
+abs_path,revival,2006–2008,24,-0.0062,-0.0861,0.0266
+abs_path,revival,2009–2015 (zero lower bound),56,-0.0279,-0.0780,0.0330
+abs_path,revival,2016–2026,86,-0.0425,-0.1161,0.0040
+abs_path,novelty,2006–2008,24,0.0075,-0.0041,0.0122
+abs_path,novelty,2009–2015 (zero lower bound),56,-0.0764,-0.1368,-0.0140
+abs_path,novelty,2016–2026,86,-0.0079,-0.0209,0.0030

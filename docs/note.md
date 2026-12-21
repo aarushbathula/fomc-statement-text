@@ -52,9 +52,9 @@ surprise, the primary design excludes at 95% a gain above 8.4 R² points for TF-
 3.6 for novelty and 1.9 for revival: against a decision-only RMSE of 12.9 bp, at most
 0.6, 0.3 and 0.1 bp. Split by period (post hoc), 1 of 18 cells lies above zero
 (novelty, 2006–2008, 24 events), about what chance gives. For the absolute surprise,
-revival and novelty *worsen* the forecast (intervals below zero, in the primary design and in (b)). Those
-intervals end near zero and include it after a Bonferroni adjustment over the six
-primary cells.
+revival and novelty have intervals below zero in the primary design and in (b), but
+not in (a). Those intervals end near zero and include it after a Bonferroni
+adjustment over the six primary cells.
 
 **What it does not rule out.** Smaller gains, in particular a TF-IDF gain of up to 8
 points, which is large relative to the decision's own 11. Value from language-model
@@ -63,8 +63,8 @@ representations, which were not tested. Other targets, windows or nonlinear mode
 **Limitations.**
 1. The stance directions in the benchmark were drafted by an LLM on 29 November 2026,
    tabulated against the path surprise, and kept. The regime patterns were written with
-   the full sample in view. The benchmark therefore carries hindsight; design (a)
-   removes it and leaves the conclusion unchanged.
+   the full sample in view. The benchmark therefore carries hindsight. Design (a)
+   removes the codes; no full-sample interval lies above zero there either.
 2. Statement text is a reconstruction from a pinned public source; 56 dates differ in
    character count from the lost original. The saved surprises and phrase measures
    were not rebuilt.

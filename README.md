@@ -114,7 +114,8 @@ precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-r
 In every design above one ridge penalty covers the controls and the text, and
 cross-validation selects the largest penalty (α = 100) for TF-IDF in all 166 windows.
 Adding text therefore also shrinks the controls. Design (c) leaves the controls and the
-intercept unpenalised and applies the penalty to the text features only.
+intercept unpenalised and applies the penalty to the text features only. Its
+decision-only benchmark is therefore ordinary least squares.
 
 | Target | Text | R² decision | R² decision+text | ΔR² | 95% CI | Windows at α = 100 |
 |---|---|---:|---:|---:|---:|---:|
@@ -125,9 +126,11 @@ intercept unpenalised and applies the penalty to the text features only.
 | abs_path | Revival | 0.146 | 0.127 | −0.019 | [−0.055, 0.006] | 96% |
 | abs_path | Novelty | 0.146 | 0.137 | −0.009 | [−0.016, −0.003] | 89% |
 
-Cross-validation still selects the largest penalty on the text in most windows: the
-data favour shrinking the text toward zero. With the controls unpenalised, the upper
-bound for TF-IDF on the signed path surprise falls from 8.4 to 4.2 points.
+Cross-validation still selects the largest penalty on the text in most windows, so
+the data favour shrinking the text toward zero. The small TF-IDF gain in the primary
+design comes from the shared penalty, not from the text. With the controls
+unpenalised, the upper bound for TF-IDF on the signed path surprise falls from 8.4 to
+4.2 points.
 
 ### Post hoc: by sub-period
 
@@ -144,18 +147,17 @@ One cell lies above zero: novelty in 2006–2008. That period has 24 events, whi
 three bootstrap blocks, and 18 sub-period cells are reported (both targets in
 [`subperiods.csv`](reports/fomc-baseline-replacement/subperiods.csv)), so about one
 such cell is expected by chance at 95%. Novelty is negative in both later periods.
-The zero-lower-bound years, when guidance carried most of the policy signal, show
-the widest TF-IDF interval and no significant gain.
+The zero-lower-bound years show the widest TF-IDF interval and no significant gain.
 
 ## What this shows
 
-- **No interval lies above zero**, in any design or target. No cell shows text
-  lowering forecast error.
+- **No full-sample interval lies above zero**, in any design or target. The one
+  positive cell is a sub-period cell (novelty, 2006–2008, 24 events).
 - **The primary design bounds the gain.** At 95%, ΔR² above 0.084 (TF-IDF), 0.036
   (novelty) or 0.019 (revival) is excluded for the signed path surprise. Against a
   decision-only R² of 0.111, the TF-IDF bound is not small: it does not exclude a gain
   of three-quarters of what the decision explains.
-- **Two phrase measures make the absolute-path forecast worse.** In the primary
+- **Two phrase measures have absolute-path intervals below zero.** In the primary
   design, revival (−3.2 points) and novelty (−2.3 points) have 95% intervals entirely
   below zero. The same holds when the phrase measures are rebuilt point in time (b).
   It does not hold without the stance and guidance controls (a). These intervals end close
@@ -245,7 +247,8 @@ Runtime about 2.5 minutes on one CPU thread. The first run downloads the pinned
 statement and FRASER text and verifies checksums. Outputs go to
 `reports/fomc-baseline-replacement/`, including `staging_manifest.json` (sources,
 hashes, exclusions) and `run_manifest.json` (package versions, hashes). Re-running
-from a clean checkout reproduces every reported digit. Full-precision values can
+from a clean checkout reproduces every reported digit from the committed inputs; the
+surprises, controls and phrase measures are read from `merged_fomc.csv`, not rebuilt. Full-precision values can
 differ in the last bits (≤ 2e-15) across Python patch versions.
 
 The runner first calls `scripts/stage_fomc_inputs.py`. It fetches the

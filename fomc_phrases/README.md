@@ -239,7 +239,7 @@ Read from the cleaned statement text by `controls.py`:
 
 Rate changes are checked against the stated move and verb wherever the text gives them.
 Each regime change has a direction and a one-line note in
-`data/manual/guidance_transitions.csv`. The directions were drafted by an LLM (see
+`data/manual/guidance_transitions.csv`. The directions were drafted by an LLM and reviewed by the author (see
 [Controls](../README.md#controls) in the root README). The build fails unless that
 table lists exactly the changes the patterns find. The codes are a judgment call, and
 the patterns were written with the whole sample in view.

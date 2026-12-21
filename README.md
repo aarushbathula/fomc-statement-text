@@ -220,11 +220,11 @@ Built by [`fomc_phrases/src/fomc_phrases/controls.py`](fomc_phrases/src/fomc_phr
 |---|---|---|
 | `rate_change_bps` | regex on the announced target, differenced from the previous statement and checked against the stated move | the statement and earlier statements |
 | `guidance_regime` → `guidance_change` | match to one of 61 regex patterns defining guidance regimes; 1 when the regime differs from the previous statement's | the statement and earlier statements; the patterns were written with the full sample in view |
-| `stance_change` | direction (tighter / looser / ambiguous) of each of the 66 regime changes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | drafted by an LLM from the wording of each statement and its predecessor; committed unchanged |
+| `stance_change` | direction (tighter / looser / ambiguous) of each of the 66 regime changes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | drafted by an LLM from the wording of each statement and its predecessor, then reviewed by the author; no direction was changed |
 
 No surprise values were displayed while the directions were drafted, but the surprises
 were in the same file, and the LLM is not point in time. The codes were tabulated
-against the path surprise immediately afterwards and kept. The benchmark therefore
+against the path surprise immediately afterwards, reviewed and kept. The benchmark therefore
 carries hindsight. Design (a) removes these codes.
 
 ## Limits

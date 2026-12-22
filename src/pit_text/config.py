@@ -150,6 +150,7 @@ class Config(_Cfg):
                         "surprises": d / "surprises" / "SYNTHETIC_surprises.csv",
                     }
                 ),
+                "phrases": None,  # smoke never builds the phrase table
                 "vintages": self.vintages.model_copy(update={"override": self.smoke.vintage_override}),
                 "expanding": self.expanding.model_copy(update={"min_train": self.smoke.min_train}),
                 "unconstrained": self.unconstrained.model_copy(

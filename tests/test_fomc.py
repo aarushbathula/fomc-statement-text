@@ -133,3 +133,8 @@ def test_every_configured_test_runs_through_the_cli_path(tmp_path, monkeypatch):
     for ft in (cfg.first_test, *cfg.secondary_tests):
         t = cli._first_test(cfg, tmp_path / "d.parquet", ft, f"_{ft.target}")
         assert (t["target"] == ft.target).all() and t["r2_gain"].notna().all()
+
+
+def test_smoke_config_has_no_phrases():
+    assert CFG.phrases is not None
+    assert CFG.for_smoke().phrases is None

@@ -132,7 +132,8 @@ event_datetime,target,path,rate_change_bps,stance_change
 2019-01-30T14:00:00-05:00,-3.1,1.7,0,looser
 ```
 
-`event_datetime`, `target`, `path` are always required; `rate_change_bps` and
+`event_datetime`, `target`, `path` are always required (`target` and `path` must be
+finite numbers, not blank); `rate_change_bps` and
 `stance_change` are required by the default config. `stance_change` must be one
 of the levels listed in `first_test.decision_categoricals` (`none`, `tighter`,
 `looser`, `ambiguous` in `config_fomc.yaml`; the first is the reference level). The levels are fixed in

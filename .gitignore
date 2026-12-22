@@ -12,6 +12,7 @@ data/smoke/
 data/fomc/
 data/fomc-repaired/
 data/design-audit/
+data/press-conferences/
 !data/*/.gitkeep
 .ruff_cache/
 .DS_Store

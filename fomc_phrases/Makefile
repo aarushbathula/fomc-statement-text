@@ -49,6 +49,6 @@ $(OUT)/merged_fomc.csv: $(OUT)/measures.csv $(OUT)/controls.csv $(GSS) src/fomc_
 test:
 	PYTHONPATH=src $(PY) -m pytest -q tests
 
-# Removes only generated files inside this directory.
+# Removes only untracked generated files inside this directory.
 distclean:
-	rm -rf $(PROC)/*.parquet $(OUT)/*.csv $(OUT)/*.md $(OUT)/figures/*.svg
+	git clean -fqx -- '$(PROC)/*.parquet' '$(OUT)/*.csv' '$(OUT)/*.md' '$(OUT)/figures/*.svg'

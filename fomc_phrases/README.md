@@ -9,7 +9,7 @@ downloads the 1994-1999 statements from FRASER once, it runs offline.
 make fetch      # once: download the 20 FRASER 1994-1999 statements (only networked step)
 make all        # load -> clean -> phrase history -> measures -> plots -> merge, then tests
 make test       # tests only
-make distclean  # delete generated files (inside this directory only)
+make distclean  # delete untracked generated files (inside this directory only)
 ```
 
 By default it uses the parent project's virtualenv (`../.venv`: pandas, pyarrow,

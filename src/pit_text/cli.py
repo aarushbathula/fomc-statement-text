@@ -198,7 +198,7 @@ def probes(
         raise typer.BadParameter("no matching vintage in the registry")
     out = cfg.paths.processed
     out.mkdir(parents=True, exist_ok=True)
-    suffix = "" if mode == "l2r" else f"_{mode}"
+    suffix = ("" if mode == "l2r" else f"_{mode}") + ("" if all_vintages else "_selected")
 
     def checkpoint(partial_results: pd.DataFrame) -> None:  # keep progress if a download fails midway
         partial_results.to_csv(out / f"leakage_probes{suffix}.csv", index=False)

@@ -1,0 +1,19 @@
+benchmark,measure,label,r2_base,gain,gain_lo,gain_hi,cw_t,cw_p,cw_p_simulated
+rate change,chrono,"ChronoBERT, 8 dimensions",0.0677,-0.0277,-0.0968,0.0396,0.5349,0.2964,
+rate change,tfidf,"TF-IDF, 8 dimensions",0.0677,-0.0257,-0.1010,0.0459,0.4354,0.3316,
+rate change,lda,"LDA, 8 topics",0.0677,-0.0241,-0.0871,0.0368,0.4911,0.3117,
+rate change,revival,"Revival, 3 shares",0.0677,-0.0535,-0.1379,0.0137,0.0130,0.4948,
+rate change,novelty,"Novelty, 2 measures",0.0677,-0.0218,-0.0805,0.0222,-0.3491,0.6365,
+rate change,unconstrained[CONTAMINATED],"ModernBERT, 8 dims (contaminated)",0.0677,-0.0291,-0.0945,0.0332,0.3579,0.3602,
+rate change,ngram_level,All n-grams,0.0710,-0.0582,-0.1534,-0.0033,-1.1039,0.8652,
+rate change,ngram_change,All n-gram changes,0.0710,-0.0261,-0.0811,0.0084,0.8491,0.1979,
+rate change,chrono_full,"ChronoBERT, 768 dimensions",0.0710,-0.0403,-0.0988,-0.0037,-1.1906,0.8831,
+rate change + stance,chrono,"ChronoBERT, 8 dimensions",0.1105,-0.0227,-0.0770,0.0292,1.0199,0.1539,0.1876
+rate change + stance,tfidf,"TF-IDF, 8 dimensions",0.1105,0.0168,-0.0405,0.0841,1.7949,0.0363,0.0419
+rate change + stance,lda,"LDA, 8 topics",0.1105,0.0171,-0.0460,0.0989,2.0096,0.0222,0.0499
+rate change + stance,revival,"Revival, 3 shares",0.1105,-0.0218,-0.0739,0.0189,0.1931,0.4234,0.4551
+rate change + stance,novelty,"Novelty, 2 measures",0.1105,0.0049,-0.0266,0.0364,0.6640,0.2534,0.3114
+rate change + stance,unconstrained[CONTAMINATED],"ModernBERT, 8 dims (contaminated)",0.1105,-0.0117,-0.0600,0.0428,1.0425,0.1486,0.1936
+rate change + stance,ngram_level,All n-grams,0.1083,-0.0354,-0.1369,0.0603,0.5114,0.3045,0.2255
+rate change + stance,ngram_change,All n-gram changes,0.1083,-0.0438,-0.1775,0.0563,1.3303,0.0917,0.0818
+rate change + stance,chrono_full,"ChronoBERT, 768 dimensions",0.1083,-0.0774,-0.2175,0.0148,0.0748,0.4702,0.3054

@@ -69,6 +69,16 @@ contaminated model does not beat ChronoBERT (+0.012 [−0.015, 0.061] on the sig
 path), so the test detects no gain from lookahead. In design (c), cross-validation
 selects the largest penalty on TF-IDF in every window and the gain falls to +0.001.
 
+**What the measures can read, and what the test can detect (post hoc).** From the text
+alone, none of the six measures recovers the rate change announced in the same statement
+(out-of-sample R² at most 0.06). Uncompressed 1- and 2-grams do (0.64), and their gain on
+the path surprise is −0.035 [−0.137, 0.060]. In simulations, a planted text signal worth
+10% of the residual variance puts the TF-IDF interval above zero 9% of the time; 80% power
+needs more than 30%. The bounds above therefore limit these forecasts, not the information
+in the text. Text also adds no detectable gain for moves that start after its release: yields over
+the next 1, 5 and 20 days, and the press-conference window (46 meetings). Details:
+[design audit](../reports/design-audit/README.md).
+
 **What it does not rule out.** Gains below these bounds, in particular an LDA gain of
 up to 15 points against the decision's own 11. Fine-tuned or generative language
 models. Other targets, windows or nonlinear models.
@@ -80,9 +90,9 @@ models. Other targets, windows or nonlinear models.
    move by at most 0.003. The codes were written with the full sample in view, so the
    benchmark carries hindsight. Design (a) drops them; no full-sample interval lies
    above zero there either.
-2. Statement text is a reconstruction from a pinned public source; 56 dates differ in
-   character count from the lost original. The saved surprises and phrase measures
-   were not rebuilt.
+2. Statement text comes from a pinned public source with an encoding fault on 56 dates.
+   The fault is reversible and the design audit uses the repaired text; the results above
+   were not rerun on it.
 3. USMPD timestamps are assumed to be release times. TF-IDF/SVD is fit before the
    inner CV split.
 4. 33 cells are reported: 12 primary, 21 post hoc. Intervals are not adjusted for

@@ -5,7 +5,7 @@ ridge forecast built on the policy decision did not lower out-of-sample error fo
 GSS path surprise. The design in `config_fomc.yaml` tests six text measures:
 point-in-time ChronoBERT embeddings, TF-IDF, LDA topics, phrase revival, phrase
 novelty, and a contaminated ModernBERT benchmark. No interval for the signed path
-surprise lies above zero. At 95%, the data exclude an R² gain above 2.6 points for
+surprise lies above zero. At 95%, the data exclude a forecast R² gain above 2.6 points for
 ChronoBERT, 8.4 for TF-IDF, 14.6 for LDA, 3.6 for novelty and 1.9 for revival. The
 surprise is the Gürkaynak–Sack–Swanson path factor built from fed funds and
 Eurodollar/SOFR futures in the San Francisco Fed's USMPD.
@@ -16,6 +16,14 @@ by at most 0.2 bp (ChronoBERT), 0.6 bp (TF-IDF), 1.1 bp (LDA), 0.3 bp (novelty) 
 0.1 bp (revival).
 
 ![ΔR² with 95% intervals for TF-IDF, revival and novelty, all designs and targets](reports/fomc-baseline-replacement/delta_r2.png)
+
+**What the null does not say.** A later [design audit](reports/design-audit/README.md)
+finds that the six measures are coarse: from the statement text alone, none recovers the
+rate change announced in that statement (out-of-sample R² at most 0.06). All 1- and
+2-grams together do (0.64), and they show no gain either. The test is also weak: in
+simulations, a text signal worth 10% of the residual variance puts the TF-IDF interval
+above zero 9% of the time. The bounds limit how much these forecasts improve, not how much
+information the text holds.
 
 One-page note: [docs/note.md](docs/note.md). Harness manual: [docs/harness.md](docs/harness.md).
 
@@ -67,8 +75,8 @@ earlier events ([`src/pit_text/ingest/gss.py`](src/pit_text/ingest/gss.py)), so 
 differs from the published full-sample factor. The 2000–2026 values used here are
 the `target`/`path` columns of
 [`fomc_phrases/outputs/merged_fomc.csv`](fomc_phrases/outputs/merged_fomc.csv). The
-USMPD workbook they were computed from was not retained, so they cannot be rebuilt
-from this repository alone.
+USMPD workbook is not redistributed here. The frozen code rebuilds all 226 values from it
+to their committed rounding ([hash and check](reports/design-audit/README.md#5-the-inputs-are-recoverable)).
 
 ## Results
 
@@ -199,7 +207,8 @@ The zero-lower-bound years show the widest TF-IDF interval and no significant ga
 ## What it does not show
 
 - **That the text carries no information.** Gains below the bounds above are not
-  excluded. The LDA interval spans −6 to +15 points.
+  excluded, and the [design audit](reports/design-audit/README.md) shows the test would
+  usually miss a moderate signal. The LDA interval spans −6 to +15 points.
 - **Text value beyond what the stance codes capture, in a clean point-in-time sense.**
   See the next section.
 - **Other targets, horizons or model classes.** Only the GSS path factor, at the
@@ -244,11 +253,11 @@ removes these codes and design (d) uses the revised one.
 
 ## Limits
 
-1. **Replacement text.** The original statement snapshots were lost. Text is
-   rebuilt from a pinned public source, and 56 dates differ in character count from
-   the original cleaning audit. The saved phrase measures, controls and surprises were
-   not rebuilt, so in the primary design they may not exactly describe the text that
-   TF-IDF sees.
+1. **Encoding fault in the text.** The committed results use a pinned public source that
+   stores some characters wrongly, so 56 dates differ in character count from the original
+   cleaning audit, and the saved phrase measures and controls describe slightly different
+   text from the one TF-IDF sees. `stage_fomc_inputs.py --repair-encoding` recovers the
+   original exactly. The primary results were not rerun on it; the design audit uses it.
 2. **Not fully point in time.** Cleaning rules and guidance patterns are
    retrospective. The primary-design lemmatiser uses the full-corpus vocabulary
    (removed in (b)). TF-IDF/SVD is fit on the full outer window before the inner CV
@@ -269,7 +278,6 @@ removes these codes and design (d) uses the revised one.
   10% of the benchmark squared error).
 - The rate-change control taken from the target-rate series rather than parsed from
   the statement.
-- Correlation of the point-in-time path factor with the published full-sample factor.
 
 ## Reproduce
 
@@ -365,9 +373,10 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 |---|---|
 | `src/pit_text/` | point-in-time harness: as-of store, expanding-window ridge, TF-IDF/LDA/ChronoBERT featurisers, leakage probes. Manual: [docs/harness.md](docs/harness.md) |
 | `fomc_phrases/` | phrase novelty and revival measures and decision controls for FOMC statements ([README](fomc_phrases/README.md)) |
-| `scripts/` | FOMC staging and baseline runner |
+| `scripts/` | FOMC staging, baseline runner and design audit |
 | `reports/full-design/` | the primary design, all six measures |
 | `reports/fomc-baseline-replacement/` | TF-IDF and phrase measures, primary and post-hoc designs |
+| `reports/design-audit/` | what the measures can read, power, and later windows (post hoc) |
 | `docs/note.md` | one-page research note |
 | `docs/forward-test.md` | the frozen forward test on 2027–2028 meetings |
 | `config_fomc.yaml` | the design (see [Timeline](#timeline)) |

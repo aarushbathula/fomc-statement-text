@@ -44,3 +44,10 @@ def test_clean_rows_matches_cleaner_and_logs_removals():
     assert drops["rule"].tolist() == ["for_immediate_release"]
     assert summary.loc[0, "n_sentences_kept"] == 1
     assert summary.loc[0, "n_pieces_stripped"] == 1
+
+
+def test_repair_encoding_only_touches_the_fault():
+    broken = "Committee’s".encode().decode("latin-1")
+    assert staging.repair_encoding(broken) == "Committee’s"
+    for clean in ("5-1/4 percent", "Committee’s", "café"):
+        assert staging.repair_encoding(clean) == clean

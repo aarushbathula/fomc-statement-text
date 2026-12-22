@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -48,6 +49,16 @@ def fetch_checked(url: str, dest: Path, expected: str) -> Path:
     return dest
 
 
+def repair_encoding(text: str) -> str:
+    """Undo UTF-8 that the source read as Latin-1 (an apostrophe stored as three characters)."""
+    def fix(match: re.Match) -> str:
+        try:
+            return match.group().encode("latin-1").decode("utf-8")
+        except UnicodeDecodeError:
+            return match.group()
+    return re.sub("[\x80-\xff]+", fix, text)
+
+
 def clean_rows(rows: list[dict], cleaning: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     sentences, drops, summaries = [], [], []
     for row in rows:
@@ -61,7 +72,7 @@ def clean_rows(rows: list[dict], cleaning: dict) -> tuple[pd.DataFrame, pd.DataF
     return pd.DataFrame(sentences, columns=["date", "sent_idx", "para_idx", "text"]), pd.DataFrame(drops, columns=["date", "stage", "rule", "text"]), pd.DataFrame(summaries)
 
 
-def stage(output: Path, include_history: bool = True) -> None:
+def stage(output: Path, include_history: bool = True, repair: bool = False) -> None:
     source_path = fetch_checked(SOURCE_URL, output / "sources" / "communications.csv", SOURCE_SHA256)
     merged_path = PHRASES / "outputs" / "merged_fomc.csv"
     summary_path = PHRASES / "outputs" / "stripped_summary.csv"
@@ -75,6 +86,8 @@ def stage(output: Path, include_history: bool = True) -> None:
     statements = raw.loc[raw["Type"].eq("Statement"), ["Date", "Text"]].rename(columns={"Date": "source_date", "Text": "raw_text"})
     if statements["source_date"].duplicated().any():
         raise ValueError("public source contains duplicate statement dates")
+    if repair:
+        statements["raw_text"] = statements["raw_text"].map(repair_encoding)
     rows = merged[["date", "source_date", "meeting_type", "in_sample", "event_datetime"]].merge(statements, on="source_date", how="left", validate="one_to_one")
     missing = rows.loc[rows["raw_text"].isna(), "date"].tolist()
     if missing:
@@ -107,6 +120,8 @@ def stage(output: Path, include_history: bool = True) -> None:
     count_cols = ["n_sentences_kept", "n_pieces_stripped"]
     if any(comparison[f"{c}_rebuilt"].ne(comparison[f"{c}_saved"]).any() for c in count_cols):
         raise ValueError("rebuilt cleaning sentence or drop counts differ from the saved audit")
+    if repair and mismatches:
+        raise ValueError(f"repaired text still differs from the saved audit on {len(mismatches)} dates")
     docs, surprises, phrases = build_fomc(merged, sentences)
     output.mkdir(parents=True, exist_ok=True)
     save_documents(docs, output / "processed" / "documents.parquet")
@@ -141,8 +156,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "data/fomc", help="staging directory")
     parser.add_argument("--no-fraser", action="store_true", help="omit 1994-1999 historical texts")
+    parser.add_argument("--repair-encoding", action="store_true",
+                        help="undo the source's encoding fault; the cleaning audit must then match exactly")
     args = parser.parse_args()
-    stage(args.output, not args.no_fraser)
+    stage(args.output, not args.no_fraser, args.repair_encoding)
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ from typing import Dict, List, Optional, Sequence
 from zoneinfo import ZoneInfo
 
 import pandas as pd
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, FiniteFloat
 
 from ..schemas import Surprise
 
@@ -35,8 +35,8 @@ class SurpriseRow(BaseModel):
     model_config = ConfigDict(extra="allow")
 
     event_datetime: datetime
-    target: float
-    path: float
+    target: FiniteFloat
+    path: FiniteFloat
     synthetic: bool = False
 
 

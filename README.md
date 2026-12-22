@@ -353,6 +353,23 @@ FOMC-specific tests only, with the light requirements:
 PYTHONPATH=src:fomc_phrases/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_fomc_staging.py tests/test_fomc_baseline.py fomc_phrases/tests/test_pit_sensitivity.py
 ```
 
+## Press-conference timings
+
+`scripts/build_press_conferences.py` times every sentence of the FOMC press conferences and
+labels its speaker. It matches the Board's transcripts to speech recognised in the Board's
+recordings. No result in this repository uses it yet. In December 2026 it timed 95 of 97
+conferences (April 2011 to December 2026). It left out 14 June 2023, whose page serves the
+recording of 26 July 2023, and the emergency call of 15 March 2020, whose audio is too poor.
+Times are seconds from the Chair's first word, not clock times.
+
+```bash
+python -m pip install faster-whisper    # also needs ffmpeg and pdftotext
+```
+
+```bash
+python scripts/build_press_conferences.py
+```
+
 ## Data, licences and attribution
 
 No raw source file is committed. The repository holds derived values and short
@@ -362,6 +379,7 @@ text fragments only.
 |---|---|---|
 | FOMC statements, Federal Reserve Board | phrase n-grams, removed boilerplate lines, per-statement measures | Board website: "information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source." |
 | `vtasca/fed-statement-scraping` (post-2000 statement text, pinned commit) | nothing; downloaded at run time to the git-ignored `data/` | the repository states no licence; the text it holds is Board public-domain text |
+| FOMC press conference transcripts and recordings, Federal Reserve Board | nothing; downloaded at run time to the git-ignored `data/` | as for the statements |
 | FRASER, Federal Reserve Bank of St. Louis (1994–1999 statements) | URLs, sizes and SHA-256 in `download_log.csv`; fragments as above | free for non-commercial use with attribution. Source: FRASER, Federal Reserve Bank of St. Louis |
 | USMPD, Federal Reserve Bank of San Francisco | point-in-time GSS `target`/`path` factors per event (derived; no raw futures quotes) | reproduction allowed if not for private gain and credited to the FRBSF. Source: Acosta, Ajello, Bauer, Loria & Miranda-Agrippino (2025), FRBSF Working Paper 2025-30 |
 
@@ -373,7 +391,7 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 |---|---|
 | `src/pit_text/` | point-in-time harness: as-of store, expanding-window ridge, TF-IDF/LDA/ChronoBERT featurisers, leakage probes. Manual: [docs/harness.md](docs/harness.md) |
 | `fomc_phrases/` | phrase novelty and revival measures and decision controls for FOMC statements ([README](fomc_phrases/README.md)) |
-| `scripts/` | FOMC staging, baseline runner and design audit |
+| `scripts/` | FOMC staging, baseline runner, design audit and press-conference timings |
 | `reports/full-design/` | the primary design, all six measures |
 | `reports/fomc-baseline-replacement/` | TF-IDF and phrase measures, primary and post-hoc designs |
 | `reports/design-audit/` | what the measures can read, power, and later windows (post hoc) |

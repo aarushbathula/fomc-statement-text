@@ -6,6 +6,9 @@ from pathlib import Path
 
 import pytest
 
+from pit_text import cli
+from pit_text.config import load_config
+from pit_text.leakage import probes
 from pit_text.leakage.probes import (
     NEUTRAL,
     Probe,
@@ -113,3 +116,17 @@ def test_progress_callback_gets_cumulative_results():
     seen = []
     run_probes(V, PROBES, factory(CLEAN), on_vintage=lambda df: seen.append(len(df)))
     assert seen == [2, 4]
+
+
+def test_selected_vintage_run_does_not_overwrite_all(tmp_path, monkeypatch):
+    cfg = load_config(ROOT / "config_fomc.yaml")
+    cfg = cfg.model_copy(update={"paths": cfg.paths.model_copy(update={"processed": tmp_path})})
+    monkeypatch.setattr(cli, "_setup", lambda _: cfg)
+    monkeypatch.setattr(cli, "_registry", lambda _: V)
+    monkeypatch.setattr(probes, "load_probes", lambda _: PROBES)
+    monkeypatch.setattr(probes, "HFContrastiveScorer", lambda repo_id, **_: factory(CLEAN)(repo_id))
+    cli.probes(vintage=None, all_vintages=True, mode="l2r")
+    full = (tmp_path / "leakage_probes.csv").read_text()
+    cli.probes(vintage=[V[0].repo_id], all_vintages=False, mode="l2r")
+    assert (tmp_path / "leakage_probes.csv").read_text() == full
+    assert (tmp_path / "leakage_probes_selected.csv").exists()

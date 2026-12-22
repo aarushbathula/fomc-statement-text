@@ -168,7 +168,8 @@ regression is ridge with the penalty chosen per window; change it in
 
 `pit-text probes --all` scores every probe in `probes.yaml` (fields: `id`,
 `template` with one `{}`, `candidates`, `answer`, `fact_date`) against every
-vintage and writes, under `data/processed/`:
+vintage and writes, under `data/processed/` (without `--all`, file names end in
+`_selected`):
 
 | File | Content |
 |---|---|

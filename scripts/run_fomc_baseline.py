@@ -60,7 +60,7 @@ def main():
                 "python": platform.python_version(),
                 "packages": {d.metadata["Name"]: d.version for d in importlib.metadata.distributions()
                              if d.metadata.get("Name")},
-                "sha256": {str(path.relative_to(ROOT) if path.is_absolute() else path):
+                "sha256": {str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path):
                            hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}}
     (args.output / "run_manifest.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
     print(table.to_string(index=False))

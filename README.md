@@ -37,8 +37,9 @@ things turned out. It does not beat ChronoBERT by a detectable amount.
 - [Research note](docs/note.md): the study in short
 - [Detailed results](docs/results.md): sample, settings, every table, and variations on the design
 - [Design audit](reports/design-audit/README.md): how much the test could have seen
-- [Stance check](reports/stance-check/README.md): ChronoBERT and DatedGPT tried on hawkish and dovish drafts
+- [Stance check](reports/stance-check/README.md): ChronoBERT and DatedGPT read some stance, better than chance but below the bar
 - [Reproduce](docs/reproduce.md): commands, run times and checks
+- [References](docs/references.md): papers behind the models, data and methods
 
 ## How strong is the evidence?
 
@@ -59,9 +60,10 @@ The intervals therefore limit how much these particular forecasts improve. They 
 much information the statements contain. Other language models, nonlinear models and other market
 moves are outside this test.
 
-One other language model, DatedGPT, was tried separately on a different task: telling the Fed's tight
-draft statements from its easy ones. It [did not do this well enough](reports/stance-check/README.md)
-(0.64, where guessing gives 0.50 and the pass mark was 0.70), so it was not tested on market moves.
+One other language model, DatedGPT, was tried separately on a different task: telling the Fed's
+tight draft statements from its easy ones. It did [better than chance, but below the
+bar](reports/stance-check/README.md) (0.64, where guessing gives 0.50 and the pass mark was 0.70),
+so it was not tested on market moves.
 
 ## Timeline
 
@@ -176,10 +178,11 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 | `reports/full-design/` | the primary design, all six measures |
 | `reports/fomc-baseline-replacement/` | TF-IDF and phrase measures, primary and post-hoc designs |
 | `reports/design-audit/` | what the measures can read, power, and later windows (post hoc) |
-| `reports/stance-check/` | whether two language models can tell hawkish drafts from dovish ones; both failed |
+| `reports/stance-check/` | whether two language models can tell hawkish drafts from dovish ones: better than chance, below the bar |
 | `reports/press-conference-tests/` | press-conference tests: rules, scores and checks; results withheld |
 | `docs/note.md` | research note |
 | `docs/results.md` | sample, settings, all tables and variations |
 | `docs/reproduce.md` | commands, run times and tests |
+| `docs/references.md` | papers behind the models, data and methods |
 | `docs/forward-test.md` | the active forward test on 2027–2028 meetings |
 | `config_fomc.yaml` | the design (see [Timeline](#timeline)) |

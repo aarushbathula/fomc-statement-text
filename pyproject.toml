@@ -46,3 +46,6 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/pit_text/cli.py" = ["I001"]  # frozen for the forward test

@@ -52,7 +52,7 @@ def test_direct_future_access_raises(store):
         asof.get_surprise(events[9].event_id)
     with pytest.raises(LookaheadError):
         asof.guard([doc_at_t])
-    asof.get_document(store.event_inputs(events[4]).docs[0].doc_id)  # past is fine
+    asof.get_document(store.event_inputs(events[4]).docs[0].doc_id)
 
 
 def test_label_not_usable_until_its_window_closes():
@@ -75,14 +75,11 @@ def test_minutes_available_at_is_release_not_meeting_date(store):
     minutes = [d for d in store.asof(events[-1].event_datetime).documents(["minutes"])
                if d.period == meeting.event_datetime.astimezone(et(2020, 1, 1).tzinfo).date()][0]
     assert minutes.available_at.date() != minutes.period
-    # one week after the meeting the minutes are not yet visible...
     week_later = store.asof(meeting.event_datetime + timedelta(days=7))
     assert minutes.doc_id not in {d.doc_id for d in week_later.documents()}
     with pytest.raises(LookaheadError):
         week_later.get_document(minutes.doc_id)
-    # ...three weeks after, they are
     assert minutes.doc_id in {d.doc_id for d in store.asof(meeting.event_datetime + timedelta(days=21)).documents()}
-    # and they are never part of the event's own inputs
     assert all(d.doc_type != "minutes" for d in store.event_inputs(meeting).docs)
 
 

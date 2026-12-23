@@ -1,6 +1,6 @@
-"""Audit of the design: can the text measures read a statement, and what can the test detect?
+"""Check what the text measures can read in a statement and what size of signal the test detects.
 
-Post hoc. Uses the frozen featurisers in src/ and changes nothing there.
+Post hoc. Uses the frozen featurisers in src/.
 
     python scripts/stage_fomc_inputs.py --no-fraser --repair-encoding --output data/fomc-repaired
     python scripts/design_audit.py [--usmpd USMPD.xlsx] [--embeddings DIR --registry vintage_registry.json]
@@ -41,8 +41,6 @@ T0 = 48  # expanding.min_train
 ALPHAS = np.array([0.01, 0.1, 1.0, 10.0, 100.0])
 SHARES = (0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5)
 
-
-# ---------------------------------------------------------------- estimators
 
 def ridge(X, Y, Xv, alphas=ALPHAS):
     """The frozen StandardScaler + Ridge, for many outcomes at once: (alpha, row, outcome)."""
@@ -110,13 +108,11 @@ def clark_west(y, p0, p1):
 
 
 def compare(y, p0, p1, bench, n_boot=5000):
-    """The repository's own gain and block-bootstrap interval."""
+    """Benchmark R², and the gain with its block-bootstrap interval."""
     frame = pd.DataFrame({"event_id": range(len(y)), "event_datetime": range(len(y)), "y_true": y, "y_bench": bench})
     g = gain_inference(frame.assign(y_pred=p0), frame.assign(y_pred=p1), n_boot=n_boot)
     return {"r2_base": 1 - ((y - p0) ** 2).sum() / ((y - bench) ** 2).sum(), **g}
 
-
-# ---------------------------------------------------------------- text measures
 
 def ngram_level(texts, i):
     """Every 1- and 2-gram, tf-idf weighted, vocabulary from texts before i."""
@@ -159,11 +155,9 @@ def bert_full(emb, i):
     return (Z - Z[:i].mean(0)) / Z[:i].std(0)
 
 
-# ---------------------------------------------------------------- experiments
-
 def simulate(job):
     """Outcomes with the decision's fitted part, resampled residuals and a planted text signal
-    worth ``share`` of the residual variance, pushed through the whole forecasting exercise."""
+    worth ``share`` of the residual variance, forecast in expanding windows."""
     name, share, sims, y, D, basis, features, kernels, seed = job
     rng = np.random.default_rng(seed)
     n, block = len(y), 8

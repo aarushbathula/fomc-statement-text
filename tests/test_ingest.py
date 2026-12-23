@@ -126,5 +126,4 @@ def test_synthetic_data_is_marked_everywhere_and_roundtrips(tmp_path):
     store = Store(docs, surs, decision_columns=DECISION)
     assert store.synthetic
     assert set(dict(store.event_inputs(store.schedule()[0]).decision)) == set(DECISION)
-    # every event found its statement, and only its statement
     assert all([d.doc_type for d in store.event_inputs(e).docs] == ["statement"] for e in store.schedule())

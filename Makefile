@@ -19,7 +19,7 @@ smoke:
 lint:
 	uvx ruff check src tests
 
-# All six configured measures, including ChronoBERT (25 checkpoints, about 15 GB) and
+# All six configured measures, including ChronoBERT (20 checkpoints, about 15 GB) and
 # the contaminated benchmark. Needs `python scripts/stage_fomc_inputs.py` first.
 full-design:
 	HF_HUB_DISABLE_XET=1 $(BIN)/pit-text first-test --config config_fomc.yaml

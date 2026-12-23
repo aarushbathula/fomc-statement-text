@@ -18,8 +18,8 @@ under `src/` and `fomc_phrases/`, the stance codes and the guidance patterns.
 2. The path surprise is computed with the frozen `pit_text.ingest.gss` code from the
    first USMPD release that contains the meeting. Earlier events keep their committed
    values.
-3. Guidance patterns and stance codes are not edited. A statement that matches no
-   pattern is coded as no guidance change.
+3. Existing guidance patterns and stance codes are not edited. Each new guidance change
+   is coded by the [rule below](#coding-guidance-changes).
 4. Each model is refit with all events available before the meeting, exactly as in
    the historical run, and scored once.
 
@@ -31,7 +31,42 @@ pooled over all forward events, with the same block bootstrap.
 diff of `src/`, `fomc_phrases/` and `config_fomc.yaml` against the tag will be
 reported with the result. Any change to them is reported as a deviation.
 
-**Deviations so far.** On 22 December 2026, before any forward meeting, a routine code
+## Coding guidance changes
+
+Adopted on 23 December 2026, before any forward meeting.
+
+- **New wording.** If a scheduled statement matches no pattern, one pattern for its guidance
+  sentence is added to `controls.guidance_regimes` in `fomc_phrases/config.yaml`. Every
+  earlier statement must keep its regime.
+- **Every change gets a code.** When the regime differs from the previous statement's, one
+  row is added to `fomc_phrases/data/manual/guidance_transitions.csv`: `tighter`, `looser`
+  or `ambiguous`, relative to the previous statement. A switch between two known patterns
+  is a change like any other. It is judged on the new statement and does not inherit the
+  code of an earlier switch. If the regime is the same, the code is `none`.
+- **What the coder may use.** The statement, earlier statements, and the existing patterns
+  and codes. Not prices or yields, news or commentary, the press conference, the minutes, or
+  any forecast or score from this repository. The note in the row says who coded it, a
+  person or a named model, and any exposure to the market reaction.
+- **When.** The pattern and the code are pushed to GitHub within seven days of the
+  statement, and before anyone downloads a USMPD release that contains the meeting or
+  computes its surprise.
+- **No second pass.** A pushed code is final. If one is late or was made with excluded
+  information, the meeting stays in the test and the result is also reported without it.
+
+Patterns and codes added under this rule are listed with the result. They are not further
+deviations.
+
+## Deviations so far
+
+**23 December 2026, before any forward meeting: the coding rule.** Step 3 used to read:
+"Guidance patterns and stance codes are not edited. A statement that matches no pattern is
+coded as no guidance change." The frozen code could not do that. It stops when a scheduled
+statement matches no pattern, and when a guidance change has no row in
+`guidance_transitions.csv`. The old step also gave no code for a switch between known
+patterns, and 60 of the 66 past changes used wording not seen before, so the benchmark
+would have missed most changes. The rule above replaces it. No code changed.
+
+**22 December 2026, before any forward meeting: code review.** A routine code
 review and clean-up changed five files after the tag:
 
 - `src/pit_text/ingest/surprises.py` rejects blank or infinite target and path values.

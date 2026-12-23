@@ -1,7 +1,6 @@
-"""Figure, sub-period gains and economic magnitudes from the committed results.
+"""Figure, sub-period gains and RMSE in basis points from the committed results.
 
-Reads summary.csv and event_predictions.csv; refits nothing. Sub-period rows are
-post hoc. Run after run_fomc_baseline.py:
+Refits nothing. Sub-period rows are post hoc. Run after run_fomc_baseline.py:
 
     python scripts/report_extras.py
 """

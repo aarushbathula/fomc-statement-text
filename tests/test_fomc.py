@@ -11,8 +11,8 @@ from pit_text.analysis.inference import gain_inference
 from pit_text.asof import Store
 from pit_text.baselines.table import TableFeaturizer
 from pit_text.config import load_config
-from pit_text.ingest.fomc import build_fomc
 from pit_text.ingest.documents import load_documents, save_documents
+from pit_text.ingest.fomc import build_fomc
 from pit_text.ingest.surprises import decision_feature_names, load_surprises, require_decision_columns
 from pit_text.models.expanding import RidgeWindowModel, oos_r2, run_expanding
 

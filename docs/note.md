@@ -103,9 +103,9 @@ The text also adds no detectable gain for moves that start after its release: yi
 [design audit](../reports/design-audit/README.md) has the details.
 
 DatedGPT, a generative model with yearly training cutoffs, was asked to tell the Fed staff's tight
-draft statements from the easy ones. It scored 0.64 against a pass mark of 0.70, so it was
-[not tested on the path surprise](../reports/stance-check/README.md). Fine-tuned models, other
-targets, other windows and nonlinear models were not tested either.
+draft statements from the easy ones. It scored 0.64, better than chance (0.50) but below the pass
+mark of 0.70, so it was [not tested on the path surprise](../reports/stance-check/README.md).
+Fine-tuned models, other targets, other windows and nonlinear models were not tested either.
 
 ## Limitations
 

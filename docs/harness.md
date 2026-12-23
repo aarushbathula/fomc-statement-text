@@ -10,21 +10,22 @@ package can also embed statements with chronologically consistent language model
 ## The FOMC run
 
 ```bash
-pit-text fomc-ingest
+python scripts/stage_fomc_inputs.py
 ```
 
 ```bash
 pit-text first-test --config config_fomc.yaml
 ```
 
-`fomc-ingest` reads the `fomc_phrases/` subproject's outputs (scheduled statements,
-point-in-time GSS factors, decision controls, phrase measures) and writes the harness
-inputs under `data/fomc/`. `config_fomc.yaml` holds the design (committed after a first
+The staging script rebuilds the cleaned text, takes the point-in-time GSS factors, decision
+controls and phrase measures saved in `fomc_phrases/outputs/`, and writes the harness inputs
+under `data/fomc/`. (`pit-text fomc-ingest` does the same from a full local run of `fomc_phrases/`.) `config_fomc.yaml` holds the design (committed after a first
 run; see the README timeline): `path` is the primary outcome, `abs_path` secondary, 48 training meetings
 before the first prediction. Two extra measures, `revival` and `novelty`, are the
 era-normalised phrase measures. Each gain comes with a block-bootstrap 95% interval
 (`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`). The file is kept
-byte for byte as committed, so its comments use the package's earlier command names.
+byte for byte as committed, so its comments use the package's earlier command names, and its header still says
+the design was fixed before any result was seen. It was not: the README timeline is right.
 
 Known non-point-in-time pieces: the guidance codes and cleaning rules were written with
 the whole sample in view, and the phrase lemmatiser checks words against the full
@@ -93,8 +94,8 @@ Run from the repo root.
 | Command | What it does |
 |---|---|
 | `pit-text refresh-vintages` | Query the Hub for `manelalab` ChronoBERT checkpoints, cache to `data/interim/vintage_registry.json` |
-| `pit-text ingest` | `data/raw/*` → `data/processed/documents.parquet` |
-| `pit-text first-test` | Expanding-window test; writes `data/processed/first_test.csv` |
+| `pit-text ingest` | `data/raw/*` → `data/fomc/processed/documents.parquet` |
+| `pit-text first-test` | Expanding-window test; writes `data/fomc/processed/first_test.csv` |
 | `pit-text probes [--vintage REPO ...] [--all] [--mode l2r\|single]` | Contrastive leakage probes; default is the 1999 checkpoint only |
 | `pit-text smoke [--with-unconstrained]` | End-to-end on synthetic data with the 1999 checkpoint |
 
@@ -121,7 +122,7 @@ filename,available_at
 too-late `available_at` loses data, a too-early one is lookahead. Text extraction is
 basic (no removal of page chrome or tables).
 
-**Surprises** go in `data/surprises/surprises.csv`:
+**Surprises** go in `data/fomc/surprises.csv` (`paths.surprises` in the config):
 
 ```
 event_datetime,target,path,rate_change_bps,stance_change
@@ -136,12 +137,14 @@ of the levels listed in `first_test.decision_categoricals` (`none`, `tighter`,
 config rather than read from the data, so the dummy columns do not depend on the
 sample; an unlisted value is an error. You have to code `stance_change` yourself
 from the stated stance; nothing here derives it. Timestamps without an offset are
-read in the config's `timezone`. Any extra numeric column can be added to
+read in the config's `timezone`. The configured secondary test also needs `abs_path`,
+`abs_rate_change_bps` and `guidance_change`, and the `phrases` section needs
+`data/fomc/phrases.csv`; remove those two config sections to run without them. Any extra numeric column can be added to
 `decision_columns`.
 
 Then: `pit-text ingest`, `pit-text first-test`. Each vintage needed is downloaded on
 first use (~600 MB each); embeddings are cached in
-`data/processed/embeddings/` keyed by `(doc_id, vintage, pooling, chunk config)`
+`data/fomc/processed/embeddings/` keyed by `(doc_id, vintage, pooling, chunk config)`
 and never recomputed.
 
 ## What the first test reports
@@ -164,7 +167,7 @@ regression is ridge with the penalty chosen per window; change it in
 
 `pit-text probes --all` scores every probe in `probes.yaml` (fields: `id`,
 `template` with one `{}`, `candidates`, `answer`, `fact_date`) against every
-vintage and writes, under `data/processed/` (without `--all`, file names end in
+vintage and writes, under `data/fomc/processed/` (without `--all`, file names end in
 `_selected`):
 
 | File | Content |

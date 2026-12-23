@@ -140,7 +140,8 @@ precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-r
 ### Post hoc: penalty on the text only
 
 In every design above one ridge penalty covers the controls and the text, and
-cross-validation selects the largest penalty (α = 100) for TF-IDF in all 166 windows.
+cross-validation selects the largest penalty (α = 100) for TF-IDF in at least 164 of the
+166 windows, and in all of them for the primary signed path.
 Adding text therefore also shrinks the controls. Design (c) leaves the controls and the
 intercept unpenalised and applies the penalty to the text features only. Its
 decision-only benchmark is therefore ordinary least squares.
@@ -185,7 +186,7 @@ intervals use the same block bootstrap within each period.
 One cell lies above zero: novelty in 2006–2008. That period has 24 events, which is
 three bootstrap blocks, and 18 sub-period cells are reported (both targets in
 [`subperiods.csv`](reports/fomc-baseline-replacement/subperiods.csv)), so about one
-such cell is expected by chance at 95%. Novelty is negative in both later periods.
+is expected to exclude zero by chance at 95%, in either direction. Novelty is negative in both later periods.
 The zero-lower-bound years show the widest TF-IDF interval and no significant gain.
 
 ## What this shows
@@ -316,7 +317,7 @@ point-in-time records. `--no-fraser` skips the 1994–1999 downloads.
 
 The full primary design, including ChronoBERT, LDA and the contaminated benchmark,
 needs `make setup`, the staged inputs, network access to Hugging Face and about 15 GB
-for the 25 ChronoBERT checkpoints. It took about 45 minutes on 4 CPU cores,
+for the 20 ChronoBERT checkpoints it uses. It took about 45 minutes on 4 CPU cores,
 including downloads. Outputs go to
 `reports/full-design/`.
 
@@ -349,7 +350,7 @@ part of `make test`.
 `make setup` creates `.venv` with uv on Python 3.12 and installs the project and its
 dev tools. Requires Python 3.11+; override with `make setup PYTHON=3.13`.
 
-FOMC-specific tests only, with the light requirements:
+FOMC-specific tests only, with the light requirements and `pytest`:
 
 ```bash
 PYTHONPATH=src:fomc_phrases/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_fomc_staging.py tests/test_fomc_baseline.py fomc_phrases/tests/test_pit_sensitivity.py

@@ -70,7 +70,7 @@ The design was committed after the first results had been seen.
 | 29 Nov 2026, 16:08–16:38 | First full run of `config_fomc.yaml`: all six measures, both targets, and a wider penalty grid |
 | 2 Dec 2026, 02:06 | `config_fomc.yaml` first committed (`114dab2`) |
 | 2 Dec 2026, 02:20 | First committed results (`7b0afa3`), TF-IDF and phrase measures only |
-| 21 Dec 2026 | Author's review of the stance codes; 2015-12-16 revised from ambiguous to tighter, reported as post-hoc design (d) |
+| 21 Dec 2026 | Review of the stance codes; 2015-12-16 revised from ambiguous to tighter, reported as post-hoc design (d) |
 
 The TF-IDF, revival and novelty estimates of 29 November equal those reported here to the third
 decimal, which suggests that the design did not change between that run and the commit. The working
@@ -91,11 +91,11 @@ Committee's guidance about future rates changed, and in which direction. The con
 |---|---|---|
 | `rate_change_bps` | regex on the announced target, differenced from the previous statement and checked against the stated move | the statement and earlier statements |
 | `guidance_regime` → `guidance_change` | match to one of 61 regex patterns defining guidance regimes; 1 when the regime differs from the previous statement's | the statement and earlier statements; the patterns were written with the full sample in view |
-| `stance_change` | direction (tighter / looser / ambiguous) of each of the 66 regime changes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | one pass by an LLM from the wording of each statement and its predecessor, then one pass by the author |
+| `stance_change` | direction (tighter / looser / ambiguous) of each of the 66 regime changes, with a one-line note, in [`guidance_transitions.csv`](fomc_phrases/data/manual/guidance_transitions.csv) | one pass by an LLM from the wording of each statement and its predecessor, then one pass manually by myself. |
 
 The direction codes carry hindsight. The LLM that drafted them had been trained on later text. It
 was not shown any surprise values, but the surprises were in the same file. The codes were
-tabulated against the path surprise straight afterwards. The author's pass came after all results
+tabulated against the path surprise straight afterwards. My pass came after all results
 were seen and changed one code: 2015-12-16, from ambiguous to tighter
 ([`stance_revisions.csv`](fomc_phrases/data/manual/stance_revisions.csv)).
 

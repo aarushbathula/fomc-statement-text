@@ -32,7 +32,8 @@ the main test. It does show how coarse the measures are.
 **No measure recovers the stance code** (tighter = 1, looser = −1, otherwise 0), including
 the uncompressed ones. A likely reason, not tested here, is that about 200 statements are
 too few to learn the direction of guidance from labels. The stance codes are also a reading of the text, so the main benchmark
-already contains some text.
+already contains some text. A later [stance check](../stance-check/README.md) trained ChronoBERT and DatedGPT
+on other central banks' labels. Neither passed.
 
 ## 2. Measures that can read the decision do not beat the benchmark either
 

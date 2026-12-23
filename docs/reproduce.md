@@ -45,6 +45,28 @@ cores, including downloads. Outputs go to `reports/full-design/`.
 make full-design
 ```
 
+## Stance check
+
+This scores ChronoBERT and DatedGPT on draft statements written by Fed staff. It needs `make setup`,
+`pdfplumber` and about 35 GB of model downloads. Outputs go to `reports/stance-check/`. A full run
+from an empty cache has not been timed.
+
+```bash
+.venv/bin/python scripts/stage_fomc_inputs.py --no-fraser --repair-encoding --output data/fomc-repaired
+```
+
+```bash
+uv pip install --python .venv pdfplumber
+```
+
+```bash
+.venv/bin/python scripts/fetch_staff_drafts.py
+```
+
+```bash
+.venv/bin/python scripts/check_stance.py
+```
+
 ## Figure, periods and basis points
 
 This reads the saved results for TF-IDF, revival and novelty. It needs matplotlib.

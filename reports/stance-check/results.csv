@@ -1,0 +1,5 @@
+attempt,model,check,meetings,score,low,high
+first,ChronoBERT,stance codes,53,0.5718,,
+first,ChronoBERT,staff drafts,91,0.6593,0.5495,0.7692
+second,ChronoBERT,staff drafts,91,0.6044,0.5165,0.6923
+second,DatedGPT,staff drafts,53,0.6415,0.5283,0.7547

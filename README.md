@@ -17,8 +17,8 @@ by at most 0.2 bp (ChronoBERT), 0.6 bp (TF-IDF), 1.1 bp (LDA), 0.3 bp (novelty) 
 
 ![ΔR² with 95% intervals for TF-IDF, revival and novelty, all designs and targets](reports/fomc-baseline-replacement/delta_r2.png)
 
-**What the null does not say.** A later [design audit](reports/design-audit/README.md)
-finds that the six measures are coarse: from the statement text alone, none recovers the
+**Limits of this result.** A later [design audit](reports/design-audit/README.md)
+finds that from the statement text alone, none of the six measures recovers the
 rate change announced in that statement (out-of-sample R² at most 0.06). All 1- and
 2-grams together do (0.64), and they show no gain either. The test is also weak: in
 simulations, a text signal worth 10% of the residual variance puts the TF-IDF interval
@@ -139,7 +139,7 @@ precision, `post_hoc` column), [`event_predictions.csv`](reports/fomc-baseline-r
 
 ### Post hoc: penalty on the text only
 
-In every design above one ridge penalty covers the controls and the text, and
+In every design above, one ridge penalty covers the controls and the text, and
 cross-validation selects the largest penalty (α = 100) for TF-IDF in at least 164 of the
 166 windows, and in all of them for the primary signed path.
 Adding text therefore also shrinks the controls. Design (c) leaves the controls and the
@@ -183,37 +183,37 @@ intervals use the same block bootstrap within each period.
 | 2009–2015 (zero lower bound) | 56 | +0.051 [−0.073, 0.275] | −0.017 [−0.116, 0.036] | −0.029 [−0.069, 0.015] |
 | 2016–2026 | 86 | +0.009 [−0.065, 0.062] | −0.042 [−0.130, 0.009] | −0.018 [−0.048, 0.004] |
 
-One cell lies above zero: novelty in 2006–2008. That period has 24 events, which is
-three bootstrap blocks, and 18 sub-period cells are reported (both targets in
-[`subperiods.csv`](reports/fomc-baseline-replacement/subperiods.csv)), so about one
-is expected to exclude zero by chance at 95%, in either direction. Novelty is negative in both later periods.
-The zero-lower-bound years show the widest TF-IDF interval and no significant gain.
+One cell lies above zero: novelty in 2006–2008. That period has 24 events, which is three
+bootstrap blocks, and 18 sub-period cells are reported (both targets in
+[`subperiods.csv`](reports/fomc-baseline-replacement/subperiods.csv)), so about one is
+expected to exclude zero by chance at 95%, in either direction. Novelty is negative in both
+later periods. The zero-lower-bound years show the widest TF-IDF interval and no significant
+gain.
 
-## What this shows
+## Findings
 
 - **No full-sample interval lies above zero**, in any design or target. The one
   positive cell is a sub-period cell (novelty, 2006–2008, 24 events).
-- **The primary design bounds the gain.** At 95%, ΔR² above 0.084 (TF-IDF), 0.036
-  (novelty) or 0.019 (revival) is excluded for the signed path surprise. Against a
-  decision-only R² of 0.111, the TF-IDF bound is not small: it does not exclude a gain
-  of three-quarters of what the decision explains.
-- **Two phrase measures have absolute-path intervals below zero.** In the primary
-  design, revival (−3.2 points) and novelty (−2.3 points) have 95% intervals entirely
-  below zero. The same holds when the phrase measures are rebuilt point in time (b).
-  It does not hold without the stance and guidance controls (a). These intervals end close
-  to zero (−0.001, −0.003), and with a Bonferroni adjustment over the 12 primary
-  cells (99.6% intervals: [−0.098, 0.010] and [−0.069, 0.003]) they include zero.
+- **Bounds.** In the primary design, ΔR² above 0.084 (TF-IDF), 0.036 (novelty) or 0.019
+  (revival) is excluded at 95% for the signed path surprise. The TF-IDF bound still allows a
+  gain of three-quarters of what the decision explains (0.111).
+- **Two phrase measures have absolute-path intervals below zero.** In the primary design,
+  these are revival (−3.2 points) and novelty (−2.3 points). The same holds when the phrase
+  measures are rebuilt point in time (b), but not without the stance and guidance controls
+  (a). The primary intervals end close to zero (−0.001, −0.003). With a Bonferroni
+  adjustment over the 12 primary cells (99.6% intervals: [−0.098, 0.010] and [−0.069,
+  0.003]), they include zero.
 - **Multiplicity.** The primary design has 12 cells (6 measures × 2 targets); the
-  post-hoc designs add 21 (19 distinct; TF-IDF repeats in (b)). No interval is adjusted for multiple comparisons except
-  where stated above.
+  post-hoc designs add 21 (19 distinct; TF-IDF repeats in (b)). Only the Bonferroni intervals
+  above are adjusted for multiple comparisons.
 
-## What it does not show
+## What the test cannot show
 
 - **That the text carries no information.** Gains below the bounds above are not
   excluded, and the [design audit](reports/design-audit/README.md) shows the test would
   usually miss a moderate signal. The LDA interval spans −6 to +15 points.
-- **Text value beyond what the stance codes capture, in a clean point-in-time sense.**
-  See the next section.
+- **Text value beyond the stance codes, point in time.** The codes were written with
+  hindsight. See [Controls](#controls).
 - **Other targets, horizons or model classes.** Only the GSS path factor, at the
   USMPD announcement window, with linear ridge.
 
@@ -229,11 +229,11 @@ The zero-lower-bound years show the widest TF-IDF interval and no significant ga
 | 2 Dec 2026, 02:20 | First committed results (`7b0afa3`), TF-IDF and phrase measures only |
 | 21 Dec 2026 | Author's review of the stance codes; 2015-12-16 revised from ambiguous to tighter, reported as post-hoc design (d) |
 
-The design was therefore committed after the first results were seen. The primary
-TF-IDF, revival and novelty estimates of 29 November equal those reported here to the
-third decimal, which indicates the design was not changed between that run and the
-commit; the working files of 29 November were not retained, so this cannot be shown
-directly. `config_fomc.yaml` has not changed since 2 December (SHA-256
+The design was committed after the first results were seen. The primary TF-IDF, revival and
+novelty estimates of 29 November equal those reported here to the third decimal, which
+suggests the design did not change between that run and the commit. The working files of 29
+November were not kept, so this cannot be shown directly. `config_fomc.yaml` has not changed since
+2 December (SHA-256
 `f2a6a94294b66c9f041e741b2a63371d3e376fab145074a10e80ba8f4b85d262`).
 
 ## Controls
@@ -359,11 +359,11 @@ PYTHONPATH=src:fomc_phrases/src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python 
 ## Press-conference timings
 
 `scripts/build_press_conferences.py` times every sentence of the FOMC press conferences and
-labels its speaker. It matches the Board's transcripts to speech recognised in the Board's
-recordings. In December 2026 it timed 95 of 97
-conferences (April 2011 to December 2026). It left out 14 June 2023, whose page serves the
-recording of 26 July 2023, and the emergency call of 15 March 2020, whose audio is too poor.
-Times are seconds from the Chair's first word, not clock times.
+labels its speaker, by matching the Board's transcripts to speech recognised in its
+recordings. In December 2026 it timed 95 of 97 conferences (April 2011 to December 2026). It
+left out 14 June 2023, whose page serves the recording of 26 July 2023, and the emergency
+call of 15 March 2020, whose audio is too poor. Times are seconds from the Chair's first
+word, not clock times.
 
 ```bash
 python -m pip install faster-whisper    # also needs ffmpeg and pdftotext

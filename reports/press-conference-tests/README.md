@@ -1,17 +1,18 @@
 # Do prices move with the Chair's words, minute by minute?
 
-Three tests on FOMC press conferences from April 2011 to December 2026. The tone [rule](rules.md) was
-fixed before any text met any price. The rules for surprise and novelty were written after the tone test
-had been run on the same conferences, but before either measure was built. All three tests were run once. A code
-review then corrected how minutes without a new quote are treated, so all three are run again
-(Change 3 in the [rules](rules.md)). **Both sets of results are withheld until the data provider,
-Databento, permits publication,** because its licence restricts sharing anything derived from its prices. Everything here comes from public transcripts,
-public labels or made-up prices.
+Three tests on FOMC press conferences from April 2011 to December 2026. The tone [rule](rules.md)
+was fixed before any text met any price. The rules for surprise and novelty were written after the
+tone test had been run on the same conferences, but before either measure was built. All three tests
+were run once. A code review then corrected how minutes without a new quote are treated, so all
+three are run again (Change 3 in the [rules](rules.md)). **Both sets of results are withheld until
+the data provider, Databento, permits publication,** because its licence restricts sharing anything
+derived from its prices. Everything here comes from public transcripts, public labels or made-up
+prices.
 
 ## The tests
 
-Each sentence the Chair speaks is timed and scored. One-minute changes in 5-year Treasury futures are then
-regressed on the scores of the same minute and the two before.
+Each sentence the Chair speaks is timed and scored. One-minute changes in 5-year Treasury futures
+are then regressed on the scores of the same minute and the two before.
 
 | Test | Asks | Passes if |
 |---|---|---|
@@ -20,8 +21,9 @@ regressed on the scores of the same minute and the two before.
 | Novelty | Do prices move more, either way, on words unlike any in the year before? | effect positive, p < 0.0167 |
 
 The p-value gives each conference the words of another one, 5,000 times. Press conferences share a
-shape: a prepared opening, then questions. An ordinary interval can mistake that shape for an effect of the words, and
-[one of the unit tests](../../tests/test_press_conference_tests.py) shows it doing so.
+shape: a prepared opening, then questions. An ordinary interval can mistake that shape for an effect
+of the words, and [one of the unit tests](../../tests/test_press_conference_tests.py) shows it doing
+so.
 
 ## Can the scores read the Chair?
 
@@ -39,11 +41,12 @@ the scores for 2023 to 2026 are unchecked.
 
 ## A fault in a public dataset
 
-The years in the hand-labelled files of [Trillion Dollar Words](https://github.com/gtfintechlab/fomc-hawkish-dovish)
-do not belong to the sentences beside them (commit `9864698`). Of the 299 press-conference sentences found in
-exactly one transcript, the stated year is right for 10%, about what chance gives. Training on
-"earlier" sentences by those years lets a model see the future. Here each press-conference
-sentence takes the date of its transcript, and the labelled speeches, which could not be dated, are not used.
+The years in the hand-labelled files of [Trillion Dollar
+Words](https://github.com/gtfintechlab/fomc-hawkish-dovish) do not belong to the sentences beside
+them (commit `9864698`). Of the 299 press-conference sentences found in exactly one transcript, the
+stated year is right for 10%, about what chance gives. Training on "earlier" sentences by those
+years lets a model see the future. Here each press-conference sentence takes the date of its
+transcript, and the labelled speeches, which could not be dated, are not used.
 
 ## Limits
 
@@ -81,7 +84,8 @@ uv run --no-project --python 3.12 --with databento scripts/buy_press_conference_
 python scripts/run_press_conference_tests.py
 ```
 
-Training four models takes a little over an hour on four CPU cores and may differ slightly between machines.
+Training four models takes a little over an hour on four CPU cores and may differ slightly between
+machines.
 
 ## Data
 

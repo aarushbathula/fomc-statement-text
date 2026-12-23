@@ -2,10 +2,10 @@
 
 Manual for the package in `src/pit_text/`. Paths are relative to the repository root.
 
-Point-in-time text measurement for FOMC statements. Every fitted object, from
-vocabularies to ridge coefficients, sees only what was public before each event. The
-package can also embed statements with chronologically consistent language models
-(ChronoBERT; He, Lv, Manela & Wu 2025). The [README](../README.md) reports both.
+Every fitted object, including vocabularies and ridge coefficients, sees only what was
+public before each event. The package can also embed statements with chronologically
+consistent language models (ChronoBERT; He, Lv, Manela & Wu 2025). The
+[README](../README.md) reports both.
 
 ## The FOMC run
 
@@ -19,13 +19,15 @@ pit-text first-test --config config_fomc.yaml
 
 The staging script rebuilds the cleaned text, takes the point-in-time GSS factors, decision
 controls and phrase measures saved in `fomc_phrases/outputs/`, and writes the harness inputs
-under `data/fomc/`. (`pit-text fomc-ingest` does the same from a full local run of `fomc_phrases/`.) `config_fomc.yaml` holds the design (committed after a first
-run; see the README timeline): `path` is the primary outcome, `abs_path` secondary, 48 training meetings
+under `data/fomc/`. (`pit-text fomc-ingest` does the same from a full local run of
+`fomc_phrases/`.) `config_fomc.yaml` holds the design (committed after a first run; see the
+README timeline): `path` is the primary outcome, `abs_path` secondary, 48 training meetings
 before the first prediction. Two extra measures, `revival` and `novelty`, are the
 era-normalised phrase measures. Each gain comes with a block-bootstrap 95% interval
-(`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`). The file is kept
-byte for byte as committed, so its comments use the package's earlier command names, and its header still says
-the design was fixed before any result was seen. It was not: the README timeline is right.
+(`gain_lo`, `gain_hi`) and a Clark-West statistic (`cw_t`, `cw_p`). The file is kept byte
+for byte as committed, so its comments use the package's earlier command names, and its
+header still says the design was fixed before any result was seen. It was not: the README
+timeline is right.
 
 Known non-point-in-time pieces: the guidance codes and cleaning rules were written with
 the whole sample in view, and the phrase lemmatiser checks words against the full
@@ -37,7 +39,7 @@ corpus vocabulary. The first two reach every row of the table, including decisio
 > information with `available_at >= t`.
 
 That covers the model checkpoint, labels, vocabularies, idf weights, topics, PCA
-bases, scalers, ridge penalties and coefficients. It is enforced in code:
+bases, scalers, ridge penalties and coefficients. The code enforces it:
 
 | Mechanism | Where | What it stops |
 |---|---|---|
@@ -52,12 +54,11 @@ bases, scalers, ridge penalties and coefficients. It is enforced in code:
 
 ### One exception and two checks
 
-1. **The event's own inputs.** The statement released at `t` and the decision
-   regressors are dated `t`, not before it. They
-   are what is being measured, so `Store.event_inputs(event)` hands them to a
-   pipeline whose every parameter was fit before `t`. They are never used for
-   fitting at `t`, and the `Example` type has no label field. The path surprise at
-   `t` is only read after the run, by `Store.realised_for_evaluation()`, for scoring.
+1. **The event's own inputs.** The statement released at `t` and the decision regressors are
+   dated `t`, not before it. They are the inputs being measured. `Store.event_inputs(event)`
+   passes them to a pipeline fitted only on data from before `t`. They are never used for
+   fitting at `t`, and the `Example` type has no label field. The path surprise at `t` is
+   only read after the run, by `Store.realised_for_evaluation()`, for scoring.
 2. **"The rate decision" = actual policy-rate change + stance change** by default
    (`first_test.decision_columns: [rate_change_bps]`, `decision_categoricals:
    stance_change`), read from the surprise CSV. The `target` surprise is not used:
@@ -68,8 +69,8 @@ bases, scalers, ridge penalties and coefficients. It is enforced in code:
    stance changes will trip this in early windows; that is expected.
 3. **Which documents belong to an event:** type in `events.input_doc_types`, same
    local meeting date, and public no later than event time +
-   `events.input_tolerance_minutes`. Check this matches how your surprise
-   timestamps and release times line up.
+   `events.input_tolerance_minutes`. Check that your surprise timestamps
+   and release times satisfy this.
 
 ## Setup
 
@@ -101,7 +102,7 @@ Run from the repo root.
 
 (`.venv/bin/pit-text`, or activate the venv first.)
 
-## Dropping in real data
+## Using your own data
 
 **Documents** go in `data/raw/`, named
 
@@ -118,8 +119,8 @@ filename,available_at
 2019-01-30_statement.txt,2019-01-30T14:00:00-05:00
 ```
 
-(times without an offset are read in the config's `timezone`). If unsure, err late: a
-too-late `available_at` loses data, a too-early one is lookahead. Text extraction is
+(times without an offset are read in the config's `timezone`). If unsure, choose a later time: a
+late `available_at` loses data, an early one is lookahead. Text extraction is
 basic (no removal of page chrome or tables).
 
 **Surprises** go in `data/fomc/surprises.csv` (`paths.surprises` in the config):
@@ -129,18 +130,17 @@ event_datetime,target,path,rate_change_bps,stance_change
 2019-01-30T14:00:00-05:00,-3.1,1.7,0,looser
 ```
 
-`event_datetime`, `target`, `path` are always required (`target` and `path` must be
-finite numbers, not blank); `rate_change_bps` and
-`stance_change` are required by the default config. `stance_change` must be one
-of the levels listed in `first_test.decision_categoricals` (`none`, `tighter`,
-`looser`, `ambiguous` in `config_fomc.yaml`; the first is the reference level). The levels are fixed in
-config rather than read from the data, so the dummy columns do not depend on the
-sample; an unlisted value is an error. You have to code `stance_change` yourself
-from the stated stance; nothing here derives it. Timestamps without an offset are
-read in the config's `timezone`. The configured secondary test also needs `abs_path`,
-`abs_rate_change_bps` and `guidance_change`, and the `phrases` section needs
-`data/fomc/phrases.csv`; remove those two config sections to run without them. Any extra numeric column can be added to
-`decision_columns`.
+`event_datetime`, `target`, `path` are always required (`target` and `path` must be finite
+numbers, not blank); `rate_change_bps` and `stance_change` are required by the default
+config. `stance_change` must be one of the levels listed in
+`first_test.decision_categoricals` (`none`, `tighter`, `looser`, `ambiguous` in
+`config_fomc.yaml`; the first is the reference level). The levels are fixed in config rather
+than read from the data, so the dummy columns do not depend on the sample; an unlisted value
+is an error. Code `stance_change` yourself from the statement; nothing here derives it.
+Timestamps without an offset are read in the config's `timezone`. The configured secondary
+test also needs `abs_path`, `abs_rate_change_bps` and `guidance_change`, and the `phrases`
+section needs `data/fomc/phrases.csv`; remove those two config sections to run without them.
+Any extra numeric column can be added to `decision_columns`.
 
 Then: `pit-text ingest`, `pit-text first-test`. Each vintage needed is downloaded on
 first use (~600 MB each); embeddings are cached in

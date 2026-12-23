@@ -820,7 +820,7 @@
     "fomc_phrases/outputs/merged_fomc.csv": "98a9dee91fb8505bfe42b57e4af4cc5bafc62f8de01a7f6b30856dfe5894f87f",
     "fomc_phrases/outputs/stripped_summary.csv": "c08783c167fbc9ab236ba1638bae48cf934bdf30a201c4bd89678457dad845f7",
     "fomc_phrases/src/fomc_phrases/clean.py": "4cf581e3fa2521699975cabe9f35f6117ae8b7ebbf7383a9f5d4a8dc5af6218d",
-    "scripts/stage_fomc_inputs.py": "202ea9ef8adfac46f06e5d2d6d91654fbc7b3bf8d03637ea64a92b326ba5a57d",
+    "scripts/stage_fomc_inputs.py": "8dcc2977be945995e0dbf782529af3212998f1754e0972c7e3aa50dab473978d",
     "src/pit_text/ingest/fomc.py": "701d9286b59dab9e472f258c62dab2cf9f668b32761d58435ec4841f204263dc"
   },
   "output_sha256": {

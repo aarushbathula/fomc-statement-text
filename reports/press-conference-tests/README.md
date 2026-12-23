@@ -52,6 +52,10 @@ sentence takes the date of its transcript, and the labelled speeches, which coul
 - Only the scheduled start is known, so words can be up to about two minutes off the prices.
 - The three tests share one sample, which is why the last two face a stricter bar.
 - Annotators labelled the sentences in 2022 to 2025 and may have known what followed.
+- The code asks for quotes in 45 of the 60 minutes separately for each contract. The rules set that
+  minimum for the 2-year only, and were not updated when the main outcome became the 5-year.
+- The second scorer was trained with a 10% learning-rate warm-up, weight decay of 0.01 and gradient
+  clipping, which the rules do not mention.
 - No script here reproduces the list of 14 dropped sentences, which the rules do not mention, the count of
   299 dated sentences and its 10%, or the false-alarm rates in the rules.
 

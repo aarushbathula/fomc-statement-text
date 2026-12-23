@@ -2,9 +2,10 @@
 
 Three tests on FOMC press conferences from April 2011 to December 2026. The tone [rule](rules.md) was
 fixed before any text met any price. The rules for surprise and novelty were written after the tone test
-had been run on the same conferences, but before either measure was built. **The tests have been run.
-Their results are withheld until the data provider, Databento, permits publication,** because its licence
-restricts sharing anything derived from its prices. Everything here comes from public transcripts,
+had been run on the same conferences, but before either measure was built. All three tests were run once. A code
+review then corrected how minutes without a new quote are treated, so all three are run again
+(Change 3 in the [rules](rules.md)). **Both sets of results are withheld until the data provider,
+Databento, permits publication,** because its licence restricts sharing anything derived from its prices. Everything here comes from public transcripts,
 public labels or made-up prices.
 
 ## The tests
@@ -51,6 +52,8 @@ sentence takes the date of its transcript, and the labelled speeches, which coul
 - Only the scheduled start is known, so words can be up to about two minutes off the prices.
 - The three tests share one sample, which is why the last two face a stricter bar.
 - Annotators labelled the sentences in 2022 to 2025 and may have known what followed.
+- No script here reproduces the list of 14 dropped sentences, which the rules do not mention, the count of
+  299 dated sentences and its 10%, or the false-alarm rates in the rules.
 
 ## Files
 
@@ -58,7 +61,7 @@ sentence takes the date of its transcript, and the labelled speeches, which coul
 |---|---|
 | [`rules.md`](rules.md) | the rules, their changes and the check results, in order |
 | [`sentence_scores.csv`](sentence_scores.csv) | 31,192 sentences by the Chair: time in seconds from the first word, length and scores, no text |
-| [`price_windows.csv`](price_windows.csv) | scheduled start and price window of each conference |
+| [`price_windows.csv`](price_windows.csv) | scheduled start of each conference, and its price window from 45 minutes before to 100 after |
 | [`dropped_labels.txt`](dropped_labels.txt) | digests of 14 labelled sentences left out because they repeat FOMC statements or staff drafts |
 
 ## Reproduce

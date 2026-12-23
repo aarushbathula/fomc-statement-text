@@ -45,4 +45,6 @@ The drafts come from the Federal Reserve Board's Bluebooks and Tealbooks, which 
 domain. [`draft_sources.csv`](draft_sources.csv) lists all 94 meetings. Three are left out because
 they have no single easiest or no tightest draft. The labels are from [World Central
 Banks](https://huggingface.co/datasets/gtfintechlab/all_annotated_sentences_25000) (CC BY-NC-SA
-4.0). [DatedGPT](https://huggingface.co/datedgpt)'s model pages state no licence.
+4.0). [DatedGPT](https://huggingface.co/datedgpt)'s model pages state no licence. Doh, Song and Yang
+(2026) used such drafts to measure tone earlier. Papers for both models and the labels are in the
+[references](../../docs/references.md).

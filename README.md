@@ -39,6 +39,7 @@ things turned out. It does not beat ChronoBERT by a detectable amount.
 - [Design audit](reports/design-audit/README.md): how much the test could have seen
 - [Stance check](reports/stance-check/README.md): ChronoBERT and DatedGPT read some stance, better than chance but below the bar
 - [Reproduce](docs/reproduce.md): commands, run times and checks
+- [References](docs/references.md): papers behind the models, data and methods
 
 ## How strong is the evidence?
 
@@ -182,5 +183,6 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 | `docs/note.md` | research note |
 | `docs/results.md` | sample, settings, all tables and variations |
 | `docs/reproduce.md` | commands, run times and tests |
+| `docs/references.md` | papers behind the models, data and methods |
 | `docs/forward-test.md` | the active forward test on 2027–2028 meetings |
 | `config_fomc.yaml` | the design (see [Timeline](#timeline)) |

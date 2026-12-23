@@ -37,6 +37,7 @@ things turned out. It does not beat ChronoBERT by a detectable amount.
 - [Research note](docs/note.md): the study in short
 - [Detailed results](docs/results.md): sample, settings, every table, and variations on the design
 - [Design audit](reports/design-audit/README.md): how much the test could have seen
+- [Stance check](reports/stance-check/README.md): ChronoBERT and DatedGPT tried on hawkish and dovish drafts
 - [Reproduce](docs/reproduce.md): commands, run times and checks
 
 ## How strong is the evidence?
@@ -155,6 +156,7 @@ No raw source file is committed. The repository holds derived values and short t
 | FOMC press conference transcripts and recordings, Federal Reserve Board | nothing; downloaded at run time to the git-ignored `data/` | as for the statements |
 | World Central Banks and Trillion Dollar Words, labelled sentences | scores for the Chair's sentences from models trained on them; no labelled sentence | CC BY-NC-SA 4.0 and CC BY-NC 4.0 |
 | CME futures quotes, Databento | nothing | internal use only |
+| Bluebooks and Tealbooks, Federal Reserve Board (draft statements) | URLs and SHA-256 in `draft_sources.csv` | as for the statements |
 | FRASER, Federal Reserve Bank of St. Louis (1994–1999 statements) | URLs, sizes and SHA-256 in `download_log.csv`; fragments as above | free for non-commercial use with attribution. Source: FRASER, Federal Reserve Bank of St. Louis |
 | USMPD, Federal Reserve Bank of San Francisco | point-in-time GSS `target`/`path` factors per event (derived; no raw futures quotes) | reproduction allowed if not for private gain and credited to the FRBSF. Source: Acosta, Ajello, Bauer, Loria & Miranda-Agrippino (2025), FRBSF Working Paper 2025-30 |
 
@@ -166,10 +168,11 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 |---|---|
 | `src/pit_text/` | point-in-time harness: as-of store, expanding-window ridge, TF-IDF/LDA/ChronoBERT featurisers, leakage probes. Manual: [docs/harness.md](docs/harness.md) |
 | `fomc_phrases/` | phrase novelty and revival measures and decision controls for FOMC statements ([README](fomc_phrases/README.md)) |
-| `scripts/` | FOMC staging, baseline runner, design audit, press-conference timings and tests |
+| `scripts/` | FOMC staging, baseline runner, design audit, press-conference timings and tests, stance check |
 | `reports/full-design/` | the primary design, all six measures |
 | `reports/fomc-baseline-replacement/` | TF-IDF and phrase measures, primary and post-hoc designs |
 | `reports/design-audit/` | what the measures can read, power, and later windows (post hoc) |
+| `reports/stance-check/` | whether two language models can tell hawkish drafts from dovish ones; both failed |
 | `reports/press-conference-tests/` | press-conference tests: rules, scores and checks; results withheld |
 | `docs/note.md` | research note |
 | `docs/results.md` | sample, settings, all tables and variations |

@@ -59,6 +59,10 @@ The intervals therefore limit how much these particular forecasts improve. They 
 much information the statements contain. Other language models, nonlinear models and other market
 moves are outside this test.
 
+One other language model, DatedGPT, was tried separately on a different task: telling the Fed's tight
+draft statements from its easy ones. It [did not do this well enough](reports/stance-check/README.md)
+(0.64, where guessing gives 0.50 and the pass mark was 0.70), so it was not tested on market moves.
+
 ## Timeline
 
 The design was committed after the first results had been seen.

@@ -100,8 +100,12 @@ measures.
 
 The text also adds no detectable gain for moves that start after its release: yields over the next 1,
 5 and 20 days, and the press-conference window (46 meetings). The
-[design audit](../reports/design-audit/README.md) has the details. Fine-tuned or generative language
-models, other targets, other windows and nonlinear models were not tested.
+[design audit](../reports/design-audit/README.md) has the details.
+
+DatedGPT, a generative model with yearly training cutoffs, was asked to tell the Fed staff's tight
+draft statements from the easy ones. It scored 0.64 against a pass mark of 0.70, so it was
+[not tested on the path surprise](../reports/stance-check/README.md). Fine-tuned models, other
+targets, other windows and nonlinear models were not tested either.
 
 ## Limitations
 

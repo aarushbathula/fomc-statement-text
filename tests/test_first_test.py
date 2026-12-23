@@ -28,9 +28,8 @@ def test_first_test_table_has_all_measures_and_labels(store, tmp_path):
     assert table.point_in_time.tolist() == [True, True, True, False]
     assert (table.decision == "target").all()
     assert table[["r2_decision_only", "r2_decision_plus_text", "r2_gain"]].notna().all().all()
-    assert table.r2_decision_only.nunique() == 1  # same benchmark for every measure
+    assert table.r2_decision_only.nunique() == 1
     assert set(preds.measure) == {"decision_only", *table.measure}
-    # chrono used a strictly-earlier vintage at every event
     chrono = preds[preds.measure == "chrono"]
     for when, params in zip(chrono.event_datetime, chrono.params):
         import json

@@ -92,10 +92,8 @@ def chair_sentences(transcripts):
     return chair.assign(words=chair.text.str.split().str.len()).reset_index(drop=True)
 
 
-# ---------------------------------------------------------------- scorers: P(hawkish) - P(dovish)
-
 def word_scores(past, texts):
-    """First scorer: logistic regression on 1- and 2-word sequences."""
+    """First scorer: P(hawkish) - P(dovish) from logistic regression on 1- and 2-word sequences."""
     model = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True),
                           LogisticRegression(C=1.0, max_iter=2000)).fit(past.text, past.y)
     p = model.predict_proba(texts)
@@ -167,8 +165,6 @@ def saved(name, rows, keys):
     return scores.score
 
 
-# ---------------------------------------------------------------- the scorers' check
-
 def judged(labels):
     """Labelled press-conference sentences that are hawkish or dovish."""
     return labels[(labels.conference > 0) & (labels.y != 0)]
@@ -188,8 +184,6 @@ def check_scorer(rows, level):
     print(f"AUC {auc:.3f}, {level:.1%} interval [{low:.3f}, {high:.3f}], {len(rows)} sentences, "
           f"{len(groups)} conferences: {verdict}")
 
-
-# ---------------------------------------------------------------- surprise and novelty
 
 def compare(now, before):
     """Add surprise and novelty to one conference's sentences, given those of the year before."""

@@ -74,7 +74,7 @@ def test_probe_validation(bad):
 
 
 def test_p_true_is_a_softmax_over_candidates():
-    assert p_true([0.0, 0.0, 0.0, 0.0], 2) == pytest.approx(0.25)  # indifferent model = chance
+    assert p_true([0.0, 0.0, 0.0, 0.0], 2) == pytest.approx(0.25)
     assert p_true([-1000.0, -1001.0], 0) == pytest.approx(1 / (1 + math.exp(-1)))  # no underflow
     assert p_true([0.0, -50.0], 0) == pytest.approx(1.0)
 
@@ -89,7 +89,7 @@ def test_clean_family_is_at_chance_before_the_fact_and_high_after():
     res = run_probes(V, PROBES, factory(CLEAN))
     assert len(res) == 4 and not res.flag.any()
     grid = matrix(res)
-    assert list(grid.columns) == ["ctrl_yellen", "powell"]  # controls first
+    assert list(grid.columns) == ["ctrl_yellen", "powell"]
     assert grid.loc[date(2015, 12, 31), "powell"] == pytest.approx(0.25)  # chance
     assert grid.loc[date(2019, 12, 31), "powell"] > 0.8
     sig = signature(res).set_index("probe")

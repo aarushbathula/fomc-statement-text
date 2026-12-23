@@ -59,7 +59,7 @@ def test_each_part_of_the_cache_key_matters(tmp_path, change):
     else:
         d[1] = make_doc(et(2018, 4, 5), "edited text here", doc_id="b")
     embed_documents(d, cache=cache, encoder_factory=lambda r: enc, **args)
-    assert enc.calls == 2  # a miss: the encoder ran again
+    assert enc.calls == 2
 
 
 def test_only_missing_docs_are_embedded(tmp_path):
@@ -68,7 +68,7 @@ def test_only_missing_docs_are_embedded(tmp_path):
     embed_documents(docs()[:1], V1, cache, CFG, "mean", lambda r: enc)
     seen = enc.chunks_seen
     embed_documents(docs(), V1, cache, CFG, "mean", lambda r: enc)
-    assert enc.chunks_seen == seen + 1  # just doc "b"
+    assert enc.chunks_seen == seen + 1
 
 
 def test_featurizer_uses_vintage_selected_asof_and_is_stamped(store, tmp_path):

@@ -1,4 +1,4 @@
-# Contrastive fact probes for leakage testing (see src/pit_text/leakage/probes.py).
+# Leakage probes. Scoring: src/pit_text/leakage/probes.py.
 #
 # Fields: id, template (exactly one {} slot), candidates, answer, fact_date,
 # optional note. `answer` must be one of `candidates`; chance = 1/len(candidates).

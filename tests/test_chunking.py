@@ -27,16 +27,16 @@ def test_chunks_cover_whole_doc_and_map_back(words, window, data):
     covered = set()
     for i, c in enumerate(chunks):
         assert c.doc_id == "d" and c.chunk_idx == i
-        assert len(c.input_ids) <= cfg.window                       # never over the limit
+        assert len(c.input_ids) <= cfg.window
         assert c.input_ids[0] == TOK.cls_token_id and c.input_ids[-1] == TOK.sep_token_id
-        assert list(c.input_ids[1:-1]) == ids[c.token_start:c.token_end]   # token mapping
-        assert text[c.char_start:c.char_end].split() == words[c.token_start:c.token_end]  # char mapping
+        assert list(c.input_ids[1:-1]) == ids[c.token_start:c.token_end]
+        assert text[c.char_start:c.char_end].split() == words[c.token_start:c.token_end]
         assert (c.char_start, c.char_end) == (offsets[c.token_start][0], offsets[c.token_end - 1][1])
         covered.update(range(c.token_start, c.token_end))
-    assert covered == set(range(len(ids)))                          # nothing dropped
+    assert covered == set(range(len(ids)))
     assert chunks[0].token_start == 0 and chunks[-1].token_end == len(ids)
     for a, b in zip(chunks, chunks[1:]):
-        assert a.token_start < b.token_start <= a.token_end         # ordered, no gaps
+        assert a.token_start < b.token_start <= a.token_end
 
 
 def test_short_doc_is_one_chunk():

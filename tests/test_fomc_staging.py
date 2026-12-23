@@ -1,4 +1,3 @@
-"""Unit checks for source verification and reproducible statement cleaning."""
 import importlib.util
 from pathlib import Path
 

@@ -13,6 +13,7 @@ data/fomc/
 data/fomc-repaired/
 data/design-audit/
 data/press-conferences/
+data/stance-check/
 !data/*/.gitkeep
 .ruff_cache/
 .DS_Store

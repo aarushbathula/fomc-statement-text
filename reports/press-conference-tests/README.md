@@ -69,7 +69,8 @@ python scripts/score_press_conferences.py words       # the scorer that failed
 for y in 2011 2015 2019 2023; do python scripts/score_press_conferences.py train $y; done
 python scripts/score_press_conferences.py check
 python scripts/score_press_conferences.py measure
-python scripts/buy_press_conference_prices.py         # needs a Databento key; shows the cost first
+# needs a Databento key; shows the cost first
+uv run --no-project --python 3.12 --with databento scripts/buy_press_conference_prices.py
 python scripts/run_press_conference_tests.py
 ```
 

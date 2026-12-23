@@ -224,7 +224,7 @@ The zero-lower-bound years show the widest TF-IDF interval and no significant ga
 | 29 Nov 2026, 16:08–16:38 | First full run of `config_fomc.yaml`: all six measures, both targets, and a wider penalty grid |
 | 2 Dec 2026, 02:06 | `config_fomc.yaml` first committed (`114dab2`) |
 | 2 Dec 2026, 02:20 | First committed results (`7b0afa3`), TF-IDF and phrase measures only |
-| 21 Dec 2026 | Another of my reviews of the stance codes; 2015-12-16 revised from ambiguous to tighter, reported as post-hoc design (d) |
+| 21 Dec 2026 | Author's review of the stance codes; 2015-12-16 revised from ambiguous to tighter, reported as post-hoc design (d) |
 
 The design was therefore committed after the first results were seen. The primary
 TF-IDF, revival and novelty estimates of 29 November equal those reported here to the
@@ -396,5 +396,5 @@ The code is under the [MIT licence](LICENSE). Data and text keep their sources' 
 | `reports/fomc-baseline-replacement/` | TF-IDF and phrase measures, primary and post-hoc designs |
 | `reports/design-audit/` | what the measures can read, power, and later windows (post hoc) |
 | `docs/note.md` | one-page research note |
-| `docs/forward-test.md` | the frozen forward test on 2027–2028 meetings |
+| `docs/forward-test.md` | the active forward test on 2027–2028 meetings |
 | `config_fomc.yaml` | the design (see [Timeline](#timeline)) |

@@ -5,7 +5,6 @@ from pathlib import Path
 import pytest
 import yaml
 
-
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "stage_fomc_inputs.py"
 spec = importlib.util.spec_from_file_location("fomc_staging", SCRIPT)
 staging = importlib.util.module_from_spec(spec)

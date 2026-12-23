@@ -23,7 +23,9 @@ rate change announced in that statement (out-of-sample R² at most 0.06). All 1-
 2-grams together do (0.64), and they show no gain either. The test is also weak: in
 simulations, a text signal worth 10% of the residual variance puts the TF-IDF interval
 above zero 9% of the time. The bounds limit how much these forecasts improve, not how much
-information the text holds.
+information the text holds. The more powerful Clark–West test gives weak evidence of a signal
+on the signed path (simulated-null p = 0.04 for TF-IDF, 0.05 for LDA); neither survives
+correction for six measures.
 
 One-page note: [docs/note.md](docs/note.md). Harness manual: [docs/harness.md](docs/harness.md).
 

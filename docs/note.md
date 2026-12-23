@@ -75,7 +75,9 @@ alone, none of the six measures recovers the rate change announced in the same s
 the path surprise is −0.035 [−0.137, 0.060]. In simulations, a planted text signal worth
 10% of the residual variance puts the TF-IDF interval above zero 9% of the time; 80% power
 needs more than 30%. The bounds above therefore limit these forecasts, not the information
-in the text. Text also adds no detectable gain for moves that start after its release: yields over
+in the text. The more powerful Clark–West test gives weak evidence of a signal on the signed
+path (simulated-null p = 0.04 for TF-IDF, 0.05 for LDA); neither survives correction for six
+measures. Text also adds no detectable gain for moves that start after its release: yields over
 the next 1, 5 and 20 days, and the press-conference window (46 meetings). Details:
 [design audit](../reports/design-audit/README.md).
 

@@ -27,7 +27,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis", "matplotlib", "openpyxl"]
+dev = ["pytest", "hypothesis", "matplotlib"]
 
 [project.scripts]
 pit-text = "pit_text.cli:app"

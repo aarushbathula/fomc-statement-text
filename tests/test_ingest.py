@@ -48,8 +48,8 @@ def test_categorical_decision_columns_use_fixed_levels(tmp_path):
         require_decision_columns(load_surprises(p, timedelta(hours=24)), DECISION)
 
 
-@pytest.mark.parametrize("row", ["2019-02-07 10:00,,1", "2019-02-07 10:00,1,"])
-def test_blank_target_or_path_is_rejected(tmp_path, row):
+@pytest.mark.parametrize("row", ["2019-02-07 10:00,,1", "2019-02-07 10:00,1,", "2019-02-07 10:00,inf,1"])
+def test_blank_or_infinite_target_or_path_is_rejected(tmp_path, row):
     p = tmp_path / "s.csv"
     p.write_text(f"event_datetime,target,path\n{row}\n")
     with pytest.raises(ValueError, match="finite"):

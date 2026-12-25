@@ -139,8 +139,10 @@ forecast is ordinary least squares.
 | abs_path | Novelty | 0.146 | 0.137 | −0.009 | [−0.016, −0.003] | 89% |
 
 Cross-validation still picks the largest penalty in most windows: the data favour shrinking the text
-toward zero. The small TF-IDF gain in the main design comes from the shared penalty and not from the
-text. The upper limit for TF-IDF on the signed path falls from 8.4 to 4.2 points.
+toward zero. On the signed path, the small TF-IDF gain in the main design (+0.016) falls to +0.001, so
+it comes from the shared penalty and not from the text, and the upper limit falls from 8.4 to 4.2
+points. On the absolute path the gain does not fall: it is +0.015 in the main design and +0.033 here.
+Both of those intervals include zero.
 
 ### (d): one stance code revised
 
